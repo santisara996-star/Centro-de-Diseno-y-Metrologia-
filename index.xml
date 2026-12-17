@@ -1,0 +1,5288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta expr:content='data:blog.isMobile         ? &quot;width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0&quot;         : &quot;width=1100&quot;' name='viewport'/>
+    <b:include data='blog' name='all-head-content'/>
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'/>
+    <title><data:blog.pageTitle/></title>
+
+    <b:skin><![CDATA[/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Simple
+Designer: Blogger
+URL:      www.blogger.com
+----------------------------------------------- */
+
+/* Variable definitions
+   ====================
+   <Variable name="keycolor" description="Main Color" type="color" default="#66bbdd" value="#39a900"/>
+
+   <Group description="Page Text" selector="body">
+     <Variable name="body.font" description="Font" type="font"
+         default="normal normal 12px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 16px Crimson Text"/>
+     <Variable name="body.text.color" description="Text Color" type="color" default="#222222" value="#39a900"/>
+   </Group>
+
+   <Group description="Backgrounds" selector=".body-fauxcolumns-outer">
+     <Variable name="body.background.color" description="Outer Background" type="color" default="#66bbdd" value="transparent"/>
+     <Variable name="content.background.color" description="Main Background" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="header.background.color" description="Header Background" type="color" default="transparent" value="transparent"/>
+   </Group>
+
+   <Group description="Links" selector=".main-outer">
+     <Variable name="link.color" description="Link Color" type="color" default="#2288bb" value="#39a900"/>
+     <Variable name="link.visited.color" description="Visited Color" type="color" default="#888888" value="#71277a"/>
+     <Variable name="link.hover.color" description="Hover Color" type="color" default="#33aaff" value="#fdc300"/>
+   </Group>
+
+   <Group description="Blog Title" selector=".header h1">
+     <Variable name="header.font" description="Font" type="font"
+         default="normal normal 60px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 60px Calibri"/>
+     <Variable name="header.text.color" description="Title Color" type="color" default="#ffffff"  value="#ffffff"/>
+   </Group>
+
+   <Group description="Blog Description" selector=".header .description">
+     <Variable name="description.text.color" description="Description Color" type="color"
+         default="#777777"  value="#666666"/>
+   </Group>
+
+   <Group description="Tabs Text" selector=".tabs-inner .widget li a">
+     <Variable name="tabs.font" description="Font" type="font"
+         default="normal normal 14px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 14px Calibri"/>
+     <Variable name="tabs.text.color" description="Text Color" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="tabs.selected.text.color" description="Selected Color" type="color" default="#ffffff" value="#ffffff"/>
+   </Group>
+
+   <Group description="Tabs Background" selector=".tabs-outer .PageList">
+     <Variable name="tabs.background.color" description="Background Color" type="color" default="#fc7323" value="#bf0dfc"/>
+     <Variable name="tabs.selected.background.color" description="Selected Color" type="color" default="#fc7323" value="#bf0dfc"/>
+   </Group>
+
+   <Group description="Post Title" selector="h3.post-title, .comments h4">
+     <Variable name="post.title.font" description="Font" type="font"
+         default="normal normal 22px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 22px Calibri"/>
+   </Group>
+
+   <Group description="Date Header" selector=".date-header">
+     <Variable name="date.header.color" description="Text Color" type="color"
+         default="$(body.text.color)" value="#000000"/>
+     <Variable name="date.header.background.color" description="Background Color" type="color"
+         default="transparent" value="rgba(0,0,0,0)"/>
+     <Variable name="date.header.font" description="Text Font" type="font"
+         default="normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal bold 12px Calibri"/>
+     <Variable name="date.header.padding" description="Date Header Padding" type="string" default="inherit" value="inherit"/>
+     <Variable name="date.header.letterspacing" description="Date Header Letter Spacing" type="string" default="inherit" value="inherit"/>
+     <Variable name="date.header.margin" description="Date Header Margin" type="string" default="inherit" value="inherit"/>
+   </Group>
+
+   <Group description="Post Footer" selector=".post-footer">
+     <Variable name="post.footer.text.color" description="Text Color" type="color" default="#666666" value="#4b4b4b"/>
+     <Variable name="post.footer.background.color" description="Background Color" type="color"
+         default="#f9f9f9" value="#f6f6f6"/>
+     <Variable name="post.footer.border.color" description="Shadow Color" type="color" default="#eeeeee" value="#eaeaea"/>
+   </Group>
+
+   <Group description="Gadgets" selector="h2">
+     <Variable name="widget.title.font" description="Title Font" type="font"
+         default="normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal bold 12px Calibri"/>
+     <Variable name="widget.title.text.color" description="Title Color" type="color" default="#000000" value="#000000"/>
+     <Variable name="widget.alternate.text.color" description="Alternate Color" type="color" default="#999999" value="#8f8f8f"/>
+   </Group>
+
+   <Group description="Images" selector=".main-inner">
+     <Variable name="image.background.color" description="Background Color" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="image.border.color" description="Border Color" type="color" default="#eeeeee" value="#eaeaea"/>
+     <Variable name="image.text.color" description="Caption Text Color" type="color" default="$(body.text.color)" value="#000000"/>
+   </Group>
+
+   <Group description="Accents" selector=".content-inner">
+     <Variable name="body.rule.color" description="Separator Line Color" type="color" default="#eeeeee" value="#eaeaea"/>
+     <Variable name="tabs.border.color" description="Tabs Border Color" type="color" default="$(body.rule.color)" value="#f1f0ef"/>
+   </Group>
+
+   <Variable name="body.background" description="Body Background" type="background"
+       color="$(body.background.color)" default="$(color) none repeat scroll top left" value="$(color) none repeat scroll top left"/>
+   <Variable name="body.background.override" description="Body Background Override" type="string" default="" value=""/>
+
+   <Variable name="body.background.gradient.cap" description="Body Gradient Cap" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/gradients_light.png)" value="none"/>
+   <Variable name="body.background.gradient.tile" description="Body Gradient Tile" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/body_gradient_tile_light.png)" value="none"/>
+
+   <Variable name="content.background.color.selector" description="Content Background Color Selector" type="string" default=".content-inner" value=".content-inner"/>
+   <Variable name="content.padding" description="Content Padding" type="length" default="10px" min="0" max="100px" value="10px"/>
+   <Variable name="content.padding.horizontal" description="Content Horizontal Padding" type="length" default="$(content.padding)" min="0" max="100px" value="10px"/>
+   <Variable name="content.shadow.spread" description="Content Shadow Spread" type="length" default="40px" min="0" max="100px" value="40px"/>
+   <Variable name="content.shadow.spread.webkit" description="Content Shadow Spread (WebKit)" type="length" default="5px" min="0" max="100px" value="5px"/>
+   <Variable name="content.shadow.spread.ie" description="Content Shadow Spread (IE)" type="length" default="10px" min="0" max="100px" value="10px"/>
+
+   <Variable name="main.border.width" description="Main Border Width" type="length" default="0" min="0" max="10px" value="0"/>
+
+   <Variable name="header.background.gradient" description="Header Gradient" type="url" default="none" value="none"/>
+   <Variable name="header.shadow.offset.left" description="Header Shadow Offset Left" type="length" default="-1px" min="-50px" max="50px" value="-1px"/>
+   <Variable name="header.shadow.offset.top" description="Header Shadow Offset Top" type="length" default="-1px" min="-50px" max="50px" value="-1px"/>
+   <Variable name="header.shadow.spread" description="Header Shadow Spread" type="length" default="1px" min="0" max="100px" value="1px"/>
+   <Variable name="header.padding" description="Header Padding" type="length" default="30px" min="0" max="100px" value="30px"/>
+
+   <Variable name="header.border.size" description="Header Border Size" type="length" default="1px" min="0" max="10px" value="1px"/>
+   <Variable name="header.bottom.border.size" description="Header Bottom Border Size" type="length" default="$(header.border.size)" min="0" max="10px" value="1px"/>
+   <Variable name="header.border.horizontalsize" description="Header Horizontal Border Size" type="length" default="0" min="0" max="10px" value="0"/>
+
+   <Variable name="description.text.size" description="Description Text Size" type="string" default="140%" value="140%"/>
+
+   <Variable name="tabs.margin.top" description="Tabs Margin Top" type="length" default="0" min="0" max="100px" value="0"/>
+   <Variable name="tabs.margin.side" description="Tabs Side Margin" type="length" default="30px" min="0" max="100px" value="30px"/>
+   <Variable name="tabs.background.gradient" description="Tabs Background Gradient" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/gradients_light.png)" value="none"/>
+   <Variable name="tabs.border.width" description="Tabs Border Width" type="length" default="1px" min="0" max="10px" value="1px"/>
+   <Variable name="tabs.bevel.border.width" description="Tabs Bevel Border Width" type="length" default="1px" min="0" max="10px" value="0"/>
+
+   <Variable name="post.margin.bottom" description="Post Bottom Margin" type="length" default="25px" min="0" max="100px" value="25px"/>
+
+   <Variable name="image.border.small.size" description="Image Border Small Size" type="length" default="2px" min="0" max="10px" value="0"/>
+   <Variable name="image.border.large.size" description="Image Border Large Size" type="length" default="5px" min="0" max="10px" value="1px"/>
+
+   <Variable name="page.width.selector" description="Page Width Selector" type="string" default=".region-inner" value=".region-inner"/>
+   <Variable name="page.width" description="Page Width" type="string" default="auto" value="auto"/>
+
+   <Variable name="main.section.margin" description="Main Section Margin" type="length" default="15px" min="0" max="100px" value="15px"/>
+   <Variable name="main.padding" description="Main Padding" type="length" default="15px" min="0" max="100px" value="15px"/>
+   <Variable name="main.padding.top" description="Main Padding Top" type="length" default="30px" min="0" max="100px" value="30px"/>
+   <Variable name="main.padding.bottom" description="Main Padding Bottom" type="length" default="30px" min="0" max="100px" value="30px"/>
+
+   <Variable name="paging.background"
+       color="$(content.background.color)"
+       description="Background of blog paging area" type="background"
+       default="transparent none no-repeat scroll top center" value="transparent none no-repeat scroll top center"/>
+
+   <Variable name="footer.bevel" description="Bevel border length of footer" type="length" default="0" min="0" max="10px" value="0"/>
+
+   <Variable name="mobile.background.overlay" description="Mobile Background Overlay" type="string"
+       default="transparent none repeat scroll top left" value="transparent none repeat scroll top left"/>
+   <Variable name="mobile.background.size" description="Mobile Background Size" type="string" default="auto" value="auto"/>
+   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff"  value="#ffffff"/>
+
+   <Variable name="startSide" description="Side where text starts in blog language" type="automatic" default="left"/>
+   <Variable name="endSide" description="Side where text ends in blog language" type="automatic" default="right"/>
+*/
+/* Content
+----------------------------------------------- */
+body {
+  font: $(body.font);
+  color: $(body.text.color);
+  background: $(body.background);
+  padding: 0 $(content.shadow.spread) $(content.shadow.spread) $(content.shadow.spread);
+  $(body.background.override)
+}
+
+html body $(page.width.selector) {
+  min-width: 0;
+  max-width: 100%;
+  width: $(page.width);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+a:link {
+  text-decoration:none;
+  color: $(link.color);
+}
+
+a:visited {
+  text-decoration:none;
+  color: $(link.visited.color);
+}
+
+a:hover {
+  text-decoration:underline;
+  color: $(link.hover.color);
+}
+
+.body-fauxcolumn-outer .fauxcolumn-inner {
+  background: transparent $(body.background.gradient.tile) repeat scroll top left;
+  _background-image: none;
+}
+
+.body-fauxcolumn-outer .cap-top {
+  position: absolute;
+  z-index: 1;
+  height: 400px;
+  width: 100%;
+}
+
+.body-fauxcolumn-outer .cap-top .cap-left {
+  width: 100%;
+  height: 
+  background: transparent $(body.background.gradient.cap) repeat-x scroll top left;
+  _background-image: none;
+}
+
+.content-outer {
+  -moz-box-shadow: 0 0 $(content.shadow.spread) rgba(0, 0, 0, .15);
+  -webkit-box-shadow: 0 0 $(content.shadow.spread.webkit) rgba(0, 0, 0, .15);
+  -goog-ms-box-shadow: 0 0 $(content.shadow.spread.ie) #333333;
+  box-shadow: 0 0 $(content.shadow.spread) rgba(0, 0, 0, .15);
+
+  margin-bottom: 1px;
+}
+
+.content-inner {
+  padding: 0;
+}
+
+$(content.background.color.selector) {
+  background-color: $(content.background.color);
+}
+
+/* Header
+----------------------------------------------- */
+.header-outer {
+  background: $(header.background.color) $(header.background.gradient) repeat-x scroll 0 -400px;
+  _background-image: none;
+}
+
+.Header h1 {
+  font: $(header.font);
+  color: $(header.text.color);
+  text-shadow: $(header.shadow.offset.left) $(header.shadow.offset.top) $(header.shadow.spread) rgba(0, 0, 0, .2);
+}
+
+.Header h1 a {
+  color: $(header.text.color);
+}
+
+.Header .description {
+  font-size: $(description.text.size);
+  color: $(description.text.color);
+}
+
+.header-inner .Header .titlewrapper {
+  padding: 22px $(header.padding);
+}
+
+.header-inner .Header .descriptionwrapper {
+  padding: 0 $(header.padding);
+}
+
+/* Tabs
+----------------------------------------------- */
+.tabs-inner .section:first-child {
+}
+
+.tabs-inner .section:first-child ul {
+
+}
+
+.tabs-inner .widget ul {
+  background: #39a900;
+  _background-image: none;
+  border-bottom: $(tabs.border.width)  $(tabs.border.color);
+  margin-top: $(tabs.margin.top);
+  margin-left: -$(tabs.margin.side);
+  margin-right: -$(tabs.margin.side);
+}
+
+.tabs-inner .widget li a {
+  display: inline-block;
+
+  padding: .6em 1em;
+
+  font: $(tabs.font);
+  color: $(tabs.text.color);
+
+  border-$startSide: $(tabs.border.width) solid $(content.background.color);
+  border-$endSide: $(tabs.bevel.border.width) solid $(tabs.border.color);
+}
+
+.tabs-inner .widget li:first-child a {
+  border-$startSide: none;
+}
+
+.tabs-inner .widget li.selected a, .tabs-inner .widget li a:hover {
+  color: $(tabs.selected.text.color);
+  background-color: $(tabs.selected.background.color);
+  text-decoration: none;
+}
+
+/* Columns
+----------------------------------------------- */
+.main-outer {
+  border-top: $(main.border.width) solid $(body.rule.color);
+}
+
+.fauxcolumn-left-outer .fauxcolumn-inner {
+  border-right: 1px solid $(body.rule.color);
+}
+
+.fauxcolumn-right-outer .fauxcolumn-inner {
+  border-left: 1px solid $(body.rule.color);
+}
+
+/* Headings
+----------------------------------------------- */
+div.widget > h2,
+div.widget h2.title {
+  margin: 0 0 1em 0;
+
+  font: $(widget.title.font);
+  color: $(widget.title.text.color);
+}
+
+/* Widgets
+----------------------------------------------- */
+.widget .zippy {
+  color: $(widget.alternate.text.color);
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, .1);
+}
+
+.widget .popular-posts ul {
+  list-style: none;
+}
+
+/* Posts
+----------------------------------------------- */
+h2.date-header {
+  font: $(date.header.font);
+}
+
+.date-header span {
+  background-color: $(date.header.background.color);
+  color: $(date.header.color);
+  padding: $(date.header.padding);
+  letter-spacing: $(date.header.letterspacing);
+  margin: $(date.header.margin);
+}
+
+.main-inner {
+  padding-top: $(main.padding.top);
+  padding-bottom: $(main.padding.bottom);
+}
+
+.main-inner .column-center-inner {
+  padding: 0 10px 0 10px;
+}
+
+.main-inner .column-center-inner .section {
+  margin: 0 $(main.section.margin);
+}
+
+.post {
+  margin: 0 0 25px 0;  
+  padding: 1px 15px 0 15px;
+}
+
+h3.post-title, .comments h4 {
+  font: $(post.title.font);
+  margin: .75em 0 0;
+}
+
+.post-body {
+  font-size: 110%;
+  line-height: 1.4;
+  position: relative;
+}
+
+.post-body img, .post-body .tr-caption-container, .Profile img, .Image img,
+.BlogList .item-thumbnail img {
+  padding: $(image.border.small.size);
+
+  background: $(image.background.color);
+  border: 1px solid $(image.border.color);
+
+  -moz-box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+  -webkit-box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+}
+
+.post-body img, .post-body .tr-caption-container {
+  padding: $(image.border.large.size);
+}
+
+.post-body .tr-caption-container {
+  color: $(image.text.color);
+}
+
+.post-body .tr-caption-container img {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  -moz-box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+  -webkit-box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+  box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+}
+
+.post-header {
+  line-height: 1.6;
+  font-size: 90%;
+}
+
+.post-footer {
+  margin: 0;
+  padding: 20px 0px 25px 0px;
+  color: #00304d ;
+  background-color: #;
+  border-bottom: 1px solid $(post.footer.border.color);
+  line-height: 1.6;
+  font-size: 90%;
+}
+
+#comments .comment-author {
+  padding-top: 1.5em;
+
+  border-top: 1px solid $(body.rule.color);
+  background-position: 0 1.5em;
+}
+
+#comments .comment-author:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.avatar-image-container {
+  margin: .2em 0 0;
+}
+
+#comments .avatar-image-container img {
+  border: 1px solid $(image.border.color);
+}
+
+.footer-inner {
+    padding: 0;
+}
+/* Comments
+----------------------------------------------- */
+.comments .comments-content .icon.blog-author {
+  background-repeat: no-repeat;
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEgAACxIB0t1+/AAAAAd0SU1FB9sLFwMeCjjhcOMAAAD+SURBVDjLtZSvTgNBEIe/WRRnm3U8RC1neQdsm1zSBIU9VVF1FkUguQQsD9ITmD7ECZIJSE4OZo9stoVjC/zc7ky+zH9hXwVwDpTAWWLrgS3QAe8AZgaAJI5zYAmc8r0G4AHYHQKVwII8PZrZFsBFkeRCABYiMh9BRUhnSkPTNCtVXYXURi1FpBDgArj8QU1eVXUzfnjv7yP7kwu1mYrkWlU33vs1QNu2qU8pwN0UpKoqokjWwCztrMuBhEhmh8bD5UDqur75asbcX0BGUB9/HAMB+r32hznJgXy2v0sGLBcyAJ1EK3LFcbo1s91JeLwAbwGYu7TP/3ZGfnXYPgAVNngtqatUNgAAAABJRU5ErkJggg==);
+}
+
+.comments .comments-content .loadmore a {
+  border-top: 1px solid $(widget.alternate.text.color);
+  border-bottom: 1px solid $(widget.alternate.text.color);
+}
+
+.comments .comment-thread.inline-thread {
+  background-color: $(post.footer.background.color);
+}
+
+.comments .continue {
+  border-top: 2px solid $(widget.alternate.text.color);
+}
+
+/* Accents
+---------------------------------------------- */
+.section-columns td.columns-cell {
+  border-$startSide: 1px solid $(body.rule.color);
+}
+
+.blog-pager {
+  background: $(paging.background);
+}
+
+.blog-pager-older-link, .home-link,
+.blog-pager-newer-link {
+  background-color: $(content.background.color);
+  padding: 5px;
+}
+
+.footer-outer {
+  border-top: $(footer.bevel) dashed #bbbbbb;
+}
+
+/* Mobile
+----------------------------------------------- */
+body.mobile  {
+  background-size: $(mobile.background.size);
+}
+
+.mobile .body-fauxcolumn-outer {
+  background: $(mobile.background.overlay);
+}
+
+.mobile .body-fauxcolumn-outer .cap-top {
+  background-size: 100% auto;
+}
+
+.mobile .content-outer {
+  -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, .15);
+  box-shadow: 0 0 3px rgba(0, 0, 0, .15);
+}
+
+.mobile .tabs-inner .widget ul {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.mobile .post {
+  margin: 0;
+}
+
+.mobile .main-inner .column-center-inner .section {
+  margin: 0;
+}
+
+.mobile .date-header span {
+  padding: 0.1em 10px;
+  margin: 0 -10px;
+}
+
+.mobile h3.post-title {
+  margin: 0;
+}
+
+.mobile .blog-pager {
+  background: transparent none no-repeat scroll top center;
+}
+
+.mobile .footer-outer {
+  border-top: none;
+}
+
+.mobile .main-inner, .mobile .footer-inner {
+  background-color: $(content.background.color);
+padding: 0;
+}
+
+.mobile-index-contents {
+  color: $(body.text.color);
+}
+
+.mobile-link-button {
+  background-color: $(link.color);
+}
+
+.mobile-link-button a:link, .mobile-link-button a:visited {
+  color: $(mobile.button.color);
+}
+
+.mobile .tabs-inner .section:first-child {
+  border-top: none;
+}
+
+.mobile .tabs-inner .PageList .widget-content {
+  background-color: $(tabs.selected.background.color);
+  color: $(tabs.selected.text.color);
+  border-top: $(tabs.border.width) solid $(tabs.border.color);
+  border-bottom: $(tabs.border.width) solid $(tabs.border.color);
+}
+
+.mobile .tabs-inner .PageList .widget-content .pagelist-arrow {
+  border-$startSide: 1px solid $(tabs.border.color);
+}
+.subdirector-contenedor {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.subdirector-contenedor img {
+  display: block;
+  margin: 0 auto;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #39a900;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.subdirector-contenedor img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(57,169,0,0.35);
+}
+/* =======================================
+   ICONOS SOCIALES - ESTILO MODERNO UNIFICADO
+   ======================================= */
+
+#social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+#social-icons a.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #39a900;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#social-icons a.social::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: all 0.3s ease;
+}
+
+/* ============================
+   ÍCONOS SVG EMBEBIDOS
+   ============================ */
+
+/* Facebook */
+a.facebook::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg fill='white' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0022 12z'/%3E%3C/svg%3E");
+}
+
+/* Instagram */
+a.instagram::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg fill='white' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.8-.8a1 1 0 110 2 1 1 0 010-2z'/%3E%3C/svg%3E");
+}
+
+/* WhatsApp */
+a.whatsapp::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 24 24'%3E%3Cpath d='M16.7 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.4-1.8-.2-.3 0-.4.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.6-1.5-.8-2c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3s-1 1-1 2.3 1 2.6 1.1 2.8c.1.2 2 3.2 4.9 4.4.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.6 1.8-1.2.2-.6.2-1.1.1-1.2-.2-.1-.4-.2-.7-.3zM12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.8.9.9-2.7-.2-.3A8 8 0 1112 20z'/%3E%3C/svg%3E");
+}
+
+/* TikTok */
+a.tiktok::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 3a5.3 5.3 0 0 0 .1 1.1c.3 1.2 1 2.2 2 2.9a6.4 6.4 0 0 0 2.3.9v3a8.2 8.2 0 0 1-2.3-.4 8.7 8.7 0 0 1-2-.8v6.4c0 3.4-2.4 6.4-5.8 7a7 7 0 0 1-8-5.8 7 7 0 0 1 5.9-8 6.8 6.8 0 0 1 2-.1V12a3.8 3.8 0 0 0-2 .5 3.9 3.9 0 0 0-1.7 2.2 4 4 0 0 0 0 2.5 4 4 0 0 0 3 2.8c2.1-.3 3.7-2.1 3.7-4.2V3h2.8z'/%3E%3C/svg%3E");
+}
+
+/* YouTube */
+a.youtube::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 24 24'%3E%3Cpath d='M23.5 6.2s-.2-1.7-.9-2.5a3.2 3.2 0 0 0-2.3-1.1C17.8 2.3 12 2.3 12 2.3h0s-5.8 0-8.3.3a3.2 3.2 0 0 0-2.3 1.1C.2 4.5 0 6.2 0 6.2S0 8.1 0 10v4s.2 1.7.9 2.5a3.2 3.2 0 0 0 2.3 1.1c2.5.2 8.3.3 8.3.3s5.8 0 8.3-.3a3.2 3.2 0 0 0 2.3-1.1c.7-.8.9-2.5.9-2.5s0-1.9 0-3.8v-4zm-14 7V8.8l6 2.2-6 2.2z'/%3E%3C/svg%3E");
+}
+/* ============================
+   ÍCONO DE TIKTOK (SVG embebido)
+   ============================ */
+a.tiktok::before {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 3a5.3 5.3 0 0 0 .1 1.1c.3 1.2 1 2.2 2 2.9a6.4 6.4 0 0 0 2.3.9v3a8.2 8.2 0 0 1-2.3-.4 8.7 8.7 0 0 1-2-.8v6.4c0 3.4-2.4 6.4-5.8 7a7 7 0 0 1-8-5.8 7 7 0 0 1 5.9-8 6.8 6.8 0 0 1 2-.1V12a3.8 3.8 0 0 0-2 .5 3.9 3.9 0 0 0-1.7 2.2 4 4 0 0 0 0 2.5 4 4 0 0 0 3 2.8c2.1-.3 3.7-2.1 3.7-4.2V3h2.8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 65%;
+}
+
+/* Hover TikTok */
+a.tiktok:hover {
+  background: #000000;
+  transform: translateY(-3px);
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+/* ============================
+   HOVERS UNIFICADOS
+   ============================ */
+#social-icons a.social:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+
+/* Colores por red */
+a.facebook:hover { background: #1877f2; box-shadow: 0 0 10px rgba(24,119,242,0.4); }
+a.instagram:hover { background: #E1306C; box-shadow: 0 0 10px rgba(225,48,108,0.4); }
+a.whatsapp:hover { background: #25D366; box-shadow: 0 0 10px rgba(37,211,102,0.4); }
+a.tiktok:hover { background: #000000; box-shadow: 0 0 10px rgba(0,0,0,0.4); }
+a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
+
+/* ======== MENÚ SERVICIOS SENA ======== */
+.menu-servicios {
+  background: #39a900;
+  border-radius: 10px;
+  padding: 10px;
+  color: white;
+  width: 230px;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.menu-titulo {
+  background: white;
+  color: #39a900;
+  text-align: center;
+  padding: 10px 0;
+  font-family: Calibri, sans-serif;
+  font-weight: bold;
+  border-top: solid 2px #39a900;
+  border-bottom: double 3px #39a900;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.menu-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-lista li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.menu-lista li a {
+  display: block;
+  padding: 10px 12px;
+  color: white;
+  text-decoration: none;
+  font-family: Calibri, sans-serif;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+.menu-lista li a:hover {
+  background: white;
+  color: #39a900;
+  padding-left: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+
+
+
+]]></b:skin>
+
+    <b:template-skin>
+      <b:variable default='960px' name='content.width' type='length' value='1435px'/>
+      <b:variable default='0' name='main.column.left.width' type='length' value='0px'/>
+      <b:variable default='310px' name='main.column.right.width' type='length' value='386px'/>
+
+      <![CDATA[
+      body {
+        min-width: $(content.width);
+      }
+
+      .content-outer, .content-fauxcolumn-outer, .region-inner {
+        min-width: $(content.width);
+        max-width: $(content.width);
+        _width: $(content.width);
+      }
+
+      .main-inner .columns {
+        padding-left: $(main.column.left.width);
+        padding-right: $(main.column.right.width);
+      }
+
+      .main-inner .fauxcolumn-center-outer {
+        left: $(main.column.left.width);
+        right: $(main.column.right.width);
+        /* IE6 does not respect left and right together */
+        _width: expression(this.parentNode.offsetWidth -
+            parseInt("$(main.column.left.width)") -
+            parseInt("$(main.column.right.width)") + 'px');
+      }
+
+      .main-inner .fauxcolumn-left-outer {
+        width: $(main.column.left.width);
+      }
+
+      .main-inner .fauxcolumn-right-outer {
+        width: $(main.column.right.width);
+      }
+
+      .main-inner .column-left-outer {
+        width: $(main.column.left.width);
+        right: 100%;
+        margin-left: -$(main.column.left.width);
+      }
+
+      .main-inner .column-right-outer {
+        width: $(main.column.right.width);
+        margin-right: -$(main.column.right.width);
+      }
+
+      #layout {
+        min-width: 0;
+      }
+
+      #layout .content-outer {
+        min-width: 0;
+        width: 800px;
+      }
+
+      #layout .region-inner {
+        min-width: 0;
+        width: auto;
+      }
+
+      body#layout div.add_widget {
+        padding: 8px;
+      }
+
+      body#layout div.add_widget a {
+        margin-left: 32px;
+      }
+      ]]>
+      </b:template-skin>
+
+    <b:if cond='data:skin.vars.body_background.image.isResizable'>
+      <b:include cond='not data:view.isPreview' data='{                          image: data:skin.vars.body_background.image,                          selector: &quot;body&quot;                        }' name='responsiveImageStyle'/>
+    </b:if>
+    <b:include data='blog' name='google-analytics'/>
+
+  </head>
+
+  <body expr:class='&quot;loading&quot; + data:blog.mobileClass'>
+    <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js'/>
+  <b:section class='navbar' id='navbar' maxwidgets='1' name='Navbar' showaddelement='no'/>
+
+  <b:if cond='data:blog.pageType == &quot;index&quot;'>
+    <div itemscope='itemscope' itemtype='http://schema.org/Blog' style='display: none;'>
+      <meta expr:content='data:blog.title' itemprop='name'/>
+      <b:if cond='data:blog.metaDescription'>
+        <meta expr:content='data:blog.metaDescription' itemprop='description'/>
+      </b:if>
+    </div>
+  </b:if>
+  <div class='body-fauxcolumns'>
+    <div class='fauxcolumn-outer body-fauxcolumn-outer'>
+    <div class='cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left'>
+    <div class='fauxborder-right'/>
+    <div class='fauxcolumn-inner'>
+    </div>
+    </div>
+    <div class='cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+  </div>
+  <div class='content'>
+  <div class='content-fauxcolumns'>
+    <div class='fauxcolumn-outer content-fauxcolumn-outer'>
+    <div class='cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left'>
+    <div class='fauxborder-right'/>
+    <div class='fauxcolumn-inner'>
+    </div>
+    </div>
+    <div class='cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+  </div>
+  <div class='content-outer'>
+  <div class='content-cap-top cap-top'>
+    <div class='cap-left'/>
+    <div class='cap-right'/>
+  </div>
+  <div class='fauxborder-left content-fauxborder-left'>
+  <div class='fauxborder-right content-fauxborder-right'/>
+  <div class='content-inner'>
+
+    <header>
+    <div class='header-outer'>
+    <div class='header-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left header-fauxborder-left'>
+    <div class='fauxborder-right header-fauxborder-right'/>
+    <div class='region-inner header-inner'>
+      <b:section class='header' id='header' maxwidgets='1' name='Header' showaddelement='no'>
+        <b:widget id='Header1' locked='false' title='Centro de Diseño y Metrología - CDM (Encabezado)' type='Header'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEge78mB-BVCMXB4r0l9kk1wfI5bB8QBhiQ7YqezZer1Dimyu_765hVHk0GT82r2qhAZ7tA7rKHaO1sDAUAeOty7uZugVjYtsxUW3lZ79ZbB3BhDinF7GuZ5jQeVDS4wggd7KGGHRO0XJ7ZCYz4ZnlxiyuReHxPmAq1SuoYn4Wbj346qDg06EMjwmXFzyN3Q=s1000</b:widget-setting>
+            <b:widget-setting name='displayHeight'>200</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>752</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+            <b:widget-setting name='displayWidth'>1000</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+           <b:if cond='data:useImage'>
+    <b:if cond='data:imagePlacement == &quot;BEHIND&quot;'>
+      <!--
+      Show image as background to text. You can't really calculate the width
+      reliably in JS because margins are not taken into account by any of
+      clientWidth, offsetWidth or scrollWidth, so we don't force a minimum
+      width if the user is using shrink to fit.
+      This results in a margin-width's worth of pixels being cropped. If the
+      user is not using shrink to fit then we expand the header.
+      -->
+      <b:if cond='data:mobile'>
+        <div id='header-inner'>
+          <div class='titlewrapper' style='background: transparent'>
+            <h1 class='title' style='background: transparent; border-width: 0px'>
+              <b:include name='title'/>
+            </h1>
+          </div>
+          <b:include name='description'/>
+        </div>
+      <b:else/>
+        <b:with value='data:shrinkToFit ? &quot;background-size: 100%;&quot; : &quot;&quot;' var='backgroundSizeStyle'>
+        <div expr:style='&quot;background-image: url(\&quot;&quot; + data:sourceUrl + &quot;\&quot;); &quot;                      + &quot;background-position: &quot;                      + data:backgroundPositionStyleStr + &quot;; &quot;                      + data:widthStyleStr                      + data:heightStyleStr                      + &quot;background-repeat: no-repeat; &quot;                      + data:backgroundSizeStyle' id='header-inner'>
+          <div class='titlewrapper' style='background: transparent'>
+            <h1 class='title' style='background: transparent; border-width: 0px'>
+              <b:include name='title'/>
+            </h1>
+          </div>
+          <b:include name='description'/>
+        </div>
+        </b:with>
+      </b:if>
+    <b:else/>
+      <!--Show the image only-->
+      <div id='header-inner'>
+        <a expr:href='data:blog.homepageUrl' style='display: block'>
+          <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:sourceUrl' expr:width='data:width' style='display: block'>
+            <b:attr cond='data:shrinkToFit' name='class' value='header-widget-img-shrink-to-fit'/>
+        </img>
+        </a>
+        <!--Show the description-->
+        <b:if cond='data:imagePlacement == &quot;BEFORE_DESCRIPTION&quot;'>
+          <b:include name='description'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <!--No header image -->
+    <div id='header-inner'>
+      <div class='titlewrapper'>
+        <h1 class='title'>
+          <b:include name='title'/>
+        </h1>
+      </div>
+      <b:include name='description'/>
+    </div>
+  </b:if>
+  <b:include cond='data:shrinkToFit and data:imagePlacement != &quot;BEHIND&quot;' name='shrinkToFitStyle'/>
+</b:includable>
+<b:includable id='description'>
+  <div class='descriptionwrapper'>
+    <p class='description'><span><data:description/></span></p>
+  </div>
+</b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+  </b:includable>
+          <b:includable id='title'>
+  <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+    <data:title/>
+  </b:tag>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    </div>
+    <div class='header-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+    </header>
+<style>
+     /* =========================================================
+     DISTRIBUCIÓN Y NEUTRALIZACIÓN BLOGGER SAFE
+     ========================================================= */
+  #HTML1.widget, #HTML1 .widget-content {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    scroll-padding-top: 80px;
+    scroll-behavior: smooth; /* Desplazamiento suave hacia la sección */
+  }
+
+  header {
+    margin-bottom: 10px;
+    overflow: visible !important;
+    position: relative;
+  }
+
+  /* ===============================
+     HEADER - IMAGEN RESPONSIVA
+     =============================== */
+  #header-inner img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  /* =========================================================
+     ESTILOS UNIFICADOS DEL MENÚ PRINCIPAL CON GORRITOS Y STICKY
+     ========================================================= */
+  #NavMenu {
+    position: sticky !important;
+    top: 10px !important;
+    margin-top: 26px !important;
+    margin-bottom: 20px !important;
+    z-index: 100000 !important;
+    overflow: visible !important;
+    background: linear-gradient(135deg, #002b49 0%, #001f35 100%);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 43, 73, 0.28), 0 2px 10px rgba(57, 169, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 32px;
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  /* Gorritos Navideños en las esquinas */
+  #NavMenu::before,
+  #NavMenu::after {
+    content: &quot;&quot;;
+    position: absolute;
+    top: -24px;
+    font-size: 38px;
+    z-index: 100050;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    animation: santaBounce 3s infinite ease-in-out;
+  }
+
+  #NavMenu::before {
+    left: 6px;
+    transform: rotate(-15deg);
+  }
+
+  #NavMenu::after {
+    right: 6px;
+    transform: rotate(15deg) scaleX(-1);
+  }
+
+  @keyframes santaBounce {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-5px) rotate(-10deg); }
+  }
+
+  .tabs-outer, .tabs-inner, .region-inner, .content-outer, header, .main-inner {
+    overflow: visible !important;
+  }
+
+  #NavMenu,
+  #NavMenu * {
+    overflow: visible !important;
+  }
+
+  #NavMenuleft {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  #NavMenu .widget-content,
+  #NavMenuleft,
+  .widget-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    width: 100%;
+  }
+
+  #nav &gt; li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  #nav &gt; li &gt; a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px 8px;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border-radius: 10px;
+    white-space: nowrap !important;
+    line-height: 1;
+  }
+
+  #nav &gt; li:hover &gt; a {
+    color: #ffdf39;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  #nav &gt; li.more-tab &gt; a {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+  }
+
+  #nav &gt; li.more-tab:hover &gt; a {
+    color: #ffdf39;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* Submenús desplegables */
+  #nav li ul {
+    list-style: none;
+    margin: 8px 0 0 0;
+    padding: 10px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff;
+    border-radius: 14px;
+    min-width: 250px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 15px 35px rgba(0, 43, 73, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100099;
+    text-align: left;
+  }
+
+  #nav &gt; li.more-tab &gt; ul {
+    left: auto;
+    right: 0;
+  }
+
+  #nav li:hover &gt; ul {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  #nav ul li {
+    position: relative;
+    margin: 3px 0;
+  }
+
+  #nav ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  #nav ul li a:hover {
+    background: #f0fdf4;
+    color: #277000;
+    padding-left: 20px;
+  }
+
+  #nav ul ul {
+    top: 0;
+    left: -255px;
+    margin: 0;
+  }
+
+  /* =========================================================
+     ESTILOS PARA LA SECCIÓN INTERNA DE ACTUALIZACIÓN SOFÍA PLUS
+     ========================================================= */
+  .actualizacion-container {
+    font-family: &#39;Work Sans&#39;, sans-serif;
+    color: #1e293b;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px 10px;
+  }
+
+  .actualizacion-header {
+    background: linear-gradient(135deg, #002b49 0%, #001f35 100%);
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 43, 73, 0.25);
+    margin-bottom: 30px;
+    border: 2px solid rgba(57, 169, 0, 0.4);
+  }
+
+  .actualizacion-badge {
+    background-color: #39a900;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(57, 169, 0, 0.3);
+  }
+
+  .actualizacion-title {
+    font-family: &#39;Calibri&#39;, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .actualizacion-subtitle {
+    font-size: 16px;
+    color: #ffdf39;
+    font-weight: 600;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .seccion-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 43, 73, 0.08);
+    border: 1px solid rgba(57, 169, 0, 0.2);
+    margin-bottom: 25px;
+  }
+
+  .seccion-titulo {
+    font-weight: 700;
+    font-size: 18px;
+    color: #002b49;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+  }
+
+  .seccion-texto {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .pasos-lista {
+    margin: 0;
+    padding-left: 20px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .pasos-lista li {
+    margin-bottom: 10px;
+  }
+
+  .botones-accion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .btn-sena-verde {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #39a900;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(57, 169, 0, 0.35);
+    transition: all 0.3s ease;
+  }
+
+  .btn-sena-verde:hover {
+    background-color: #2e8600;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(57, 169, 0, 0.5);
+    color: #ffffff;
+  }
+
+  .btn-sena-azul {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #002b49;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(0, 43, 73, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-sena-azul:hover {
+    background-color: #001f35;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 43, 73, 0.4);
+    color: #ffffff;
+  }
+
+  .alerta-box {
+    background: #f8fafc;
+    border-left: 5px solid #ffdf39;
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    margin-top: 20px;
+  }
+
+  .alerta-titulo {
+    font-weight: 700;
+    font-size: 16px;
+    color: #002b49;
+    margin-bottom: 8px;
+  }
+
+  .alerta-texto {
+    font-size: 14.5px;
+    color: #475569;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media screen and (max-width: 768px) {
+    .main-inner .column-center-outer {
+      float: none !important;
+      width: 100% !important;
+    }
+    .main-inner .column-right-outer {
+      float: none !important;
+      width: 100% !important;
+      margin: 25px 0 0 0 !important;
+      position: static !important;
+    }
+    #NavMenu {
+      padding: 4px 12px;
+      width: 98%;
+    }
+    #nav {
+      flex-wrap: wrap !important;
+      justify-content: flex-start;
+    }
+    #nav &gt; li &gt; a {
+      font-size: 11.5px;
+      padding: 10px 5px;
+    }
+  }
+</style>
+<!-- =====================================================
+     ESTRUCTURA DEL MENÚ
+     ===================================================== -->
+<div id='NavMenu'>
+    <div id='NavMenuleft'>
+        <ul id='nav'>
+            <!-- 1. Inicio -->
+            <li><a href='https://disenometrologia.blogspot.com/'>🏠 Inicio</a></li>
+
+            <!-- 2. Nosotros -->
+            <li><a href='#'>🏢 Nosotros</a>
+                <ul>
+                    <li><a href='https://disenometrologia.blogspot.com/p/quienes-somos.html'>&#10067; &#191;Quiénes somos?</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/directorio-cdm.html'>📞 Directorio</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/codigo-de-integridad-sena.html'>🤝 Código de integridad</a></li>
+                </ul>
+            </li>
+
+            <!-- 3. Programas -->
+            <li><a href='#'>📚 Programas</a>
+                <ul>
+                    <li><a href='https://disenometrologia.blogspot.com/p/oferta-educativa.html'>🎓 Formación Titulada</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/formacion-complementaria.html'>📖 Formación complementaria</a></li>
+                    <li><a href='#'>👥 Auxiliar presencial</a></li>
+                    <li><a href='https://zajuna.sena.edu.co/bilinguismo.php' target='_blank'>🌐 Bilingüismo</a></li>
+                </ul>
+            </li>
+
+            <!-- 4. Aprendices -->
+            <li><a href='#'>👨&#8205;🎓 Aprendices</a>
+                <ul>
+                    <li><a href='https://disenometrologia.blogspot.com/p/ficha-tecnica-uniformes.html'>👕 Ficha técnica uniformes</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/poliza-de-accidentes.html'>🛡&#65039; Póliza de accidentes</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/bienestar-reglamento-al-aprendiz.html'>📜 Reglamento del aprendiz</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/actualizacion-de-datos-sena-sofia-plus_0493067187.html'>🔄 Sofia Plus (Actualizar)</a></li>
+                    <li><a href='https://certificados.sena.edu.co/CertificadoDigital/com.sena.consultacer' target='_blank'>📜 Consulta certificados</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/etapa-productiva.html'>💼 Etapa Productiva</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/estados-en-el-aplicativo-sgva.html'>📝 Contrato Aprendizaje SGVA</a></li>
+                    <li><a href='https://synchronize-center.com/'>📅 Gestión de Horarios Trimestrales - CDM</a></li>
+                </ul>
+            </li>
+
+            <!-- 5. Bienestar -->
+            <li><a href='https://disenometrologia.blogspot.com/p/bienestar-al-aprendiz.html'>💚 Bienestar</a>
+                <ul>
+                    <li><a href='https://disenometrologia.blogspot.com/p/bienestar-al-aprendiz.html'>🌱 Portal de Bienestar</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/bienestar-al-aprendiz-descripcion-y.html'>💡 &#191;Qué es bienestar?</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/poliza-de-accidentes.html'>🚑 Póliza y Salud</a></li>
+                </ul>
+            </li>
+
+            <!-- 6. Servicios -->
+            <li><a href='#'>&#9881;&#65039; Servicios</a>
+                <ul>
+                    <li><a href='https://disenometrologia.blogspot.com/p/actos-administrativos-2026.html'>📋 Actos administrativos</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/autoevaluacion-de-la-institucion.html'>📊 Autoevaluación</a>    </li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/evaluacion-y-certificacion-de.html'>🏅 Competencias laborales</a></li>
+                    <li><a href='http://disenometrologia.blogspot.com/p/mesas-sectoriales.html'>🏛&#65039; Mesas Sectoriales</a></li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/laboratorio-de-metrologia.html'>🔬 Laboratorio Metrología</a>        </li>
+                    <li><a href='#' target='_blank'>📑 COPNIA</a>          </li>
+                </ul>
+            </li>
+
+            <!-- 7. Instructores -->
+            <li><a href='#'>👨&#8205;🏫 Instructores</a>
+                <ul>
+                    <li><a href='#'>📁 Banco de Instructores</a></li>
+                </ul>
+            </li>
+            <!-- 8. Egresados -->
+            <li><a href='https://disenometrologia.blogspot.com/p/cadena-de-formacion.html'>🎓 Egresados</a>
+              <ul>
+                <li><a href='https://disenometrologia.blogspot.com/p/cualificacion-personal.html'>🎓 Cualificacion Profesional</a></li>
+                <li><a href='https://disenometrologia.blogspot.com/p/intermediacion-laboral.html'>🔍📋💼 Intermediacion Laboral</a></li>
+                <li><a href='https://disenometrologia.blogspot.com/p/emprendimiento_0753496151.html'>💡🚀 Emprendimiento</a></li>
+              </ul>
+            </li>
+            </li>
+            <!-- 9. Innovación -->
+            <li><a href='#'>🚀 Innovación</a>
+                <ul>
+                    <li><a href='#'>🔬 Grupo investigación</a></li>
+                </ul>
+            </li>
+
+            <!-- 10. CONSULTAR MÁS -->
+            <li class='more-tab'><a href='#'>&#10133; Consultar más &#9662;</a>
+                <ul>
+                    <li><a href='http://disenometrologia.blogspot.com/p/mesas-sectoriales.html'>🏛&#65039; Mesa Sectorial &#8227;</a>
+                        <ul>
+                            <li><a href='#'>🛠&#65039; Mantenimiento</a></li>
+                        </ul>
+                    </li>
+                    <li><a href='#'>📈 SIGA &#8227;</a>
+                        <ul>
+                            <li><a href='https://disenometrologia.blogspot.com/p/siga.html'>&#10067; &#191;Qué es?</a></li>
+                            <li><a href='https://disenometrologia.blogspot.com/p/ambiental.html'>🌱 Ambiental</a></li>
+                            <li><a href='https://disenometrologia.blogspot.com/p/politica-de-seguridad-de-la-informacion.html'>🔒 Políticas</a></li>
+                            <li><a href='https://disenometrologia.blogspot.com/p/politica-de-seguridad-y-salud-en-el.html'>🦺 Sistema SST</a></li>
+                            <li><a href='#'>&#11088; Calidad y MIPG</a></li>
+                        </ul>
+                    </li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/tecnoparque.html'>&#9889; Tecnoparque &#8227;</a>
+                        <ul>
+                            <li><a href='https://disenometrologia.blogspot.com/p/sobre-nosotros.html'>🤖 &#191;Qué es Tecnoparque?</a></li>
+                        </ul>
+                    </li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/emprendimiento.html'>💡 Emprendimiento &#8227;</a>
+                        <ul>
+                            <li><a href='https://www.fondoemprender.com/SitePages/RutaEmprendedora.aspx' target='_blank'>💰 Fondo Emprender</a></li>
+                        </ul>
+                    </li>
+                    <li><a href='https://disenometrologia.blogspot.com/p/agencia-publica-de-empleo.html'>💼 Agencia Pública de Empleo (APE)</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class='tabs-outer'>
+    <div class='tabs-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left tabs-fauxborder-left'>
+    <div class='fauxborder-right tabs-fauxborder-right'/>
+    <div class='region-inner tabs-inner'>
+      <b:section class='tabs' id='crosscol' maxwidgets='1' name='Cross-Column' showaddelement='yes'>
+        <b:widget id='HTML4' locked='false' title='carrusel' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- =====================================================
+     CARRUSEL 3D TIPO TORTA - CENTRO DE DISEÑO Y METROLOGÍA
+     (no depende de Bootstrap)
+     ===================================================== -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+  #carruselCMM {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #f4f8f3);
+    border: 2px solid rgba(57, 169, 0, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(57, 169, 0, 0.1);
+    width: 100%;
+    max-width: 1080px;
+    margin: 20px auto 0;
+    padding: 14px 8px 24px;
+    box-sizing: border-box;
+  }
+
+  #carruselCMM .cmm3d-escena {
+    width: 100%;
+    perspective: 1700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: pan-y;
+  }
+
+  #carruselCMM .cmm3d-anillo {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  #carruselCMM .cmm3d-tarjeta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #ffffff;
+    border: 3px solid #39a900;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.6s ease, border-color 0.3s ease;
+  }
+
+  #carruselCMM .cmm3d-tarjeta.activa {
+    opacity: 1;
+    border-color: #691b68;
+  }
+
+  #carruselCMM .cmm3d-tarjeta img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+    border: 0;
+    margin: 0;
+    transition: transform 0.3s ease;
+  }
+
+  #carruselCMM .cmm3d-tarjeta:hover img { transform: scale(1.03); }
+
+  /* Franja con el título y las acciones del banner activo */
+  #carruselCMM .cmm3d-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px auto 0;
+    padding: 8px 16px;
+    max-width: 700px;
+    background: #ffffff;
+    border-left: 5px solid #39a900;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  #carruselCMM .cmm3d-info h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #691b68;
+    font-weight: 700;
+  }
+
+  #carruselCMM .cmm3d-accion {
+    background: linear-gradient(135deg, #39a900, #2e8800);
+    color: #ffffff;
+    border: 0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(57, 169, 0, 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  #carruselCMM .cmm3d-accion:hover { transform: translateY(-2px); color: #ffffff; }
+
+  #carruselCMM .cmm3d-accion:focus-visible { outline: 3px solid #691b68; outline-offset: 2px; }
+
+  /* Riel gris con barra verde de 10 segundos pegada al borde inferior */
+  .carousel-progress-container {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background-color: #8c8c8c;
+    z-index: 1000;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+  }
+
+  .carousel-progress-bar {
+    height: 100%;
+    background-color: #39a900;
+    width: 0%;
+    box-shadow: 0 -2px 10px rgba(57, 169, 0, 0.9), 0 0 6px #39a900;
+  }
+
+  .carousel-progress-bar.active-progress { animation: carouselProgress 10s linear forwards; }
+
+  @keyframes carouselProgress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* Zoom */
+  .cmm3d-zoom {
+    position: fixed;
+    top: var(--cmm-top, 0px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 8px 10px;
+    box-sizing: border-box;
+    background: transparent;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 2147483647;
+  }
+
+  .cmm3d-zoom.active { opacity: 1; visibility: visible; }
+
+  .cmm3d-zoom-caja {
+    position: relative;
+    background: #ffffff;
+    border: 3px solid #39a900;
+    border-radius: 16px;
+    padding: 16px;
+    max-width: 1100px;
+    width: 94%;
+    box-sizing: border-box;
+    text-align: center;
+    pointer-events: auto;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .cmm3d-zoom-caja img { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--cmm-top, 0px) - 80px); max-height: calc(100dvh - var(--cmm-top, 0px) - 80px); object-fit: contain; border-radius: 8px; margin: 0 auto; }
+
+  .cmm3d-zoom-cerrar {
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #691b68;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .cmm3d-zoom-cerrar:hover { background: #39a900; }
+
+  /* =====================================================
+     VENTANA EMERGENTE DE BIENVENIDA - CDM
+     ===================================================== */
+  .bienvenida-overlay {
+    position: fixed;
+    top: var(--cmm-top, 0px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    z-index: 2147483647;
+  }
+
+  .bienvenida-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bienvenida-container {
+    position: relative;
+    font-family: 'Work Sans', sans-serif;
+    max-width: 680px;
+    width: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #f4f8f3 100%);
+    border-radius: 22px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border: 2.5px solid #39a900;
+    padding: 38px 28px 30px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #2d3748;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .bienvenida-overlay.active .bienvenida-container {
+    transform: scale(1) translateY(0);
+  }
+
+  .bienvenida-cerrar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #691b68;
+    color: #ffffff;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .bienvenida-cerrar:hover {
+    background: #39a900;
+    transform: rotate(90deg);
+  }
+
+  .bienvenida-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(57, 169, 0, 0.08);
+  }
+
+  .bienvenida-container h2 {
+    color: #691b68;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+  }
+
+  .bienvenida-text {
+    color: #475569;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 580px;
+    margin: 0 auto 22px auto;
+  }
+
+  .bienvenida-btn-entrar {
+    background: linear-gradient(135deg, #39a900, #2e8800);
+    color: #ffffff;
+    border: none;
+    padding: 11px 30px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(57, 169, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bienvenida-btn-entrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(57, 169, 0, 0.45);
+  }
+
+  .bienvenida-footer {
+    border-top: 1px solid rgba(57, 169, 0, 0.18);
+    padding-top: 16px;
+    margin-top: 22px;
+  }
+
+  .sena-tag {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #39a900;
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 600px) {
+    #carruselCMM { padding: 10px 4px 22px; border-radius: 14px; }
+    #carruselCMM .cmm3d-info { margin-top: 10px; padding: 8px 12px; gap: 8px; }
+    #carruselCMM .cmm3d-info h3 { font-size: 14px; width: 100%; text-align: center; }
+    .card-item-cmm, a.card-item-cmm { width: 150px; height: 110px; }
+    .cards-row-cmm { gap: 14px; }
+    .bienvenida-container { padding: 32px 20px 24px; }
+    .bienvenida-container h2 { font-size: 1.5rem; }
+    .bienvenida-text { font-size: 0.95rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #carruselCMM .cmm3d-anillo, #carruselCMM .cmm3d-tarjeta { transition: none; }
+  }
+</style>
+
+<div id="carruselCMM" aria-roledescription="carrusel">
+  <div class="cmm3d-escena" id="cmm3dEscena">
+    <div class="cmm3d-anillo" id="cmm3dAnillo"></div>
+  </div>
+
+  <div class="cmm3d-info" aria-live="polite">
+    <h3 id="cmm3dTitulo"></h3>
+    <a class="cmm3d-accion" id="cmm3dEnlace" href="#" target="_blank" rel="noopener noreferrer">Abrir enlace</a>
+    <button class="cmm3d-accion" id="cmm3dAmpliar" type="button">Ampliar</button>
+  </div>
+
+  <div class="carousel-progress-container">
+    <div class="carousel-progress-bar active-progress" id="progressBarCMM"></div>
+  </div>
+</div>
+
+<div class="cmm3d-zoom" id="cmm3dZoom">
+  <div class="cmm3d-zoom-caja">
+    <button class="cmm3d-zoom-cerrar" id="cmm3dCerrar" type="button" aria-label="Cerrar">&times;</button>
+    <img id="cmm3dZoomImg" src="" alt="Banner ampliado" />
+  </div>
+</div>
+
+<div class="bienvenida-overlay" id="modalBienvenidaCMM" role="dialog" aria-modal="true" aria-labelledby="tituloBienvenidaCMM">
+  <div class="bienvenida-container">
+    <button class="bienvenida-cerrar" type="button" onclick="cerrarBienvenidaCMM()" aria-label="Cerrar bienvenida">&times;</button>
+    <div class="bienvenida-badge">¡Bienvenidos a nuestra comunidad! 👋</div>
+    <h2 id="tituloBienvenidaCMM">Centro de Diseño y Metrología</h2>
+    <p class="bienvenida-text">
+      Un espacio diseñado con entusiasmo para nuestros aprendices, instructores y visitantes. Aquí encontrarás toda la información oficial, convocatorias, eventos y recursos que acompañarán tu proceso de formación.
+    </p>
+    <button class="bienvenida-btn-entrar" type="button" onclick="cerrarBienvenidaCMM()">Explorar el portal</button>
+    <div class="bienvenida-footer">
+      <span class="sena-tag">SENA Regional Distrito Capital</span>
+    </div>
+  </div>
+</div>
+<!-- =====================================================
+     ESTILOS Y ANIMACIONES DE TARJETAS (3D + GLOW)
+     ===================================================== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  .cards-container-cmm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1080px;
+    width: 100%;
+    margin: 35px auto 0;
+    perspective: 1000px;
+  }
+
+  .cards-row-cmm {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .card-item-cmm,
+  a.card-item-cmm {
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #f9fbf9 100%);
+    border: 2px solid #39a900;
+    border-radius: 16px;
+    width: 185px;
+    height: 125px;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    margin: 0;
+    text-decoration: none !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    box-shadow: 0 4px 15px rgba(57, 169, 0, 0.08);
+  }
+
+  .card-item-cmm::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(57, 169, 0, 0.15), transparent);
+  }
+
+  .card-item-cmm:hover::before { left: 150%; transition: left 0.7s ease-in-out; }
+
+  .card-item-cmm:hover,
+  a.card-item-cmm:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: #2e8800;
+    box-shadow: 0 15px 30px rgba(57, 169, 0, 0.25), 0 0 12px rgba(105, 27, 104, 0.15);
+  }
+
+  .card-item-cmm i {
+    font-size: 34px;
+    color: #691b68;
+    margin-bottom: 10px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+  }
+
+  .card-item-cmm:hover i { transform: scale(1.15) rotate(-5deg); color: #39a900; }
+
+  .card-item-cmm span {
+    color: #691b68;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+  }
+
+  .card-item-cmm:hover span { color: #2b122a; }
+
+  .modal-overlay-cmm {
+    position: fixed;
+    top: var(--cmm-top, 0px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 2147483647;
+  }
+
+  .modal-overlay-cmm.active { opacity: 1; visibility: visible; }
+
+  .modal-box-cmm {
+    background-color: #ffffff;
+    border: 2.5px solid #39a900;
+    border-radius: 18px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    transform: scale(0.7) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .modal-overlay-cmm.active .modal-box-cmm { transform: scale(1) translateY(0); }
+
+  .modal-box-cmm i {
+    font-size: 50px;
+    color: #691b68;
+    margin-bottom: 15px;
+    animation: pulseIcon 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseIcon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .modal-box-cmm h3 { color: #691b68; font-size: 18px; margin-bottom: 10px; text-transform: uppercase; }
+  .modal-box-cmm p { color: #555; font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
+
+  .modal-btn-cmm {
+    background: linear-gradient(135deg, #39a900, #2e8800);
+    color: #ffffff;
+    border: none;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(57, 169, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .modal-btn-cmm:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(57, 169, 0, 0.4); }
+</style>
+
+<div class="cards-container-cmm">
+  <div class="cards-row-cmm">
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Programas de Formación')">
+      <i class="fa-solid fa-list-ul"></i>
+      <span>Programas de Formación</span>
+    </div>
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Correo Institucional')">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Correo Institucional</span>
+    </div>
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Actualización de Datos')">
+      <i class="fa-solid fa-rotate"></i>
+      <span>Actualización de Datos</span>
+    </div>
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Normatividad')">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>Normatividad</span>
+    </div>
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Oferta de Empleo')">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Oferta de Empleo</span>
+    </div>
+  </div>
+
+  <div class="cards-row-cmm">
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Certificación')">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>Certificación</span>
+    </div>
+    <div class="card-item-cmm" onclick="mostrarMantenimientoCMM('Horarios de Formación')">
+      <i class="fa-solid fa-calendar-days"></i>
+      <span>Horarios de Formación</span>
+    </div>
+    <a class="card-item-cmm" href="https://disenometrologia.blogspot.com/p/cadena-de-formacion.html">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Egresados</span>
+    </a>
+  </div>
+</div>
+
+<div class="modal-overlay-cmm" id="modalMantenimientoCMM">
+  <div class="modal-box-cmm">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <h3 id="modalTituloCMM">Servicio en Mantenimiento</h3>
+    <p id="modalMensajeCMM">El módulo seleccionado se encuentra en mantenimiento programado. Por favor, intenta más tarde.</p>
+    <button class="modal-btn-cmm" onclick="cerrarMantenimientoCMM()">Aceptar</button>
+  </div>
+</div>
+
+<script>
+  /* ===== Menú del sitio: el zoom y los avisos se muestran DEBAJO de él ===== */
+  // Si el menú no se detecta solo, escribe aquí su selector, por ejemplo: '#menu-principal'
+  var CMM_SELECTOR_MENU = '';
+
+  function cmmAlturaMenu() {
+    var vw = window.innerWidth, vh = window.innerHeight, max = 0;
+    var lista = CMM_SELECTOR_MENU ? document.querySelectorAll(CMM_SELECTOR_MENU) : document.body.getElementsByTagName('*');
+    for (var i = 0; i < lista.length; i++) {
+      var el = lista[i];
+      if (el.closest && el.closest('#carruselCMM, .cmm3d-zoom, .modal-overlay-cmm, .bienvenida-overlay')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top > vh * 0.4) continue;
+      if (!CMM_SELECTOR_MENU) {
+        if (r.width < vw * 0.5 || r.height < 24 || r.height > 200) continue;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var z = parseInt(cs.zIndex, 10);
+        var flota = cs.position === 'fixed' || cs.position === 'sticky' || (cs.position !== 'static' && z >= 10);
+        if (!flota) continue;
+      }
+      if (r.bottom > max) max = r.bottom;
+    }
+    return max ? Math.min(Math.ceil(max) + 8, Math.round(vh * 0.45)) : 0;
+  }
+
+  /* ===== Ventana emergente de bienvenida (solo al principio) ===== */
+  (function () {
+    var modalBienvenida = document.getElementById('modalBienvenidaCMM');
+    if (!modalBienvenida) return;
+    document.body.appendChild(modalBienvenida);
+
+    var esInicio = window.location.pathname === '/' || window.location.pathname === '/index.html';
+    var yaVista = sessionStorage.getItem('cmm_bienvenida_vista');
+
+    window.cerrarBienvenidaCMM = function () {
+      modalBienvenida.classList.remove('active');
+      sessionStorage.setItem('cmm_bienvenida_vista', 'true');
+    };
+
+    if (esInicio && !yaVista) {
+      setTimeout(function () {
+        modalBienvenida.style.setProperty('--cmm-top', cmmAlturaMenu() + 'px');
+        modalBienvenida.classList.add('active');
+        sessionStorage.setItem('cmm_bienvenida_vista', 'true');
+      }, 400);
+    }
+
+    modalBienvenida.addEventListener('click', function (e) {
+      if (e.target === modalBienvenida) cerrarBienvenidaCMM();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalBienvenida.classList.contains('active')) {
+        cerrarBienvenidaCMM();
+      }
+    });
+  })();
+
+  /* ===== Carrusel 3D tipo torta ===== */
+  (function () {
+    // Para agregar o quitar banners, edita esta lista. "href" es opcional.
+    var banners = [
+      { t: "Tecnoparque 2026",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEgDMO0zAt2RW3LW8jzlO0W-kbDsNDAKP0X5BrhICmkLtLrwy4w5QLZ49E4R2sMaI7MFJaHgS9Bo5ICdTvPXe78CjV8m0ZdmLR6-qAQQ5BgSWIcYnamzuSqNy2KROiYWZojs5_jPC0gIEngbKGzPqD5InI6kogI-lbyLh-ST6XMKq9ro0KmUiEcFNTRhpIDY" },
+      { t: "Formulario de certificación", href: "https://docs.google.com/forms/d/e/1FAIpQLSdI-nqK-pE8owuO7wd_J53nR8ZHD4AzIClWiOBptYZnz90BDA/viewform",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEiTzarRqs-7hI3M3Uh5V-HqEbb0lXboBvDkftS9juHVFgszso-ByUGoNmikK7OYrrSHzd010ecFaq8W_Hsg4m4JOcJFn2-tIHh9-vaQsYMYkD_zoae3OEoH89YFznmFvc9dYyV55nctqBLlZL14Y_FQyotxUjUx2Dc8yX_WpHQTqoFmj9t5y8or4zSAiLPq=s1600" },
+      { t: "Actualización de datos", href: "https://forms.office.com/Pages/ResponsePage.aspx?id=gcPCyy4vk02R0VBskxas51Sxkvz3ElFKt1dhtXTrDd9UNU9KWlFONU41RFNQSE5YTFpJV0QxMzNJOS4u",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEgpisYsHpaL_FzOaS3jxg5S31jYJFL7TYoqylvO12g3DUgwWyRQx9-WsXMuR3r3b4U9EFNb5gJpmxShlTmSZzGm7yhytnlGljLa2JwmiYaHSmw5RkZ8eAJfKmkf7DERutrsmjxZnpWrdpkt5ip_C6vnoX3vzSuaxpFT5gzJnmrIBQQjmVJ8XU4QrQye4OMN" },
+      { t: "Información ICFES",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEj0YuKDdxLqq9hUQ7H7A3XILSGYx6W4Q5OlMdyB_MNlJkn1rJ9y8nzq93ZhcWhxoxQoW5OnobFpOpzFryowcXDt9EejHovLjKdmF2DAJy8uwFnpzqeXHFeT9KSZupnFjq9_SzwdhG04uH0FYnYGt4rvm67WPlDsmTIwb06UCviYArkJGS1X6aAHeCVgGzHT" },
+      { t: "Brigadistas Torre Occidental",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEjNf2lx8QtmLcWpebaGswi1eLbQ0zO19hyxYZe1u_NFaTD3Nl_aIN9Kc8WI-Pj-ZHB18moaTQGsgfxBKLmSAHYX21NgZyZyUopzDgX1DLQOrWHYaVdBFr9ddZfQdY0btR6DR9woBbGDSFin4xBzlV-bOS5UuSINHt3TKpfniaLFxSCCg664Nd_YnbVtFBB_" },
+      { t: "Brigadistas Torre Oriental",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEjTkhRZXgzRzRR9ILuOP409DqJQW5p20frsYqHGNAxkPZRLBrPT50bnFm6iKvnbAV6cjkwPriSI9X96gboHifKaM6AXjxnW9QuomltFGGT3kL8-145YC625Oi5MUMJzkXyWCGdb0Blsanxk1-ywOEsdw1tU6EhRMLLjS_vte71lzG6fa_8XJmqWsEA4Bt0s" },
+      { t: "Brigadistas Tecnoparque",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEg2Tb9zViXeipYMiRgf2JiPZZKIqVUauTQaPg6SCPIba-JpaWQkSJ_2L_Gky-_bkepm-BgkHQyiwvr1qDoEIwMsaxsrViJ29DTVwzH6-s5SyATHIgFn-YdnZ0Qum_qxqCjwd34AOIIWoJLSxTCEldYh87yF-DKR-ptUaWTzTuoCZQYoHOyz4VO4qTPIi5_c" },
+      { t: "Canales de comunicación (PQRS)",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEjOF_BuMG3mQ11t99uBOxv3di2BYaqBegvMC7xLW0Xx8uLqbQXxnwSCeMTr3ctNhvEruoXWiWkA-BMels9P3aSjXV_OmplIemk0SoW0PVjFyaAMAajAypVHdNbgIC8B7FTqiJK0aNqAEORwwof-UEK-Ug4cXeofu3ThmA-_0LEQUvgwCo4YHo-U3q95YHhk" },
+      { t: "Alerta de seguridad (TIC)",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEgrunD4dTMewdF77mhf-mj9qpq4zIasjH4sGotrw1CsVEIbqZzEofgavbRLH0Jhdc6ZhTzVRZTrY738myszlhHQ00Zj6CbXamETC9ir8S7lvgVGVUeRGPBY1RdIaee-gIUoiCt7B7X5ZPuZCcGjr_0I2IAmc1WtOnR60I8VpZnEsANBAoBYBWakQnuaqkPM" },
+      { t: "Formulario", href: "https://docs.google.com/forms/d/1ZXGS1jlTEfmqtP-Lt14w37lEDEqPJLnnC1LvIBVMsec/viewform?edit_requested=true",
+        img: "https://blogger.googleusercontent.com/img/a/AVvXsEi_5LriZXS62BWtO1HOE7Py2LzrYO3JPto0NV3_VN-aQi_XQkriJPt8BxGig0euOpKrJQgd17hs4-SFuH1n9lkXoJoPVKgO4n4R2eqBgJGqSmmzxjmF5lh7kDF3KnlL0hfOoRxTmxI76m5nvUT12I5UQJmVnUGgFN-ACmDfPZN6s9pNLG1iRPbuHd29goFO" }
+    ];
+
+    var N = banners.length, paso = 360 / N, actual = 0, giro = 0, radio = 0, pausado = false, ultimoArrastre = 0;
+    var escena = document.getElementById('cmm3dEscena');
+    var anillo = document.getElementById('cmm3dAnillo');
+    var barra = document.getElementById('progressBarCMM');
+    var titulo = document.getElementById('cmm3dTitulo');
+    var enlace = document.getElementById('cmm3dEnlace');
+    var zoom = document.getElementById('cmm3dZoom');
+    document.body.appendChild(zoom);  // queda por encima del menú del sitio
+
+    var tarjetas = banners.map(function (b, i) {
+      var t = document.createElement('div');
+      t.className = 'cmm3d-tarjeta';
+      var im = document.createElement('img');
+      im.src = b.img; im.alt = b.t; im.draggable = false;
+      t.appendChild(im);
+      t.addEventListener('click', function () {
+        if (Date.now() - ultimoArrastre < 400) return;
+        if (i !== actual) { irA(i); }
+        else if (b.href) { window.open(b.href, '_blank', 'noopener'); }
+        else { ampliar(); }
+      });
+      anillo.appendChild(t);
+      return t;
+    });
+
+    // Radio calculado para que los N banners formen una torta cerrada
+    function medir() {
+      var cw = escena.clientWidth;
+      var w = cw < 600 ? cw * 0.8 : Math.min(560, cw * 0.6), h = w * 7 / 16;
+      radio = (w / 2) / Math.tan(Math.PI / N) + 14;
+      anillo.style.width = w + 'px'; anillo.style.height = h + 'px';
+      escena.style.height = (h + 24) + 'px';
+      tarjetas.forEach(function (t, i) {
+        t.style.width = w + 'px'; t.style.height = h + 'px';
+        t.style.transform = 'rotateY(' + (i * paso) + 'deg) translateZ(' + radio + 'px)';
+      });
+      aplicar();
+    }
+
+    function aplicar() {
+      anillo.style.transform = 'translateZ(' + (-radio) + 'px) rotateY(' + giro + 'deg)';
+      tarjetas.forEach(function (t, i) { t.classList.toggle('activa', i === actual); });
+      titulo.textContent = banners[actual].t;
+      if (zoom.classList.contains('active')) document.getElementById('cmm3dZoomImg').src = banners[actual].img;
+      if (banners[actual].href) { enlace.href = banners[actual].href; enlace.style.display = ''; }
+      else { enlace.style.display = 'none'; }
+    }
+
+    function reiniciarBarra() {
+      barra.classList.remove('active-progress');
+      void barra.offsetWidth;
+      barra.classList.add('active-progress');
+      barra.style.animationPlayState = pausado ? 'paused' : 'running';
+    }
+
+    function mover(dir) { actual = (actual + dir + N) % N; giro -= dir * paso; aplicar(); reiniciarBarra(); }
+    function irA(i) {
+      var d = i - actual;
+      if (d > N / 2) d -= N;
+      if (d < -N / 2) d += N;
+      actual = i; giro -= d * paso; aplicar(); reiniciarBarra();
+    }
+
+    function pausar(p) { pausado = p; barra.style.animationPlayState = p ? 'paused' : 'running'; }
+
+    // La barra verde manda: al terminar sus 10 segundos, el carrusel avanza
+    barra.addEventListener('animationend', function () { mover(1); });
+    escena.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pausar(true); });
+    escena.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse' && !zoom.classList.contains('active')) pausar(false);
+    });
+
+    // Deslizar con dedo o mouse
+    var x0 = null;
+    escena.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    escena.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { ultimoArrastre = Date.now(); mover(dx < 0 ? 1 : -1); }
+    });
+
+    // Zoom
+    function ampliar() {
+      document.getElementById('cmm3dZoomImg').src = banners[actual].img;
+      zoom.style.setProperty('--cmm-top', cmmAlturaMenu() + 'px');
+      zoom.classList.add('active'); pausar(true);
+    }
+    function cerrarZoom() { zoom.classList.remove('active'); pausar(false); }
+    document.getElementById('cmm3dAmpliar').onclick = ampliar;
+    document.getElementById('cmm3dCerrar').onclick = cerrarZoom;
+    zoom.addEventListener('click', function (e) { if (e.target === zoom) cerrarZoom(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && zoom.classList.contains('active')) cerrarZoom();
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') mover(-1);
+      if (e.key === 'ArrowRight') mover(1);
+    });
+
+    window.addEventListener('resize', medir);
+    medir();
+  })();
+
+  /* ===== Modal de mantenimiento ===== */
+  var modalCMM = document.getElementById('modalMantenimientoCMM');
+  document.body.appendChild(modalCMM);  // queda por encima del menú del sitio
+  var modalTituloCMM = document.getElementById('modalTituloCMM');
+  var modalMensajeCMM = document.getElementById('modalMensajeCMM');
+
+  function mostrarMantenimientoCMM(nombreModulo) {
+    modalTituloCMM.textContent = nombreModulo;
+    modalMensajeCMM.textContent = 'El módulo "' + nombreModulo + '" se encuentra actualmente en mantenimiento. Estamos trabajando para restablecer el servicio pronto.';
+    modalCMM.style.setProperty('--cmm-top', cmmAlturaMenu() + 'px');
+    modalCMM.classList.add('active');
+  }
+
+  function cerrarMantenimientoCMM() { modalCMM.classList.remove('active'); }
+
+  modalCMM.addEventListener('click', function (e) {
+    if (e.target === modalCMM) cerrarMantenimientoCMM();
+  });
+</script>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
+      </b:section>
+      <b:section class='tabs' id='crosscol-overflow' name='Cross-Column 2' showaddelement='no'/>
+    </div>
+    </div>
+    <div class='tabs-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+
+    <div class='main-outer'>
+    <div class='main-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+
+    <div class='fauxborder-left main-fauxborder-left'>
+    <div class='fauxborder-right main-fauxborder-right'/>
+    <div class='region-inner main-inner'>
+
+      <div class='columns fauxcolumns'>
+
+        <div class='fauxcolumn-outer fauxcolumn-center-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <div class='fauxcolumn-outer fauxcolumn-left-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <div class='fauxcolumn-outer fauxcolumn-right-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <!-- corrects IE6 width calculation -->
+        <div class='columns-inner'>
+
+        <div class='column-center-outer'>
+        <div class='column-center-inner'>
+          <b:section class='main' id='main' name='Main' showaddelement='no'>
+            <b:widget id='Blog1' locked='false' title='Entradas del blog' type='Blog' version='1'>
+              <b:widget-settings>
+                <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+                <b:widget-setting name='commentLabel'>Comentarios</b:widget-setting>
+                <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+                <b:widget-setting name='authorLabel'>Publicado por</b:widget-setting>
+                <b:widget-setting name='showCommentLink'>false</b:widget-setting>
+                <b:widget-setting name='postLocationLabel'>undefined</b:widget-setting>
+                <b:widget-setting name='showAuthor'>true</b:widget-setting>
+                <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                <b:widget-setting name='timestampLabel'>a la/s</b:widget-setting>
+                <b:widget-setting name='reactionsLabel'/>
+                <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+                <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+                <b:widget-setting name='showLabels'>true</b:widget-setting>
+                <b:widget-setting name='showLocation'>false</b:widget-setting>
+                <b:widget-setting name='postLabelsLabel'>-</b:widget-setting>
+                <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+                <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+                <b:widget-setting name='showReactions'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='top'>
+  <b:if cond='!data:mobile'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.isDateStart and not data:post.isFirstPost'>
+          &lt;/div&gt;&lt;/div&gt;
+        </b:if>
+        <b:if cond='data:post.isDateStart'>
+          &lt;div class=&quot;date-outer&quot;&gt;
+        </b:if>
+        <b:if cond='data:post.dateHeader'>
+          <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+        </b:if>
+        <b:if cond='data:post.isDateStart'>
+          &lt;div class=&quot;date-posts&quot;&gt;
+        </b:if>
+        <div class='post-outer'>
+          <b:include data='post' name='post'/>
+          <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+        </div>
+
+        <!-- Ad -->
+        <b:if cond='data:post.includeAd'>
+          <div class='inline-ad'>
+            <data:adCode/>
+          </div>
+        </b:if>
+      </b:loop>
+      <b:if cond='data:numPosts != 0'>
+        &lt;/div&gt;&lt;/div&gt;
+      </b:if>
+    </div>
+    <!-- navigation -->
+    <b:include name='nextprev'/>
+
+    <!-- feed links -->
+    <b:include name='feedLinks'/>
+
+  <b:else/>
+    <b:include name='mobile-main'/>
+  </b:if>
+</b:includable>
+<b:includable id='backlinkDeleteIcon' var='backlink'/>
+              <b:includable id='backlinks' var='post'/>
+              <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+              <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+              <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+              <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+              <b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4><data:post.commentLabelFull/>:</h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+              &#160;
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+              &#160;
+          </b:if>
+
+          <data:post.commentRangeText/>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+          </b:if>
+        </span>
+      </b:if>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+          <b:loop values='data:post.comments' var='comment'>
+            <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+              <b:if cond='data:comment.favicon'>
+                <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+              </b:if>
+              <a expr:name='data:comment.anchorName'/>
+              <b:if cond='data:blog.enabledCommentProfileImages'>
+                <data:comment.authorAvatarImage/>
+              </b:if>
+              <b:if cond='data:comment.authorUrl'>
+                <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+              <b:else/>
+                <data:comment.author/>
+              </b:if>
+              <data:commentPostedByMsg/>
+            </dt>
+            <dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'>
+              <b:if cond='data:comment.isDeleted'>
+                <span class='deleted-comment'><data:comment.body/></span>
+              <b:else/>
+                <p>
+                  <data:comment.body/>
+                </p>
+              </b:if>
+            </dd>
+            <dd class='comment-footer'>
+              <span class='comment-timestamp'>
+                <a expr:href='data:comment.url' title='comment permalink'>
+                  <data:comment.timestamp/>
+                </a>
+                <b:include data='comment' name='commentDeleteIcon'/>
+              </span>
+            </dd>
+          </b:loop>
+        </dl>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:elseif cond='data:post.allowComments'/>
+          <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+        </b:if>
+      </p>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+  </div>
+</b:includable>
+              <b:includable id='feedLinks'>
+  <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+              <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+              <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+              <b:includable id='mobile-index-post' var='post'>
+  <div class='mobile-date-outer date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <div class='date-header'>
+        <span><data:post.dateHeader/></span>
+      </div>
+    </b:if>
+
+    <div class='mobile-post-outer'>
+      <a expr:href='data:post.url'>
+        <h3 class='mobile-index-title entry-title' itemprop='name'>
+          <data:post.title/>
+        </h3>
+
+        <div class='mobile-index-arrow'>&amp;rsaquo;</div>
+
+        <div class='mobile-index-contents'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <div class='mobile-index-thumbnail'>
+              <div class='Image'>
+                <img expr:src='data:post.thumbnailUrl'/>
+              </div>
+            </div>
+          </b:if>
+
+          <div class='post-body'>
+            <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+          </div>
+        </div>
+
+        <div style='clear: both;'/>
+      </a>
+
+      <div class='mobile-index-comment'>
+        <b:include cond='data:blog.pageType != &quot;static_page&quot;                          and data:post.allowComments                          and data:post.numComments != 0' data='post' name='comment_count_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+              <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+              <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+              <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+    </b:if>
+    <div class='date-posts'>
+      <div class='post-outer'>
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+          <b:if cond='data:post.title'>
+            <h3 class='post-title entry-title' itemprop='name'>
+              <b:if cond='data:post.link'>
+                <a expr:href='data:post.link'><data:post.title/></a>
+              <b:elseif cond='data:post.url and data:blog.url != data:post.url'/>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              <b:else/>
+                <data:post.title/>
+              </b:if>
+            </h3>
+          </b:if>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+  </b:includable>
+              <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'><data:newerPageTitle/></a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'><data:olderPageTitle/></a>
+      </span>
+    </b:if>
+
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+
+    <b:if cond='data:mobileLinkUrl'>
+      <div class='blog-mobile-link'>
+        <a expr:href='data:mobileLinkUrl'><data:mobileLinkMsg/></a>
+      </div>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+              <b:includable id='post' var='post'>
+  <div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+    <b:if cond='data:post.firstImageUrl'>
+      <meta expr:content='data:post.firstImageUrl' itemprop='image_url'/>
+    </b:if>
+    <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+    <meta expr:content='data:post.id' itemprop='postId'/>
+
+    <a expr:name='data:post.id'/>
+    <b:if cond='data:post.title'>
+      <h3 class='post-title entry-title' itemprop='name'>
+      <b:if cond='data:post.link or (data:post.url and data:blog.url != data:post.url)'>
+        <a expr:href='data:post.link ? data:post.link : data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+      </h3>
+    </b:if>
+
+    <div class='post-header'>
+    <div class='post-header-line-1'/>
+    </div>
+
+    <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
+    <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' expr:itemprop='(data:blog.metaDescription ? &quot;&quot; : &quot;description &quot;) + &quot;articleBody&quot;'>
+      <data:post.body/>
+      <div style='clear: both;'/> <!-- clear for photos floats -->
+    </div>
+
+    <b:if cond='data:post.hasJumpLink'>
+      <div class='jump-link'>
+        <a expr:href='data:post.url + &quot;#more&quot;' expr:title='data:post.title'><data:post.jumpText/></a>
+      </div>
+    </b:if>
+
+    <div class='post-footer'>
+    <div class='post-footer-line post-footer-line-1'>
+      <span class='post-author vcard'>
+        <b:if cond='data:top.showAuthor'>
+          <data:top.authorLabel/>
+            <b:if cond='data:post.authorProfileUrl'>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                <a class='g-profile' expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                  <span itemprop='name'><data:post.author/></span>
+                </a>
+              </span>
+            <b:else/>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <span itemprop='name'><data:post.author/></span>
+              </span>
+            </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-timestamp'>
+        <b:if cond='data:top.showTimestamp'>
+          <data:top.timestampLabel/>
+          <b:if cond='data:post.url'>
+            <meta expr:content='data:post.url.canonical' itemprop='url'/>
+            <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+          </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-comment-link'>
+        <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                          and data:post.allowComments' data='post' name='comment_count_picker'/>
+      </span>
+
+      <span class='post-icons'>
+        <!-- email post links -->
+        <b:if cond='data:post.emailPostUrl'>
+          <span class='item-action'>
+          <a expr:href='data:post.emailPostUrl' expr:title='data:top.emailPostMsg'>
+            <img alt='' class='icon-action' height='13' src='https://resources.blogblog.com/img/icon18_email.gif' width='18'/>
+          </a>
+          </span>
+        </b:if>
+
+        <!-- quickedit pencil -->
+        <b:include data='post' name='postQuickEdit'/>
+      </span>
+
+      <!-- share buttons -->
+      <div class='post-share-buttons goog-inline-block'>
+        <b:include cond='data:post.sharePostUrl' data='post' name='shareButtons'/>
+      </div>
+
+      </div>
+
+      <div class='post-footer-line post-footer-line-2'>
+      <span class='post-labels'>
+        <b:if cond='data:top.showPostLabels and data:post.labels'>
+          <data:postLabelsLabel/>
+          <b:loop values='data:post.labels' var='label'>
+            <a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='not data:label.isLast'>,</b:if>
+          </b:loop>
+        </b:if>
+      </span>
+      </div>
+
+      <div class='post-footer-line post-footer-line-3'>
+      <span class='post-location'>
+        <b:if cond='data:top.showLocation and data:post.location'>
+          <data:postLocationLabel/>
+          <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+        </b:if>
+      </span>
+      </div>
+      <b:if cond='data:post.authorAboutMe'>
+        <div class='author-profile' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+          <b:if cond='data:post.authorPhoto.url'>
+            <img expr:src='data:post.authorPhoto.url' itemprop='image' width='50px'/>
+          </b:if>
+          <div>
+            <a class='g-profile' expr:href='data:post.authorProfileUrl' itemprop='url' rel='author' title='author profile'>
+              <span itemprop='name'><data:post.author/></span>
+            </a>
+          </div>
+          <span itemprop='description'><data:post.authorAboutMe/></span>
+        </div>
+      </b:if>
+    </div>
+  </div>
+</b:includable>
+              <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+              <b:includable id='shareButtons' var='post'>
+  <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showPinterestButton'><a class='goog-inline-block share-button sb-pinterest' expr:href='data:post.sharePostUrl + &quot;&amp;target=pinterest&quot;' expr:title='data:top.shareToPinterestMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToPinterestMsg/></span></a></b:if>
+</b:includable>
+<b:includable id='status-message'>
+  <b:if cond='data:navMessage'>
+  <div class='status-msg-wrap'>
+    <div class='status-msg-body'>
+      <data:navMessage/>
+    </div>
+    <div class='status-msg-border'>
+      <div class='status-msg-bg'>
+        <div class='status-msg-hidden'><data:navMessage/></div>
+      </div>
+    </div>
+  </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+              <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+              <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]></script>
+</b:includable>
+              <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        </div>
+
+        <div class='column-left-outer'>
+        <div class='column-left-inner'>
+          <aside>
+          <macro:include id='main-column-left-sections' name='sections'>
+            <macro:param default='0' name='num' value='0'/>
+            <macro:param default='sidebar-left' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>
+
+        <div class='column-right-outer'>
+        <div class='column-right-inner'>
+          <aside>
+          <macro:include id='main-column-right-sections' name='sections'>
+            <macro:param default='2' name='num' value='1'/>
+            <macro:param default='sidebar-right' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>
+
+        </div>
+
+        <div style='clear: both'/>
+      <!-- columns -->
+      </div>
+
+    <!-- main -->
+    </div>
+    </div>
+    <div class='main-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+
+    <footer>
+    <div class='footer-outer'>
+    <div class='footer-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left footer-fauxborder-left'>
+    <div class='fauxborder-right footer-fauxborder-right'/>
+    <div class='region-inner footer-inner'>
+      <macro:include id='footer-sections' name='sections'>
+        <macro:param default='2' name='num' value='2'/>
+        <macro:param default='footer' name='idPrefix'/>
+        <macro:param default='foot' name='class'/>
+        <macro:param default='false' name='includeBottom'/>
+      </macro:include>
+      <!-- outside of the include in order to lock Attribution widget -->
+      <b:section class='foot' id='footer-3' name='Footer' showaddelement='no'>
+        <b:widget id='Attribution1' locked='false' title='' type='Attribution'>
+          <b:widget-settings>
+            <b:widget-setting name='copyright'/>
+          </b:widget-settings>
+          <b:includable id='main'>
+    <div class='widget-content' style='text-align: center;'>
+      <b:if cond='data:attribution != &quot;&quot;'>
+       <data:attribution/>
+      </b:if>
+    </div>
+
+    <b:include name='quickedit'/>
+  </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    </div>
+    <div class='footer-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+    </footer>
+
+  <!-- content -->
+  </div>
+  </div>
+  <div class='content-cap-bottom cap-bottom'>
+    <div class='cap-left'/>
+    <div class='cap-right'/>
+  </div>
+  </div>
+  </div>
+
+  <script type='text/javascript'>
+    window.setTimeout(function() {
+        document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);
+      }, 10);
+  </script>
+</body>
+
+<macro:includable id='sections' var='col'>
+  <macro:if cond='data:col.num == 0'>
+  <macro:else/>
+    <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-1&quot;' preferred='yes' showaddelement='yes'/>
+
+    <macro:if cond='data:col.num &gt;= 2'>
+      <table border='0' cellpadding='0' cellspacing='0' mexpr:class='&quot;section-columns columns-&quot; + data:col.num'>
+      <tbody>
+      <tr>
+        <td class='first columns-cell'>
+          <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-1&quot;'/>
+        </td>
+
+        <td class='columns-cell'>
+          <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-2&quot;'/>
+        </td>
+
+        <macro:if cond='data:col.num &gt;= 3'>
+          <td class='columns-cell'>
+            <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-3&quot;'/>
+          </td>
+        </macro:if>
+
+        <macro:if cond='data:col.num &gt;= 4'>
+          <td class='columns-cell'>
+            <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-4&quot;'/>
+          </td>
+        </macro:if>
+      </tr>
+      </tbody>
+      </table>
+
+      <macro:if cond='data:col.includeBottom'>
+        <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-3&quot;' showaddelement='no'/>
+      </macro:if>
+    </macro:if>
+  </macro:if>
+</macro:includable>
+
+<b:section-contents id='sidebar-right-1'>
+  <b:widget id='HTML11' locked='false' title='División 2' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+        /* =====================================================
+   SEPARADOR · BÚSQUEDA RÁPIDA
+   ===================================================== */
+
+.cdm-busqueda-titulo {
+  width: 350px !important;
+  max-width: 100% !important;
+
+  margin: 28px auto 20px !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 9px !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  color: #003b64 !important;
+
+  font-size: 15px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 1.3px !important;
+  text-transform: uppercase !important;
+}
+
+
+/* =====================================================
+   LÍNEAS LATERALES
+   ===================================================== */
+
+.cdm-busqueda-titulo::before,
+.cdm-busqueda-titulo::after {
+  content: "" !important;
+
+  display: block !important;
+
+  flex: 1 !important;
+
+  height: 2px !important;
+
+  background: #39a900 !important;
+
+  border-radius: 5px !important;
+}
+
+
+/* =====================================================
+   ICONO DE LUPA
+   ===================================================== */
+
+.cdm-busqueda-icono {
+  display: inline-flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 25px !important;
+  height: 25px !important;
+
+  border-radius: 50% !important;
+
+  background: #39a900 !important;
+
+  color: #ffffff !important;
+
+  font-size: 13px !important;
+
+  line-height: 1 !important;
+
+  box-shadow: 0 3px 8px rgba(57,169,0,0.20) !important;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .cdm-busqueda-titulo {
+    width: calc(100% - 20px) !important;
+
+    font-size: 13px !important;
+
+    letter-spacing: 1px !important;
+
+    gap: 7px !important;
+  }
+
+  .cdm-busqueda-icono {
+    width: 23px !important;
+    height: 23px !important;
+
+    font-size: 12px !important;
+  }
+
+}
+
+</style>
+
+
+<!-- =====================================================
+     BÚSQUEDA RÁPIDA
+     ===================================================== -->
+
+<div class="cdm-busqueda-titulo">
+
+  <span class="cdm-busqueda-icono">
+    🔍
+  </span>
+
+  BÚSQUEDA RÁPIDA
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML8' locked='false' title='Germán Raimundo Robayo Cruz' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+/* TARJETA · SUBDIRECCIÓN */
+.subdireccion-card {
+  width: 290px;
+  margin: 30px auto;
+  padding: 0 0 22px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 18px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+}
+
+/* ENCABEZADO */
+.subdireccion-title {
+  background: #39a900;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 13px 15px;
+}
+
+/* FOTO */
+.subdireccion-photo-link {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 22px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.subdireccion-photo-box {
+  position: relative;
+  display: inline-block;
+  padding: 4px;
+  border: 2px solid #39a900;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.subdireccion-photo-box img {
+  display: block;
+  width: 175px;
+  height: auto;
+  border-radius: 10px;
+  transition: filter 0.3s ease;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+.subdireccion-photo-link:hover .subdireccion-photo-box {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 20px rgba(57,169,0,0.25),
+    0 0 0 3px rgba(57,169,0,0.08);
+}
+
+.subdireccion-photo-link:hover img {
+  filter: brightness(0.88);
+}
+
+/* INDICADOR DE INSTAGRAM */
+.subdireccion-instagram {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #39a900;
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 30px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  transition: transform 0.3s ease;
+}
+
+.subdireccion-photo-link:hover .subdireccion-instagram {
+  transform: scale(1.12);
+}
+
+/* CARGO */
+.subdireccion-role {
+  margin: 18px 20px 5px;
+  color: #555555;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* NOMBRE */
+.subdireccion-name {
+  margin: 0 18px;
+  color: #39a900;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* DETALLE INFERIOR */
+.subdireccion-linea {
+  width: 45px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: #f2c300;
+  border-radius: 10px;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .subdireccion-card {
+    width: 280px;
+    margin: 25px auto;
+    border-radius: 16px;
+  }
+
+  .subdireccion-photo-link {
+    margin-top: 20px;
+  }
+
+  .subdireccion-photo-box img {
+    width: 170px;
+  }
+
+  .subdireccion-role {
+    font-size: 14px;
+  }
+
+  .subdireccion-name {
+    font-size: 16px;
+  }
+}
+</style>
+
+<div class="subdireccion-card">
+
+  <!-- ENCABEZADO -->
+  <div class="subdireccion-title">
+    SUBDIRECCIÓN
+  </div>
+
+  <!-- FOTO CON ENLACE A INSTAGRAM -->
+  <a
+    href="https://www.instagram.com/subdireccioncdm/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="subdireccion-photo-link"
+    title="Visitar Instagram de la Subdirección"
+    aria-label="Visitar el Instagram de la Subdirección del Centro de Diseño y Metrología"
+  >
+    <div class="subdireccion-photo-box">
+
+      <img
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUAh2bhgzhdz68igw4OdYZeNzhtu7ITQ8ZXjdVCCE1CLy2oUFzXjrYjOnuLr9YcmNzsLcG4INwlXOlBWXve-nMB6aobvIeaEIVtgci6Bc8HCw4eA1X7-LZmnATugYrHMZy9J0nnhWilqzFn9y4VlZkw9PEKmXaF9KVOHI6945HO0fFwC8mWTJJoZJw-_eC/s1600/Retrato%20German%20Robayo.png"
+        alt="Germán Raimundo Robayo, subdirector encargado de Centro"
+        loading="lazy"
+      />
+
+      <span class="subdireccion-instagram" aria-hidden="true">
+        ◎
+      </span>
+
+    </img
+></div>
+  
+
+  <!-- CARGO ACTUALIZADO -->
+  <div class="subdireccion-role">
+    Subdirector (E) de Centro
+  </div>
+
+  <!-- NOMBRE -->
+  <p class="subdireccion-name">
+    Germán Raimundo Robayo
+  </p>
+
+  <!-- DETALLE INFERIOR -->
+  <div class="subdireccion-linea"></div>
+
+</a
+></div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML5' locked='false' title='Menu lateral obligatorio' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+
+/* =====================================================
+   PANEL DE SERVICIOS SENA · SIDEBAR
+   ===================================================== */
+
+.cdm-panel-servicios {
+  width: 350px !important;
+  max-width: 100% !important;
+  margin: 20px auto 30px !important;
+  padding: 0 !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #e1e6e1 !important;
+  border-radius: 18px !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.10) !important;
+}
+
+
+/* =====================================================
+   ENCABEZADO VERDE
+   ===================================================== */
+
+.cdm-panel-header {
+  margin: 0 !important;
+  padding: 20px 15px 17px !important;
+
+  background: #39a900 !important;
+
+  color: #ffffff !important;
+
+  text-align: center !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: 1px !important;
+  line-height: 1.2 !important;
+}
+
+
+/* DETALLE AMARILLO */
+
+.cdm-panel-header-line {
+  display: block !important;
+
+  width: 48px !important;
+  height: 4px !important;
+
+  margin: 10px auto 0 !important;
+
+  background: #f2c300 !important;
+
+  border-radius: 10px !important;
+}
+
+
+/* =====================================================
+   LISTA
+   ===================================================== */
+
+.cdm-panel-lista {
+  margin: 0 !important;
+  padding: 8px 15px !important;
+
+  list-style: none !important;
+
+  background: #ffffff !important;
+}
+
+
+/* =====================================================
+   ELEMENTOS
+   ===================================================== */
+
+.cdm-panel-lista li {
+  margin: 0 !important;
+  padding: 0 !important;
+
+  list-style: none !important;
+
+  border-bottom: 1px solid #eeeeee !important;
+}
+
+.cdm-panel-lista li:last-child {
+  border-bottom: none !important;
+}
+
+
+/* =====================================================
+   ENLACES
+   ===================================================== */
+
+.cdm-panel-lista li a {
+  display: flex !important;
+  align-items: center !important;
+
+  width: 100% !important;
+  min-height: 46px !important;
+
+  margin: 0 !important;
+  padding: 10px 8px !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  color: #123f63 !important;
+
+  text-decoration: none !important;
+  text-align: left !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+
+  line-height: 1.35 !important;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    padding-left 0.25s ease !important;
+}
+
+
+/* =====================================================
+   INDICADOR VERDE
+   ===================================================== */
+
+.cdm-panel-lista li a:before {
+  content: "" !important;
+
+  display: block !important;
+
+  flex: 0 0 7px !important;
+
+  width: 7px !important;
+  height: 7px !important;
+
+  margin-right: 12px !important;
+
+  background: #39a900 !important;
+
+  border-radius: 50% !important;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease !important;
+}
+
+
+/* =====================================================
+   HOVER
+   ===================================================== */
+
+.cdm-panel-lista li a:hover {
+  background: #f3f8ef !important;
+
+  color: #008f39 !important;
+
+  padding-left: 14px !important;
+}
+
+.cdm-panel-lista li a:hover:before {
+  background: #f2c300 !important;
+
+  transform: scale(1.4) !important;
+}
+
+
+/* =====================================================
+   PEQUEÑO PIE INSTITUCIONAL
+   ===================================================== */
+
+.cdm-panel-footer {
+  padding: 11px 10px 13px !important;
+
+  background: #f7f9f7 !important;
+
+  color: #777777 !important;
+
+  text-align: center !important;
+
+  font-size: 10px !important;
+  font-weight: 600 !important;
+
+  letter-spacing: 0.3px !important;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .cdm-panel-servicios {
+    width: calc(100% - 20px) !important;
+    max-width: 350px !important;
+    margin: 20px auto !important;
+  }
+
+  .cdm-panel-header {
+    font-size: 17px !important;
+  }
+
+  .cdm-panel-lista li a {
+    font-size: 12px !important;
+    min-height: 46px !important;
+  }
+
+}
+
+</style>
+<!-- =====================================================
+     SERVICIOS SENA
+     ===================================================== -->
+
+<div class="cdm-panel-servicios">
+
+
+  <!-- ENCABEZADO -->
+
+  <div class="cdm-panel-header">
+
+    SERVICIOS SENA
+
+    <span class="cdm-panel-header-line"></span>
+
+  </div>
+
+
+  <!-- LISTA -->
+
+  <ul class="cdm-panel-lista">
+
+
+    <li>
+      <a
+        href="http://www.sena.edu.co/es-co/sena/Paginas/quienesSomos.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        SOBRE LA ENTIDAD
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="https://www.sena.edu.co/es-co/ciudadano/Paginas/servicios_entidad.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        SERVICIOS DE LA ENTIDAD
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://oferta.senasofiaplus.edu.co/sofia-oferta/"
+        target="_blank"
+        rel="noopener noreferrer">
+        INSCRIPCIONES
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="https://sena.blackboard.com/webapps/portal/execute/tabs/tabAction?tabId=_552568_1&tab_tab_group_id=_183_1"
+        target="_blank"
+        rel="noopener noreferrer">
+        CURSOS DE INGLÉS
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://www.sena.edu.co/es-co/Paginas/default.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        PORTAL WEB
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://www.fondoemprender.com/SitePages/Home.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        FONDO EMPRENDER
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="https://agenciapublicadeempleo.sena.edu.co/Paginas/inicio.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        AGENCIA PÚBLICA DE EMPLEO
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="https://caprendizaje.sena.edu.co/sgva/SGVA_Diseno/pag/login.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        SISTEMA DE GESTIÓN VIRTUAL DE APRENDICES
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://biblioteca.sena.edu.co/"
+        target="_blank"
+        rel="noopener noreferrer">
+        SISTEMA DE BIBLIOTECAS
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="https://zajuna.sena.edu.co/"
+        target="_blank"
+        rel="noopener noreferrer">
+        PLATAFORMA DE APRENDIZAJE
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://compromiso.sena.edu.co/"
+        target="_blank"
+        rel="noopener noreferrer">
+        SIGA
+      
+    </a
+></li>
+
+
+    <li>
+      <a
+        href="http://www.sena.edu.co/es-co/sena/Paginas/estructura-organizacional.aspx"
+        target="_blank"
+        rel="noopener noreferrer">
+        ORGANIGRAMA
+      
+    </a
+></li>
+
+
+  </ul>
+
+
+  <!-- PIE -->
+
+  <div class="cdm-panel-footer">
+    Centro de Diseño y Metrología · SENA
+  </div>
+
+
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML7' locked='false' title='Divisió 1' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+        /* =====================================================
+   SEPARADOR · REDES SOCIALES
+   ===================================================== */
+
+.cdm-redes-titulo {
+  width: 350px !important;
+  max-width: 100% !important;
+
+  margin: 28px auto 20px !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  color: #003b64 !important;
+
+  font-size: 15px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+}
+
+
+/* =====================================================
+   LÍNEAS LATERALES
+   ===================================================== */
+
+.cdm-redes-titulo::before,
+.cdm-redes-titulo::after {
+  content: "" !important;
+
+  display: block !important;
+
+  flex: 1 !important;
+
+  height: 2px !important;
+
+  background: #39a900 !important;
+
+  border-radius: 5px !important;
+}
+
+
+/* =====================================================
+   DETALLE VERDE
+   ===================================================== */
+
+.cdm-redes-punto {
+  display: inline-block !important;
+
+  width: 8px !important;
+  height: 8px !important;
+
+  background: #39a900 !important;
+
+  border-radius: 50% !important;
+
+  box-shadow: 0 0 0 3px rgba(57,169,0,0.10) !important;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .cdm-redes-titulo {
+    width: calc(100% - 20px) !important;
+
+    font-size: 13px !important;
+
+    letter-spacing: 1.2px !important;
+
+    gap: 8px !important;
+  }
+
+}
+
+</style>
+
+
+<!-- =====================================================
+     REDES SOCIALES
+     ===================================================== -->
+
+<div class="cdm-redes-titulo">
+
+  <span class="cdm-redes-punto"></span>
+
+  REDES SOCIALES
+
+  <span class="cdm-redes-punto"></span>
+
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML1' locked='false' title='Redes SENA' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- Font Awesome para los iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+  #social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+
+  #social-icons a {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    background: #ffffff;
+    border: 2px solid #39a900;
+    color: #39a900;
+    font-size: 22px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(57, 169, 0, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #social-icons a::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+      135deg,
+      rgba(57, 169, 0, 0) 35%,
+      rgba(57, 169, 0, 0.12) 50%,
+      rgba(57, 169, 0, 0) 65%
+    );
+    transform: rotate(25deg);
+    transition: all 0.5s ease;
+  }
+
+  #social-icons a:hover::before {
+    top: 100%;
+    left: 100%;
+  }
+
+  #social-icons a:hover {
+    background: #39a900;
+    color: #ffffff;
+  }
+
+  /* Efectos distintos para que no se vean todos iguales */
+  .facebook:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 10px 22px rgba(57, 169, 0, 0.28);
+  }
+
+  .instagram:hover {
+    transform: translateY(-5px) scale(1.08) rotate(4deg);
+    box-shadow: 0 10px 22px rgba(57, 169, 0, 0.30);
+  }
+
+  .whatsapp:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 24px rgba(57, 169, 0, 0.32);
+  }
+
+  .youtube:hover {
+    transform: translateY(-5px) scale(1.08) rotate(-4deg);
+    box-shadow: 0 10px 22px rgba(57, 169, 0, 0.30);
+  }
+
+  .tiktok:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 12px 26px rgba(57, 169, 0, 0.34);
+  }
+</style>
+
+<div id="social-icons">
+  <a href="https://www.facebook.com/SENA/?locale2=ca_ES" target="_blank" rel="noopener noreferrer" class="facebook" title="Facebook" aria-label="Facebook">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+
+  <a href="https://www.instagram.com/senacomunica/?hl=es-la" target="_blank" rel="noopener noreferrer" class="instagram" title="Instagram" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="https://www.whatsapp.com/channel/0029VacR2nJJENxtWQLlmJ0r" target="_blank" rel="noopener noreferrer" class="whatsapp" title="WhatsApp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <a href="https://www.youtube.com/@SENAComunica" target="_blank" rel="noopener noreferrer" class="youtube" title="YouTube" aria-label="YouTube">
+    <i class="fab fa-youtube"></i>
+  </a>
+
+  <a href="https://www.tiktok.com/@senacomunica_?lang=es" target="_blank" rel="noopener noreferrer" class="tiktok" title="TikTok" aria-label="TikTok">
+    <i class="fab fa-tiktok"></i>
+  </a>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML2' locked='false' title='Búsqueda Rápida' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+        /* =====================================================
+   BUSCADOR · CENTRO DE DISEÑO Y METROLOGÍA
+   ===================================================== */
+
+.cdm-buscador {
+  width: 100% !important;
+  max-width: 350px !important;
+  margin: 18px auto 25px !important;
+  padding: 18px !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #e4e8e4 !important;
+  border-radius: 16px !important;
+
+  box-shadow: 0 7px 22px rgba(0,0,0,0.10) !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+
+/* =====================================================
+   ENCABEZADO
+   ===================================================== */
+
+.cdm-buscador-titulo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 0 0 13px !important;
+
+  color: #003b64 !important;
+
+  font-size: 16px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 0.3px !important;
+}
+
+
+/* PEQUEÑO DETALLE VERDE */
+
+.cdm-buscador-titulo::before {
+  content: "" !important;
+
+  width: 6px !important;
+  height: 22px !important;
+
+  margin-right: 9px !important;
+
+  background: #39a900 !important;
+
+  border-radius: 5px !important;
+}
+
+
+/* =====================================================
+   FORMULARIO
+   ===================================================== */
+
+.cdm-buscador-form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+
+/* =====================================================
+   CAJA DE BÚSQUEDA
+   ===================================================== */
+
+.cdm-buscador-caja {
+  display: flex !important;
+  align-items: center !important;
+
+  width: 100% !important;
+
+  padding: 4px !important;
+
+  box-sizing: border-box !important;
+
+  background: #f5f7f5 !important;
+
+  border: 1px solid #dfe5df !important;
+
+  border-radius: 11px !important;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease !important;
+}
+
+
+/* EFECTO AL SELECCIONAR */
+
+.cdm-buscador-caja:focus-within {
+  background: #ffffff !important;
+
+  border-color: #39a900 !important;
+
+  box-shadow: 0 0 0 3px rgba(57,169,0,0.10) !important;
+}
+
+
+/* =====================================================
+   CAMPO
+   ===================================================== */
+
+.cdm-buscador-input {
+  flex: 1 !important;
+
+  min-width: 0 !important;
+
+  height: 38px !important;
+
+  padding: 0 11px !important;
+
+  box-sizing: border-box !important;
+
+  border: none !important;
+
+  outline: none !important;
+
+  background: transparent !important;
+
+  color: #17436b !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  font-size: 12px !important;
+
+  font-weight: 500 !important;
+}
+
+
+/* PLACEHOLDER */
+
+.cdm-buscador-input::placeholder {
+  color: #8a938c !important;
+  opacity: 1 !important;
+}
+
+
+/* =====================================================
+   BOTÓN
+   ===================================================== */
+
+.cdm-buscador-boton {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 0 0 38px !important;
+
+  width: 38px !important;
+  height: 38px !important;
+
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  border: none !important;
+
+  border-radius: 8px !important;
+
+  background: #39a900 !important;
+
+  color: #ffffff !important;
+
+  cursor: pointer !important;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+
+/* ICONO */
+
+.cdm-buscador-boton svg {
+  width: 17px !important;
+  height: 17px !important;
+
+  fill: currentColor !important;
+}
+
+
+/* HOVER */
+
+.cdm-buscador-boton:hover {
+  background: #2f8f00 !important;
+
+  transform: translateY(-1px) !important;
+
+  box-shadow: 0 4px 10px rgba(57,169,0,0.25) !important;
+}
+
+
+/* =====================================================
+   TEXTO INFERIOR
+   ===================================================== */
+
+.cdm-buscador-ayuda {
+  margin: 10px 2px 0 !important;
+
+  color: #777777 !important;
+
+  text-align: center !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.4 !important;
+}
+
+
+/* DETALLE AMARILLO */
+
+.cdm-buscador-detalle {
+  width: 32px !important;
+  height: 3px !important;
+
+  margin: 11px auto 0 !important;
+
+  background: #f2c300 !important;
+
+  border-radius: 5px !important;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .cdm-buscador {
+    width: calc(100% - 20px) !important;
+    max-width: 350px !important;
+
+    padding: 16px !important;
+  }
+
+  .cdm-buscador-titulo {
+    font-size: 15px !important;
+  }
+
+}
+
+</style>
+
+
+<!-- =====================================================
+     BUSCADOR
+     ===================================================== -->
+
+<div class="cdm-buscador">
+
+
+  <!-- TÍTULO -->
+
+  <div class="cdm-buscador-titulo">
+    Búsqueda rápida
+  </div>
+
+
+  <!-- FORMULARIO -->
+
+  <form
+    action="https://disenometrologia.blogspot.com/search"
+    method="get"
+    target="_top"
+    class="cdm-buscador-form"
+  >
+
+    <div class="cdm-buscador-caja">
+
+
+      <!-- CAMPO -->
+
+      <input
+        type="text"
+        name="q"
+        class="cdm-buscador-input"
+        autocomplete="off"
+        placeholder="¿Qué estás buscando?"
+        aria-label="Buscar en el blog"
+      />
+
+
+      <!-- BOTÓN -->
+
+      <button
+        type="submit"
+        class="cdm-buscador-boton"
+        aria-label="Buscar"
+        title="Buscar"
+      >
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewbox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M10 2a8 8 0 1 0 4.9 14.3l4.4 4.4a1 1 0 0 0 1.4-1.4l-4.4-4.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/>
+        
+
+      
+
+    </path></svg
+></button
+></input
+></div>
+
+  
+
+
+  <!-- AYUDA -->
+
+  <div class="cdm-buscador-ayuda">
+    Encuentra rápidamente contenido del blog
+  </div>
+
+
+  <!-- DETALLE -->
+
+  <div class="cdm-buscador-detalle"></div>
+
+
+</form
+></div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML10' locked='false' title='videos' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<iframe width="230" height="215" src="https://www.youtube.com/embed/cK1va8WYkE8?si=TxCYQ3DzHnaWb5Hb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML9' locked='false' title='Actos administrativos' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- =========================================
+     BOTÓN DESTACADO · ACTOS ADMINISTRATIVOS
+     ========================================= -->
+
+<style>
+.cdm-actos-boton {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+
+  padding: 18px 20px;
+
+  background: linear-gradient(135deg, #39a900 0%, #2f8f00 100%);
+
+  color: #ffffff !important;
+  text-decoration: none !important;
+
+  text-align: center;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  border-radius: 12px;
+
+  border: 2px solid #39a900;
+
+  box-shadow:
+    0 6px 15px rgba(57,169,0,0.25),
+    0 2px 5px rgba(0,0,0,0.08);
+
+  transition: all 0.3s ease;
+}
+
+
+/* Línea amarilla decorativa */
+.cdm-actos-boton::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 3px;
+  background: #f2c300;
+  border-radius: 5px;
+}
+
+
+/* Efecto al pasar el mouse */
+.cdm-actos-boton:hover {
+  transform: translateY(-3px);
+
+  background: linear-gradient(135deg, #45bd00 0%, #39a900 100%);
+
+  box-shadow:
+    0 10px 22px rgba(57,169,0,0.32);
+
+  border-color: #39a900;
+}
+
+
+/* Ícono */
+.cdm-actos-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  margin-right: 9px;
+
+  background: #ffffff;
+  color: #39a900;
+
+  border-radius: 50%;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  vertical-align: middle;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+
+/* Texto pequeño */
+.cdm-actos-subtexto {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  opacity: 0.92;
+  letter-spacing: 0;
+}
+
+
+/* Adaptación móvil */
+@media (max-width: 500px) {
+
+  .cdm-actos-boton {
+    padding: 16px 14px;
+    font-size: 14px;
+  }
+
+  .cdm-actos-icono {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+}
+</style>
+
+
+<a
+  class="cdm-actos-boton"
+  href="https://disenometrologia.blogspot.com/p/actos-administrativos-2026.html">
+
+  <span class="cdm-actos-icono">✓</span>
+  CONSULTAR ACTOS ADMINISTRATIVOS
+
+  <span class="cdm-actos-subtexto">
+    Consulta y descarga los documentos publicados
+  </span>
+
+</a
+>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML6' locked='false' title='Facebook' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+        /* =====================================================
+   FACEBOOK · SENA
+   ===================================================== */
+
+.cdm-facebook {
+  width: 350px !important;
+  max-width: 100% !important;
+
+  margin: 20px auto 30px !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #e3e7e3 !important;
+  border-radius: 18px !important;
+
+  overflow: hidden !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.10) !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+
+/* =====================================================
+   EFECTO TARJETA
+   ===================================================== */
+
+.cdm-facebook:hover {
+  transform: translateY(-3px) !important;
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.13) !important;
+}
+
+
+/* =====================================================
+   ENCABEZADO
+   ===================================================== */
+
+.cdm-facebook-header {
+  padding: 16px 18px !important;
+
+  background: #39a900 !important;
+
+  color: #ffffff !important;
+
+  text-align: center !important;
+}
+
+
+/* TÍTULO */
+
+.cdm-facebook-titulo {
+  margin: 0 !important;
+
+  font-size: 16px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: 0.7px !important;
+
+  line-height: 1.2 !important;
+}
+
+
+/* SUBTÍTULO */
+
+.cdm-facebook-subtitulo {
+  margin: 6px 0 0 !important;
+
+  font-size: 11px !important;
+
+  font-weight: 500 !important;
+
+  opacity: 0.95 !important;
+}
+
+
+/* =====================================================
+   DETALLE AMARILLO
+   ===================================================== */
+
+.cdm-facebook-linea {
+  width: 42px !important;
+  height: 3px !important;
+
+  margin: 9px auto 0 !important;
+
+  background: #f2c300 !important;
+
+  border-radius: 10px !important;
+}
+
+
+/* =====================================================
+   CONTENEDOR FACEBOOK
+   ===================================================== */
+
+.cdm-facebook-feed {
+  width: 100% !important;
+
+  padding: 12px !important;
+
+  box-sizing: border-box !important;
+
+  background: #f7f8f7 !important;
+
+  text-align: center !important;
+}
+
+
+/* =====================================================
+   PLUGIN FACEBOOK
+   ===================================================== */
+
+.cdm-facebook-feed .fb-page {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+
+/* =====================================================
+   BOTÓN
+   ===================================================== */
+
+.cdm-facebook-boton {
+  display: block !important;
+
+  width: calc(100% - 24px) !important;
+
+  margin: 0 12px 14px !important;
+
+  padding: 11px 10px !important;
+
+  box-sizing: border-box !important;
+
+  border-radius: 10px !important;
+
+  background: #1877f2 !important;
+
+  color: #ffffff !important;
+
+  text-align: center !important;
+
+  text-decoration: none !important;
+
+  font-size: 11px !important;
+
+  font-weight: 800 !important;
+
+  letter-spacing: 0.3px !important;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+
+/* HOVER BOTÓN */
+
+.cdm-facebook-boton:hover {
+  background: #0d65d9 !important;
+
+  transform: translateY(-2px) !important;
+
+  box-shadow: 0 5px 12px rgba(24,119,242,0.25) !important;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .cdm-facebook {
+    width: calc(100% - 20px) !important;
+    max-width: 350px !important;
+  }
+
+}
+
+</style>
+<!-- =====================================================
+     FACEBOOK SENA
+     ===================================================== -->
+
+<div class="cdm-facebook">
+
+
+  <!-- ENCABEZADO -->
+
+  <div class="cdm-facebook-header">
+
+    <div class="cdm-facebook-titulo">
+      FACEBOOK SENA
+    </div>
+
+    <div class="cdm-facebook-subtitulo">
+      Información y actualidad institucional
+    </div>
+
+    <div class="cdm-facebook-linea"></div>
+
+  </div>
+
+
+  <!-- FEED -->
+
+  <div class="cdm-facebook-feed">
+
+    <div
+      class="fb-page"
+      data-href="https://www.facebook.com/SENA/"
+      data-tabs="timeline"
+      data-width="320"
+      data-height="500"
+      data-small-header="false"
+      data-adapt-container-width="true"
+      data-hide-cover="false"
+      data-show-facepile="true">
+    </div
+></div>
+
+  </div>
+
+
+  <!-- BOTÓN -->
+
+  <a
+    class="cdm-facebook-boton"
+    href="https://www.facebook.com/SENA/"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    VISITAR FACEBOOK DEL SENA
+
+<!-- =====================================================
+     FACEBOOK SDK
+     ===================================================== -->
+
+<div id="fb-root"></div>
+
+<script async="async" defer="defer" crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&amp;version=v20.0">
+</script
+></a
+></script></a
+>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='Stats1' locked='false' title='Nuestras visitas' type='Stats'>
+    <b:widget-settings>
+      <b:widget-setting name='showGraphicalCounter'>false</b:widget-setting>
+      <b:widget-setting name='showAnimatedCounter'>true</b:widget-setting>
+      <b:widget-setting name='showSparkline'>false</b:widget-setting>
+      <b:widget-setting name='sparklineStyle'>BLACK_TRANSPARENT</b:widget-setting>
+      <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+  <div class='widget-content'>
+    <!-- Content is going to be visible when data will be fetched from server. -->
+    <div expr:id='data:widget.instanceId + &quot;_content&quot;' style='display: none;'>
+      <!-- Counter and image will be injected later via AJAX call. -->
+      <b:if cond='data:showSparkline'>
+        <script src='https://www.gstatic.com/charts/loader.js' type='text/javascript'/>
+        <span expr:id='data:widget.instanceId + &quot;_sparklinespan&quot;' style='display:inline-block; width:75px; height:30px'/>
+      </b:if>
+      <span expr:class='&quot;counter-wrapper &quot; + (data:showGraphicalCounter ? &quot;graph-counter-wrapper&quot; : &quot;text-counter-wrapper&quot;)' expr:id='data:widget.instanceId + &quot;_totalCount&quot;'>
+      </span>
+      <b:include name='quickedit'/>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section-contents><b:section-contents id='footer-1'>
+  <b:widget id='HTML3' locked='false' title='' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style type="text/css">
+        footer{
+        width: 1000px;
+        height: 352px;
+        margin: 0 auto;
+        background-color: white;
+        border-top: 1px solid #eaeaea;
+    }
+    .info{
+        padding-left: 60px;
+        width: 430px;
+        display: inline-block;
+    }
+    .direccion{
+        padding-top: 50px;
+    }
+    .lineas{
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .negrilla{
+        font-size: 16px;
+        font-weight: bold;
+        font-family: "Work Sans";
+        color: #39a900;
+    }
+    .negrilla2{
+        font-family: "Work Sans";
+        color: #3d3d3d;
+        font-weight: bold;
+    }
+    span{
+        font-family: "Calibri";   
+        color: #3d3d3d;
+        }
+    #w{
+        padding-left: 15px;
+    }
+    img{
+        display: block;
+    }
+    .logo{
+        padding-top: 60px;
+    }
+    .cms{
+        padding-top: 35px;
+        height: 140px;
+    }
+    .imagenes{
+        display: inline-block;
+        padding-right: 60px;
+        padding-left: 35px;
+       float: right;
+    }
+    .rrss{
+        display: inline-block;
+    }
+</style>
+
+<footer>
+    <div class="info">
+        <section class="direccion">
+            <span class="negrilla">Dirección:</span><br />
+            <span>Calle 15 No. 31-42, SENA complejo Paloquemao, <br /> Bogotá D.C, Colombia</span>
+        </section>
+        <section class="lineas">
+            <span class="negrilla">Linea de atención a ciudadanos, empresarios y PQRS:</span><br />
+            <span>Bogotá:</span><span class="negrilla2"> 601 736 60 60</span><br />
+            <span>Línea gratuita resto del país:</span><span class="negrilla2"> 018000 910 270</span><br />
+            <span>Línea de WhatsApp:</span><span class="negrilla2"> 316 876 02 55</span>
+        </section>
+        <section>
+            <img class="rrss" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9P2WHzdnZJ5RPZfc7ndpzlbYzYELh9ArlsuBRObrxW6sCPnusfGkNNMMgQY5GJ_IRUeZtSeyQdvVGU_EGAWOT5pxdp0QkoORRrXtjC0rIq1rg4C4EnpjQE4guREOxzSloRPD_NDkCLwOtgw7hGnnzQpBwR-dz3LBlcRFYfyesEyAwTkA/s1600/image%205.png"/>
+            <span class="negrilla2" id="w">w w w . s e n a . e d u . c o</span><br />
+            <span class="negrilla">@ S E N A c o m u n i c a</span>
+        </section>
+    </div>
+    <div class="imagenes">
+        <img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8zSQAuuvtntKJ_X98578T1BUyNirmOm91PiJ5ZNgQvvlTYZjDb55W2581oLAjF05Y1j3y8VFNgrteWps26_4UHoTbsTaiPVK7VzbFNj_AKadSFzg-v6R7hcxwA_ubkoAFp3vMHhdOkaUnvS6b-kIJ9mt-EYZruQ1hAUWXbPWGRmUmxTk/s1600/Group%205.png"/>
+    </div>
+</footer>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+</b:section-contents><b:section-contents id='footer-2-1'/><b:section-contents id='footer-2-2'/></html>
