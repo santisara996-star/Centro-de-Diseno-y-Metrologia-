@@ -2089,7 +2089,7 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
 <div id='submenu-tooltip'/>
 
 <!-- Ventana flotante de bienvenida al inicio -->
-<div class='activo' id='modal-bienvenida-cdm'>
+<div id='modal-bienvenida-cdm'>
   <div class='card-bienvenida-cdm'>
     <div class='header-bienvenida-cdm'>
       <button aria-label='Cerrar' class='cerrar-x-cdm' id='cerrar-bienvenida-x' type='button'>&#10005;</button>
@@ -2380,6 +2380,20 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
         soloCerrarBienvenida();
         iniciarRecorridoMenu();
       });
+    }
+
+    /* La ventana de bienvenida y la guía aparecen cada vez que se entra de nuevo al blog
+       (una vez por visita; al navegar entre módulos no se repite) */
+    var mostrarBienvenida = true;
+    try {
+      if (sessionStorage.getItem("cdmBienvenidaVista")) {
+        mostrarBienvenida = false;
+      } else {
+        sessionStorage.setItem("cdmBienvenidaVista", "1");
+      }
+    } catch (e) {}
+    if (modalBienvenida && mostrarBienvenida) {
+      modalBienvenida.classList.add("activo");
     }
   }
 
@@ -2799,7 +2813,7 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
   <div class="cmm3d-dots" id="cmm3dDots"></div>
 
   <div class="cmm3d-info" aria-live="polite">
-    <span class="cmm3d-badge-num" id="cmm3dContador">1 / 10</span>
+    <span class="cmm3d-badge-num" id="cmm3dContador">1 / 9</span>
     <h3 id="cmm3dTitulo"></h3>
     <a class="cmm3d-accion" id="cmm3dEnlace" href="#" target="_blank" rel="noopener noreferrer">Abrir enlace</a>
     <button class="cmm3d-accion" id="cmm3dAmpliar" type="button">Ampliar</button>
@@ -3242,6 +3256,20 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
 <script>
   var CMM_SELECTOR_MENU = '';
 
+  /* El carrusel, las tarjetas y la sección de Navidad se muestran SOLO en la página de inicio */
+  var CMM_ES_INICIO = (function () {
+    var p = location.pathname;
+    return (p === '/' || p === '/index.html') && !/[?&](q|updated-max|max-results|by-date)=/.test(location.search);
+  })();
+  if (!CMM_ES_INICIO) {
+    ['navbarFestivoCMM', 'carruselCMM', 'seccion-navidad-cmm'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    var cmmTarjetas = document.querySelector('.cards-container-cmm');
+    if (cmmTarjetas) cmmTarjetas.style.display = 'none';
+  }
+
   function cmmAlturaMenu() {
     var vw = window.innerWidth, vh = window.innerHeight, max = 0;
     var lista = CMM_SELECTOR_MENU ? document.querySelectorAll(CMM_SELECTOR_MENU) : document.body.getElementsByTagName('*');
@@ -3265,6 +3293,7 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
 
   /* ===== Carrusel 3D Holográfico Coverflow ===== */
   (function () {
+    if (!CMM_ES_INICIO) return;
     var banners = [
       { t: "Tecnoparque 2026",
         img: "https://blogger.googleusercontent.com/img/a/AVvXsEgDMO0zAt2RW3LW8jzlO0W-kbDsNDAKP0X5BrhICmkLtLrwy4w5QLZ49E4R2sMaI7MFJaHgS9Bo5ICdTvPXe78CjV8m0ZdmLR6-qAQQ5BgSWIcYnamzuSqNy2KROiYWZojs5_jPC0gIEngbKGzPqD5InI6kogI-lbyLh-ST6XMKq9ro0KmUiEcFNTRhpIDY" },
@@ -3274,12 +3303,10 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
         img: "https://blogger.googleusercontent.com/img/a/AVvXsEgpisYsHpaL_FzOaS3jxg5S31jYJFL7TYoqylvO12g3DUgwWyRQx9-WsXMuR3r3b4U9EFNb5gJpmxShlTmSZzGm7yhytnlGljLa2JwmiYaHSmw5RkZ8eAJfKmkf7DERutrsmjxZnpWrdpkt5ip_C6vnoX3vzSuaxpFT5gzJnmrIBQQjmVJ8XU4QrQye4OMN" },
       { t: "Información ICFES",
         img: "https://blogger.googleusercontent.com/img/a/AVvXsEj0YuKDdxLqq9hUQ7H7A3XILSGYx6W4Q5OlMdyB_MNlJkn1rJ9y8nzq93ZhcWhxoxQoW5OnobFpOpzFryowcXDt9EejHovLjKdmF2DAJy8uwFnpzqeXHFeT9KSZupnFjq9_SzwdhG04uH0FYnYGt4rvm67WPlDsmTIwb06UCviYArkJGS1X6aAHeCVgGzHT" },
-      { t: "Brigadistas Torre Occidental",
-        img: "https://blogger.googleusercontent.com/img/a/AVvXsEjNf2lx8QtmLcWpebaGswi1eLbQ0zO19hyxYZe1u_NFaTD3Nl_aIN9Kc8WI-Pj-ZHB18moaTQGsgfxBKLmSAHYX21NgZyZyUopzDgX1DLQOrWHYaVdBFr9ddZfQdY0btR6DR9woBbGDSFin4xBzlV-bOS5UuSINHt3TKpfniaLFxSCCg664Nd_YnbVtFBB_" },
-      { t: "Brigadistas Torre Oriental",
-        img: "https://blogger.googleusercontent.com/img/a/AVvXsEjTkhRZXgzRzRR9ILuOP409DqJQW5p20frsYqHGNAxkPZRLBrPT50bnFm6iKvnbAV6cjkwPriSI9X96gboHifKaM6AXjxnW9QuomltFGGT3kL8-145YC625Oi5MUMJzkXyWCGdb0Blsanxk1-ywOEsdw1tU6EhRMLLjS_vte71lzG6fa_8XJmqWsEA4Bt0s" },
-      { t: "Brigadistas Tecnoparque",
-        img: "https://blogger.googleusercontent.com/img/a/AVvXsEg2Tb9zViXeipYMiRgf2JiPZZKIqVUauTQaPg6SCPIba-JpaWQkSJ_2L_Gky-_bkepm-BgkHQyiwvr1qDoEIwMsaxsrViJ29DTVwzH6-s5SyATHIgFn-YdnZ0Qum_qxqCjwd34AOIIWoJLSxTCEldYh87yF-DKR-ptUaWTzTuoCZQYoHOyz4VO4qTPIi5_c" },
+      { t: "Brigadistas Torre Occidental y Oriental",
+        img: "https://lh3.googleusercontent.com/d/1z2SmR_sgn7Y7gM2dPR8wBMIt78zCkymP=w1600" },
+      { t: "Brigadistas Subsede Tecnoparque",
+        img: "https://lh3.googleusercontent.com/d/124jekaC-NzC5p5Ca1MJS-u4WmJSN7tm0=w1600" },
       { t: "Canales de comunicación (PQRS)",
         img: "https://blogger.googleusercontent.com/img/a/AVvXsEjOF_BuMG3mQ11t99uBOxv3di2BYaqBegvMC7xLW0Xx8uLqbQXxnwSCeMTr3ctNhvEruoXWiWkA-BMels9P3aSjXV_OmplIemk0SoW0PVjFyaAMAajAypVHdNbgIC8B7FTqiJK0aNqAEORwwof-UEK-Ug4cXeofu3ThmA-_0LEQUvgwCo4YHo-U3q95YHhk" },
       { t: "Alerta de seguridad (TIC)",
