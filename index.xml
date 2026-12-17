@@ -5728,7 +5728,7 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
         <b:include name='quickedit'/>
       </div>
     </div>
-    <span class='cdm-visitas__sub'>Visitas totales</span>
+    <span class='cdm-visitas__sub'></span>
   </div>
 </b:includable>
   </b:widget>
