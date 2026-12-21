@@ -1,0 +1,166 @@
+<!-- =====================================================
+     ESTILOS PARA LA GALERÍA DE DISEÑO UNIFORME
+     ===================================================== -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+  .uniforme-container {
+    font-family: 'Work Sans', sans-serif;
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+    padding: 32px;
+    color: #2d3748;
+  }
+
+  .uniforme-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .uniforme-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .uniforme-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .uniforme-header h1 a {
+    color: #39a900;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .uniforme-header h1 a:hover {
+    color: #2e7d32;
+    text-decoration: underline;
+  }
+
+  /* Cuadrícula de Imágenes */
+  .uniforme-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .uniforme-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .uniforme-item {
+    background: #f8fafc;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .uniforme-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+  }
+
+  .uniforme-item a {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .uniforme-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+  }
+
+  .uniforme-item img:hover {
+    transform: scale(1.02);
+  }
+</style>
+
+<!-- =====================================================
+     ESTRUCTURA HTML
+     ===================================================== -->
+<div class="uniforme-container">
+  
+  <header class="uniforme-header">
+    <span class="uniforme-tag">Centro de Diseño y Metrología</span>
+    <h1>
+      <a href="https://disenometrologia.blogspot.com/2025/12/propuesta-de-diseno-uniforme-centro-de.html" target="_blank" rel="noopener">
+        Diseño Uniforme
+      </a>
+    </h1>
+  </header>
+
+  <div class="uniforme-grid">
+    
+    <!-- Imagen 1 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEicELk7keFgJ-xcbfsuACT_rX35pcFmuWWPmVSeaKe5PPMxuFftMYyifhW04hB67k_yjZs9ldCaFEbD-ZXEdxp16Qsu1-WXMkuMgPdCBQ_MIf6Y8VpY74fbxVnJ2krRx4pa73US3K7ZRHLvD6N3BcpI4_Auiu_M1336UxDgDAFHaMcrQ6ssNv_dkTptk-76" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEicELk7keFgJ-xcbfsuACT_rX35pcFmuWWPmVSeaKe5PPMxuFftMYyifhW04hB67k_yjZs9ldCaFEbD-ZXEdxp16Qsu1-WXMkuMgPdCBQ_MIf6Y8VpY74fbxVnJ2krRx4pa73US3K7ZRHLvD6N3BcpI4_Auiu_M1336UxDgDAFHaMcrQ6ssNv_dkTptk-76=w640-h358" alt="Diseño Uniforme 1" />
+      </a>
+    </div>
+
+    <!-- Imagen 2 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEhN-dSdBkiVSBwCBD7QJIAxy5NEO7ZDLwd2GXOGFvVbqJR_3ECXBT0g-Ov7Gf3BgJHatO7PjMDCTByJpZ7dBfxdtmNGrxLwg11XtbrZGub_BOH88Cz-UQpHobWkXuSD_nH80LU3a4xAcb1LvbPxXSTmjrmHK4mThNN0SsR-e0SVgvdr94mb2aKsy7qBIo7K" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhN-dSdBkiVSBwCBD7QJIAxy5NEO7ZDLwd2GXOGFvVbqJR_3ECXBT0g-Ov7Gf3BgJHatO7PjMDCTByJpZ7dBfxdtmNGrxLwg11XtbrZGub_BOH88Cz-UQpHobWkXuSD_nH80LU3a4xAcb1LvbPxXSTmjrmHK4mThNN0SsR-e0SVgvdr94mb2aKsy7qBIo7K=w640-h354" alt="Diseño Uniforme 2" />
+      </a>
+    </div>
+
+    <!-- Imagen 3 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEidDuPrLkmLauqx9BSxCQIXoDWVICeFuTVY-cgLpqCOJ9f9ZYr-bwg1Rrwiu2YaEME1chrCMgw5QZBlQpFiaDm0wE0DKqHSr-fb9InqmxXueTE0uJhCgnR8PS1Fy4mkkkiscYHfQfBT3JOrg6E5roVibCXWuxpBhMy8Q_IUbfnbwZ9bC_kGPHXkNJXUNYB3" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEidDuPrLkmLauqx9BSxCQIXoDWVICeFuTVY-cgLpqCOJ9f9ZYr-bwg1Rrwiu2YaEME1chrCMgw5QZBlQpFiaDm0wE0DKqHSr-fb9InqmxXueTE0uJhCgnR8PS1Fy4mkkkiscYHfQfBT3JOrg6E5roVibCXWuxpBhMy8Q_IUbfnbwZ9bC_kGPHXkNJXUNYB3=w640-h378" alt="Diseño Uniforme 3" />
+      </a>
+    </div>
+
+    <!-- Imagen 4 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEjoFwmpwF5Z6UfkpB-YKozuAQdjvbYt6EeScfpVNLTnmy1u9Mm1R-4F8ZOl5bMmfS8EbMrHAzeRXZPSvALWkYgB_hU6pEYlc-4nYp-4BmtbMJcj4_imHKiLcaHiTmFEl3F5qqK94nYfU7gzVLYpIyzSPol0PIrdlelkXTzZFDsLSZPjSX2Qviy3_GknO04r" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjoFwmpwF5Z6UfkpB-YKozuAQdjvbYt6EeScfpVNLTnmy1u9Mm1R-4F8ZOl5bMmfS8EbMrHAzeRXZPSvALWkYgB_hU6pEYlc-4nYp-4BmtbMJcj4_imHKiLcaHiTmFEl3F5qqK94nYfU7gzVLYpIyzSPol0PIrdlelkXTzZFDsLSZPjSX2Qviy3_GknO04r=w640-h376" alt="Diseño Uniforme 4" />
+      </a>
+    </div>
+
+    <!-- Imagen 5 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEh5A6Ea_c7e8mNL0RsQ2O5ejdA3StYPBmVg4ih9mH5nMC31hhUEGnILooZqq4coS3AP_HodJGgGlQFvgo71abDtGGfsIKZPcnrW5904y4cMObgFJPfCp3aOtFgoQW7ejkAI9uOnej9Cb1fO6tnoEJ_SEQsHhGbD2sjxiGujtPnZgDTEcMy9Lp4SdkEriHmo" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEh5A6Ea_c7e8mNL0RsQ2O5ejdA3StYPBmVg4ih9mH5nMC31hhUEGnILooZqq4coS3AP_HodJGgGlQFvgo71abDtGGfsIKZPcnrW5904y4cMObgFJPfCp3aOtFgoQW7ejkAI9uOnej9Cb1fO6tnoEJ_SEQsHhGbD2sjxiGujtPnZgDTEcMy9Lp4SdkEriHmo=w640-h374" alt="Diseño Uniforme 5" />
+      </a>
+    </div>
+
+    <!-- Imagen 6 -->
+    <div class="uniforme-item">
+      <a href="https://blogger.googleusercontent.com/img/a/AVvXsEghjLRLeY8458c3c_ewDqLkst0UboccgDJiew0i0LNSjIlVLG7h1ZQoEJ3ZRPs05Jb3SK2I2-OoN8BLjkC-j3HDIu06HwnSp_peGGHT5vJNUDPCGnGvsu7fUdN0UHkcwnzisJGHvMst5GWDDmRVE6ppQ4Aa87bg2972N5wNDsAkhRiWLZmWnqtQI2nNiXiG" target="_blank" rel="noopener">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEghjLRLeY8458c3c_ewDqLkst0UboccgDJiew0i0LNSjIlVLG7h1ZQoEJ3ZRPs05Jb3SK2I2-OoN8BLjkC-j3HDIu06HwnSp_peGGHT5vJNUDPCGnGvsu7fUdN0UHkcwnzisJGHvMst5GWDDmRVE6ppQ4Aa87bg2972N5wNDsAkhRiWLZmWnqtQI2nNiXiG=w640-h360" alt="Diseño Uniforme 6" />
+      </a>
+    </div>
+
+  </div>
+</div>
