@@ -1,0 +1,268 @@
+<style>
+  .sena-egresados-container {
+    font-family: 'Work Sans', Calibri, sans-serif;
+    font-size: 16px;
+    color: #00304d;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: justify;
+  }
+  .sena-main-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #38761d;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .sena-section-divider {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 40px 0;
+  }
+  .sena-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #38761d;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .sena-intro-box {
+    background: #f8fafc;
+    border-left: 4px solid #39a900;
+    padding: 15px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+  .sena-cta-box {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    margin: 25px 0;
+    text-align: center;
+  }
+  .sena-cta-title {
+    color: #00304d;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .sena-btn {
+    display: inline-block;
+    background-color: #39a900;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(57, 169, 0, 0.25);
+    margin-bottom: 25px;
+  }
+  .sena-btn:hover {
+    background-color: #2e8700;
+  }
+  /* Sección independiente: Presentación Informativa */
+  .sena-presentation-section {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    margin: 25px 0;
+    text-align: center;
+  }
+  .sena-presentation-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+  }
+  .sena-presentation-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  /* Visor responsivo para el archivo de Google Drive */
+  .sena-drive-viewer {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    height: 550px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+  }
+  .sena-drive-viewer iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 600px) {
+    .sena-drive-viewer {
+      height: 420px;
+    }
+  }
+  .sena-card-image-wrapper {
+    margin-bottom: 25px;
+  }
+  .sena-card-image-wrapper img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    display: block;
+    margin: 0 auto;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  .sena-qr-container {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    display: inline-block;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .sena-qr-container img {
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin: 0 auto 10px auto;
+    border-radius: 8px;
+  }
+</style>
+
+<div class="post-body entry-content sena-egresados-container">
+
+  <!-- Título Principal -->
+  <h1 class="sena-main-title"></h1>
+
+  <!-- 1. Sección Independiente: Presentación Informativa -->
+  <div class="sena-presentation-section">
+    <h3 class="sena-cta-title">📊 Información Relevante para Nuestros Egresados</h3>
+    <div class="sena-presentation-wrapper">
+      <iframe 
+        src="https://docs.google.com/presentation/d/1jwzTzEYSz1SVQxad1SQEqADww8WI87M9/embed?start=false&loop=false&delayms=3000" 
+        allowfullscreen="true" 
+        mozallowfullscreen="true" 
+        webkitallowfullscreen="true">
+      </iframe>
+    </div>
+  </div>
+
+  <hr class="sena-section-divider" />
+
+  <!-- 2. Bloque de Portafolio de Servicios para Egresados -->
+  <h2 class="sena-section-title">Portafolio de Servicios para Egresados</h2>
+
+  <div class="MsoNormal sena-intro-box">
+    <p style="margin-top: 0;">
+      Ser egresado del <strong>SENA</strong> es mucho más que haber culminado un proceso de formación. Es seguir haciendo parte de una comunidad que continúa creciendo, generando oportunidades y construyendo proyectos de vida.
+    </p>
+    <p>
+      Por eso, queremos invitarte a conocer nuestro <strong>Portafolio de Servicios para Egresados</strong>, en el que encontrarás diferentes alternativas y beneficios diseñados para acompañarte en tu crecimiento personal, profesional y laboral.
+    </p>
+    <p>
+      A través de este portafolio podrás conocer servicios de <strong>orientación e intermediación laboral, oportunidades de emprendimiento, fortalecimiento empresarial, formación, beneficios</strong> y otras alternativas que te permitirán seguir conectado con el SENA.
+    </p>
+    <p>
+      ¡No dejes pasar estas oportunidades! Te invitamos a consultar el portafolio, identificar los servicios que pueden aportar a tus metas y aprovechar todo lo que el SENA tiene para ti.
+    </p>
+    <p style="margin-bottom: 0; font-weight: 600; color: #38761d;">
+      Recuerda que, aunque hayas culminado tu formación, las puertas del SENA siguen abiertas para acompañarte en nuevos retos y oportunidades.
+    </p>
+  </div>
+
+  <div class="sena-cta-box">
+    <h3 class="sena-cta-title">📘 Consulta aquí nuestro Portafolio de Servicios</h3>
+    
+    <div>
+      <a href="https://drive.google.com/file/d/140yH6334M90pW6b8A8FcX4USVBsJ7oQe/view?usp=sharing" target="_blank" class="sena-btn">
+        Abrir portafolio en pantalla completa
+      </a>
+    </div>
+
+    <div class="sena-drive-viewer">
+      <iframe 
+        src="https://drive.google.com/file/d/140yH6334M90pW6b8A8FcX4USVBsJ7oQe/preview" 
+        allow="autoplay">
+      </iframe>
+    </div>
+  </div>
+
+  <hr class="sena-section-divider" />
+
+  <!-- 3. Bloque de Actualización de Datos -->
+  <h2 class="sena-section-title">Actualización de Datos</h2>
+
+  <div class="MsoNormal sena-intro-box">
+    <p style="margin-top: 0;">
+      Desde el <strong>SENA</strong> queremos seguir fortaleciendo los lazos que nos unen contigo. Por eso, te invitamos a realizar la actualización de tus datos personales y de contacto, así como de la información relacionada con tu trayectoria académica y laboral.
+    </p>
+    <p>
+      Esta actualización tiene como propósito mantener vigente la información de nuestros egresados, lo cual es fundamental para desarrollar estrategias institucionales de seguimiento, acompañamiento y fortalecimiento del vínculo entre los egresados y el SENA.
+    </p>
+    <p>
+      Además, contar con tus datos actualizados nos permitirá mantenerte informado(a) sobre <strong>oportunidades laborales, actividades, convocatorias, servicios, procesos de formación</strong> y demás beneficios que tenemos disponibles para ti.
+    </p>
+    <p style="margin-bottom: 0; font-weight: 600; color: #38761d;">
+      ¡Tu historia con el SENA continúa! Queremos seguir acompañándote en tu crecimiento personal y profesional.
+    </p>
+  </div>
+
+  <div class="sena-cta-box">
+    <h3 class="sena-cta-title">📋 Te invitamos a diligenciar el siguiente formulario</h3>
+    
+    <div>
+      <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=gcPCyy4vk02R0VBskxas51Sxkvz3ElFKt1dhtXTrDd9UNU9KWlFONU41RFNQSE5YTFpJV0QxMzNJOS4u" target="_blank" class="sena-btn">
+        Actualizar mis datos aquí
+      </a>
+    </div>
+
+    <div class="sena-card-image-wrapper">
+      <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=gcPCyy4vk02R0VBskxas51Sxkvz3ElFKt1dhtXTrDd9UNU9KWlFONU41RFNQSE5YTFpJV0QxMzNJOS4u" target="_blank">
+        <img src="https://i.postimg.cc/XY63RX6Z/EGRESADO-C.jpg" alt="Comunidad de Egresados SENA" />
+      </a>
+      <p style="text-align: center; padding-top: 8px; margin-bottom: 0; color: #64748b; font-size: 14px;">
+        Comunidad de Egresados SENA
+      </p>
+    </div>
+
+    <!-- Código QR ubicado ABAJO -->
+    <div class="sena-qr-container">
+      <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 12px; font-weight: 500;">
+        O escanea el código QR desde tu celular:
+      </p>
+      <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=gcPCyy4vk02R0VBskxas51Sxkvz3ElFKt1dhtXTrDd9UNU9KWlFONU41RFNQSE5YTFpJV0QxMzNJOS4u" target="_blank">
+        <img src="https://i.postimg.cc/WdZ7MSp2/Actualiza-tus-datos-qr.png" alt="Código QR Actualiza tus datos SENA" />
+      </a>
+    </div>
+  </div>
+
+</div>

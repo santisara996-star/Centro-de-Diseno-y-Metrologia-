@@ -1,0 +1,278 @@
+<!-- =====================================================
+     ESTILOS PROFESIONALES - ETAPA PRODUCTIVA (CMM)
+     ===================================================== -->
+<style>
+  .prod-container {
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2c3e50;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+
+  .prod-card {
+    background: #ffffff;
+    border: 1px solid rgba(57, 169, 0, 0.2);
+    border-radius: 16px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .prod-card:hover {
+    box-shadow: 0 12px 32px rgba(57, 169, 0, 0.1);
+  }
+
+  .prod-title {
+    color: #39a900;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f4ef;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prod-text {
+    font-size: 1rem;
+    color: #4a5568;
+    text-align: justify;
+    margin-bottom: 15px;
+  }
+
+  /* Estilos para enlaces de acción profesionales */
+  .prod-action-box {
+    background: #f9fafb;
+    border-left: 4px solid #39a900;
+    padding: 15px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prod-link {
+    color: #2b6cb0;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .prod-link:hover {
+    color: #39a900;
+    text-decoration: underline;
+  }
+
+  /* Contenedor de Carruseles internos optimizados */
+  .prod-carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    border: 1px solid #e2e8f0;
+    max-width: 650px;
+    margin: 20px auto;
+  }
+
+  .prod-carousel-wrapper .carousel-item {
+    aspect-ratio: 16 / 9;
+  }
+
+  .prod-carousel-wrapper .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Grid de Contacto */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .contact-item {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+  }
+
+  /* Contenedor de Videos Responsivos */
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .video-responsive {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<div class="prod-container">
+
+  <!-- SECCIÓN 1: ¿QUÉ ES LA ETAPA PRODUCTIVA? -->
+  <div class="prod-card">
+    <h2 class="prod-title">⚙️ ¿Qué es la Etapa Productiva?</h2>
+    <p class="prod-text">
+      Es la fase en la cual el Aprendiz SENA aplica, complementa, fortalece y consolida sus competencias técnicas y transversales en términos de conocimientos, habilidades, destrezas, actitudes y valores.
+    </p>
+    <p class="prod-text">
+      Permite resolver problemáticas reales del sector productivo mediante la aplicación de metodologías de autogestión y rigor técnico acordes al perfil del programa de formación.
+    </p>
+  </div>
+
+  <!-- SECCIÓN 2: VIDEOS INSTITUCIONALES -->
+  <div class="prod-card">
+    <h3 class="prod-title">📺 Documentación Audiovisual e Inducción</h3>
+    <div class="video-grid">
+      <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/ma9Z_xdqQTM" allowfullscreen="true"></iframe>
+      </div>
+      <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/LF1BKUewBmY" allowfullscreen="true"></iframe>
+      </div>
+      <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/-dFcP50Z8nI" allowfullscreen="true"></iframe>
+      </div>
+      <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/ZpGKKYwUoag" allowfullscreen="true"></iframe>
+      </div>
+      <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/WAabpFKEiSM" allowfullscreen="true"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: SOLICITUD DE VISITAS -->
+  <div class="prod-card">
+    <h3 class="prod-title">📋 Solicitud de Visitas de Etapa Productiva</h3>
+    <p class="prod-text">Gestiona el requerimiento formal de tus visitas de seguimiento corporativo:</p>
+    
+    <div class="prod-carousel-wrapper" id="carouselVisitas" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtxBt0kK6l55eU-mAt2jA0qPU99PDeZCYgOF8f48ip0TViNokjtmeRR5Ln4TScb8sOb5SraGxBY5BTlz9EdRkP-C-ULSoLO-oP8-FmV2EZCacKwT7w5Vw6ZS4vFs90oTl7Kx8fm3qGjq25vOs_bn3VNBHWmSG5skIeEcdVDyE9XS4ofm9hifJxWiRAxcpA/s1920/Piezas%20-%20Etapa%20Productiva%20(4).jpg" alt="Instrucciones Visita" />
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-action-box">
+      <span>📱 <b>Escanea el código QR superior o accede directamente al formulario:</b></span>
+      <a class="prod-link" href="https://forms.office.com/pages/responsepage.aspx?id=gcPCyy4vk02R0VBskxas53ing-HQwylJjfd8AlbfPUxUNk5LQ0dPVkpTRU5GWTlBTklVQTlRQVRTTC4u&route=shorturl" target="_blank" rel="noopener">👉 Formulario de Solicitud de Visita de Etapa Productiva</a>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: BITÁCORAS -->
+  <div class="prod-card">
+    <h3 class="prod-title">📊 Gestión de Bitácoras</h3>
+    <p class="prod-text">Registro y control periódico de avances de actividades en la etapa productiva:</p>
+
+    <div class="prod-carousel-wrapper" id="carouselBitacoras" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhL9Iagcn39NyTKF8MYPEz_QyjPqv0h98Rz-kAa03wySoWt4CUnbEZiKXq-SLekIYqq1kHEL6yQoecwSG_klq_L4ctsvfMgWIutMKCFVdKoUuu9udgaGM-qkzDOLSRCwkQNNmhuXmQeDciBL0wPN1cMVE8qHajC71s4yNLcaxpLAfGZf3vMaobDpjMSL8pb/s1920/Piezas%20-%20Etapa%20Productiva%20(1)%20(1).jpg" alt="Instrucciones Bitácoras" />
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-action-box">
+      <span>📥 <b>Descarga o visualiza la plantilla oficial:</b></span>
+      <a class="prod-link" href="https://drive.google.com/drive/folders/1cP6U1JRoLKqtLmCujTFKz1kotKDz339e" target="_blank" rel="noopener">👉 Descargar Formato de Bitácoras (Google Drive)</a>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5: ALTERNATIVAS DIFERENTES -->
+  <div class="prod-card">
+    <h3 class="prod-title">🔄 Convocatoria de Alternativas Diferentes a Contrato de Aprendizaje</h3>
+    <p class="prod-text">Revisa las opciones válidas para el cumplimiento de tu certificación:</p>
+
+    <div class="prod-carousel-wrapper">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgd8QuEO1DX_B4USwTLcPjeDA9uColqdz4F1y_YZMfix88NMU9ixz_pZX29sPh8EXZNdV91tALo8rKNQjXQTpCnX0joqmMeNrtdbRMztJuJyUOVP2Xzg14sQ6JiertN8O_FWg1CizSP170cPp-FzN2FZ9yG4NeEWbMUsyium7HuhIGJwjLNSXMComwUecBl/s1920/Piezas%20-%20Etapa%20Productiva%20(2)%20(1).jpg" alt="Convocatoria Alternativas" />
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-action-box">
+      <a class="prod-link" href="https://forms.office.com/r/Vwre46HpZX" target="_blank" rel="noopener">👉 Registro de Alternativas Diferentes a Contrato de Aprendizaje</a>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 6: OPORTUNIDADES DE PASANTÍAS -->
+  <div class="prod-card">
+    <h3 class="prod-title">🚀 Oportunidades de Pasantías Disponibles</h3>
+    <p class="prod-text">Explora las ofertas activas para el desarrollo de prácticas:</p>
+
+    <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+      <div class="prod-carousel-wrapper" style="margin: 0 auto; width: 100%;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhz_nLkugb4a6Zpk4tGQ-7O2b4_Xs83-ApLv0Vp9QPvedM8_ujBUALi0Bq6nwS0Sq4zdX0tZsdI6Asm8cNwi-g_Gp_oojQBoApj4E7-wgibMtrGvXZya21oCXM7IdBetvFxlRmj8EMXoSwJcUUTI9bedx5f5BfG3m7X7QP6901zsR2B6hyphenhyphen_2WYtsuqc4iww/s1920/Cazuca.jpg" alt="Pasantía Cazucá" />
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-carousel-wrapper" style="margin: 0 auto; width: 100%;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdAI1YDRWYdeHqJpIHjbDag0L3YL1dnkBvNMzjjGEbkkMNY1HkuVF7pZgJdyMuuCRcxboHGOXzrkfKh0ipehMM2lQk_k9ZiN0i74gkZJm0jnNcsf3v-TzxXtwh68HhUd6wgRdssrbC9w4ay1UW3zjpk0eYidMHhlgZ4GEdh-eUYWnTI8z77JqM4qQ21813/s1920/Dolphin.jpg" alt="Pasantía Dolphin" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 7: CONTACTO INSTITUCIONAL -->
+  <div class="prod-card">
+    <h3 class="prod-title">📞 Soporte y Contacto - Centro de Diseño y Metrología</h3>
+    
+    <div class="prod-carousel-wrapper" style="margin-bottom: 20px;">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOk3IPYp6l0BIFZ5sBghNo4ICP3LF28ZEbOMBJN6pb_PwOkT_NuUdFyXshF5WqXmwlIRCeC57FfTJGlAMNQdNUKzFzZHoGdF2LtkqRjYQi8H6w0ZQ_QMPMmqUmXb5EQZjFYEpFcaDyzJyv76dbbGjESNklUxrJadfqOO9qKzjGRwpmDGoeISzNWxupHNlq/s1920/Piezas%20-%20Etapa%20Productiva%20(3).jpg" alt="Contacto Etapa Productiva" />
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span>📧</span>
+        <a href="mailto:etapaproductivacdm@sena.edu.co" class="prod-link" style="font-size: 0.95rem; word-break: break-all;">etapaproductivacdm@sena.edu.co</a>
+      </div>
+      <div class="contact-item">
+        <span>📲</span>
+        <span style="color: #4a5568;">3144218266</span>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,53 @@
+<div style="font-family: Arial, Helvetica, sans-serif; max-width: 950px; margin: auto; line-height: 1.6; color: #333;">
+
+  <h2 style="text-align: center; color: #00324D; border-bottom: 3px solid #39A900; padding-bottom: 10px; font-family: Arial, sans-serif;">Actualización de Datos de Aprendices - Centro de Diseño y Metrología</h2>
+
+  <!-- Visualizador de PDF Embebido -->
+  <details style="margin-bottom: 15px; border: 2px solid #00324D; border-radius: 8px; overflow: hidden;" open>
+    <summary style="padding: 15px; background: #00324D; color: white; font-weight: bold; cursor: pointer; list-style: none; font-family: Arial, sans-serif; font-size: 1.1em; text-align: center;">
+      ▼ DOCUMENTO GUÍA 
+    </summary>
+    <div style="padding: 15px; background: #fdfdfd;">
+      <p style="margin-bottom: 15px; font-size: 0.95em; color: #555; text-align: center;">
+        Estimado aprendiz, puedes leer la guía paso a paso directamente aquí o abrirla en pantalla completa si lo prefieres:
+      </p>
+      
+      <!-- Contenedor del Visor PDF (Iframe de Google Drive) -->
+      <div style="position: relative; width: 100%; height: 600px; overflow: hidden; border-radius: 6px; border: 1px solid #ccc; background: #fff;">
+        <iframe src="https://drive.google.com/file/d/1P52s4vmQfL-CCw6LtEEfxaibHBEDWVfM/preview" width="100%" height="100%" style="border: 0;" allow="autoplay"></iframe>
+      </div>
+
+      <!-- Botón opcional de respaldo para pantalla completa -->
+      <div style="text-align: center; margin-top: 15px;">
+        <a href="https://drive.google.com/file/d/1P52s4vmQfL-CCw6LtEEfxaibHBEDWVfM/view?usp=sharing" target="_blank" style="background-color: #39A900; color: white; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 5px; display: inline-block; font-family: Arial, sans-serif; font-size: 0.9em;">
+          📥 Abrir / Descargar en Google Drive
+        </a>
+      </div>
+    </div>
+  </details>
+
+  <!-- Videotutorial 1 -->
+  <details style="margin-bottom: 10px; border: 1px solid #39A900; border-radius: 8px; overflow: hidden;">
+    <summary style="padding: 15px; background: #39A900; color: white; font-weight: bold; cursor: pointer; list-style: none; font-family: Arial, sans-serif;">
+      ▼ VIDEOTUTORIAL 1: PROCESO DE ACTUALIZACIÓN
+    </summary>
+    <div style="padding: 20px; background: #fdfdfd;">
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000;">
+        <iframe src="https://www.youtube.com/embed/L3vQi2ln8QM?si=x5Cn6QsU7QtV_l-h" title="YouTube video player" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </details>
+
+  <!-- Videotutorial 2 -->
+  <details style="margin-bottom: 10px; border: 1px solid #00324D; border-radius: 8px; overflow: hidden;">
+    <summary style="padding: 15px; background: #00324D; color: white; font-weight: bold; cursor: pointer; list-style: none; font-family: Arial, sans-serif;">
+      ▼ VIDEOTUTORIAL 2: PASOS ADICIONALES Y VALIDACIÓN
+    </summary>
+    <div style="padding: 20px; background: #fdfdfd;">
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000;">
+        <iframe src="https://www.youtube.com/embed/h22rMIV98RY?si=0oaAobMdkCqSUlUC" title="YouTube video player" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </details>
+
+</div>

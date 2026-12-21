@@ -1,0 +1,264 @@
+<style>
+  .siga-wrapper {
+    max-width: 820px;
+    margin: 24px auto;
+    font-family: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+    color: #1f2933;
+    line-height: 1.6;
+  }
+
+  .siga-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6eb;
+    border-top: 6px solid #39A900;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 50, 77, 0.08);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .siga-header {
+    background-color: #00324D;
+    color: #ffffff;
+    padding: 24px 28px;
+    text-align: center;
+  }
+
+  .siga-header h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+  }
+
+  .siga-header .siga-subtitle {
+    display: inline-block;
+    margin-top: 8px;
+    background-color: #39A900;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .siga-body {
+    padding: 24px 28px;
+  }
+
+  .siga-lead {
+    font-size: 15.5px;
+    color: #00324D;
+    background-color: #f4f8f5;
+    border-left: 4px solid #39A900;
+    padding: 16px 18px;
+    border-radius: 6px;
+    margin: 0 0 24px;
+    text-align: justify;
+  }
+
+  .siga-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .siga-gallery a {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .siga-gallery img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .siga-text p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    color: #273746;
+  }
+
+  .siga-contacts {
+    background-color: #f7f9fa;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+
+  .siga-contacts h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #00324D;
+    border-bottom: 2px solid #39A900;
+    padding-bottom: 6px;
+  }
+
+  .siga-contacts ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .siga-contacts li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #273746;
+  }
+
+  .siga-contacts li:last-child {
+    margin-bottom: 0;
+  }
+
+  .siga-contacts a {
+    color: #00324D;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed #39A900;
+  }
+
+  .siga-contacts a:hover {
+    color: #39A900;
+  }
+
+  .siga-iframe-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-top: 22px;
+    background-color: #f8fafc;
+  }
+
+  .siga-iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .siga-footer {
+    background-color: #39A900;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .siga-body {
+      padding: 18px 16px;
+    }
+    .siga-header h2 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="siga-wrapper">
+
+  <!-- SECCIÓN 1: ¿QUÉ ES SIGA? -->
+  <section class="siga-card">
+    <div class="siga-header">
+      <h2>¿QUÉ ES SIGA?</h2>
+      <span class="siga-subtitle">Sistema Integrado de Gestión y Autocontrol</span>
+    </div>
+
+    <div class="siga-body">
+      <p class="siga-lead">
+        Es una herramienta de gestión que contribuye a aumentar el desempeño institucional a través de sus procesos, lo cual se ve reflejado en el mejoramiento continuo de la calidad de los servicios de la Entidad, en el cumplimiento de los objetivos institucionales con eficiencia, eficacia y efectividad, y en la satisfacción de las necesidades, intereses y expectativas de los clientes - usuarios, partes interesadas y grupos de interés.
+      </p>
+
+      <div class="siga-gallery">
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXyC2Drx3UMWR3BFELZh-Q0U3Zb9Uu7a-wOVZDybQKrBbrN3mAoyQhrllC3B_z_DbAlvrrW4DeCGuCaMmsBSw4PTecI2SofPLYL--_j-HPFe3ZU7vuKSD1Zb7iTapPsYdMr8MWe1urcDCLKgcQYIeX7_NcI0yKuqnOHANHMkcgmAyWPTLAq-X85fSNvrf1/s1087/imagen_2023-08-23_092337592.png" target="_blank" rel="noopener">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXyC2Drx3UMWR3BFELZh-Q0U3Zb9Uu7a-wOVZDybQKrBbrN3mAoyQhrllC3B_z_DbAlvrrW4DeCGuCaMmsBSw4PTecI2SofPLYL--_j-HPFe3ZU7vuKSD1Zb7iTapPsYdMr8MWe1urcDCLKgcQYIeX7_NcI0yKuqnOHANHMkcgmAyWPTLAq-X85fSNvrf1/w640-h526/imagen_2023-08-23_092337592.png" alt="Información SIGA 1" />
+        </a>
+
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgckVOcyMfzImENYMumFsTxPIABlUdB4w2nMtOZQ1CPlD1KBU8ffwXOhBt-hys18LqDdGturlLFzZiMOcUKK2qYmVIQGC_p6wfRuRA2wNCRiSYAMUH9xy2NDPySl2OaANssYi70dJznSVLqs5f5CHbDTWaUIdH7xY1xhdNTxYJGG2TzZRwQUbLpstYUeTs5/s1064/imagen_2023-08-23_092431585.png" target="_blank" rel="noopener">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgckVOcyMfzImENYMumFsTxPIABlUdB4w2nMtOZQ1CPlD1KBU8ffwXOhBt-hys18LqDdGturlLFzZiMOcUKK2qYmVIQGC_p6wfRuRA2wNCRiSYAMUH9xy2NDPySl2OaANssYi70dJznSVLqs5f5CHbDTWaUIdH7xY1xhdNTxYJGG2TzZRwQUbLpstYUeTs5/w640-h640/imagen_2023-08-23_092431585.png" alt="Información SIGA 2" />
+        </a>
+
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxsyOTXGWO7pAf-RAnPGMtmrdp_cFJUrCUB3yM_luPF1z7WHufHpTv2aB8dV5E7dX0MgDFTP_MoFKky_NqpJSgcXiYW60d-rHyjOOCZOldXBJF-e1Isyp0AVaOzTki8GSI-M_CZggozMUcCBxViomXgw36_o55YDOiclyDs9XwjChd3ETkTu93BMiG8h8F/s1090/imagen_2023-08-23_092532098.png" target="_blank" rel="noopener">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxsyOTXGWO7pAf-RAnPGMtmrdp_cFJUrCUB3yM_luPF1z7WHufHpTv2aB8dV5E7dX0MgDFTP_MoFKky_NqpJSgcXiYW60d-rHyjOOCZOldXBJF-e1Isyp0AVaOzTki8GSI-M_CZggozMUcCBxViomXgw36_o55YDOiclyDs9XwjChd3ETkTu93BMiG8h8F/w640-h360/imagen_2023-08-23_092532098.png" alt="Información SIGA 3" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: ACELERA EN 5 Y AUDITORÍA ICONTEC -->
+  <section class="siga-card">
+    <div class="siga-header">
+      <h2>ACELERA EN 5 - SISTEMA DE CALIDAD</h2>
+      <span class="siga-subtitle">¡Bienvenidos al Mes SIGA!</span>
+    </div>
+
+    <div class="siga-body">
+      <div class="siga-gallery" style="margin-bottom: 24px;">
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1wTwmqbqgDjeOuS5T-9vtsfGHTuMzj64dhWhaMF6KCjWQPqs7R-wIxI7L2qiyk40rNcnefkNNB-_yftPzM_8311Whwci_i3nPV-WI42eKQUdogNyZpbhvTIWZzgLCW1Q7Wo94kgWIV-QddmfIe8eiwcGYw1uqKiyjP7NmGFAzW5DVpHhEoRV8vYTq9cpg/s1920/ACELERA%20EN%205.jpg" target="_blank" rel="noopener">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1wTwmqbqgDjeOuS5T-9vtsfGHTuMzj64dhWhaMF6KCjWQPqs7R-wIxI7L2qiyk40rNcnefkNNB-_yftPzM_8311Whwci_i3nPV-WI42eKQUdogNyZpbhvTIWZzgLCW1Q7Wo94kgWIV-QddmfIe8eiwcGYw1uqKiyjP7NmGFAzW5DVpHhEoRV8vYTq9cpg/w669-h376/ACELERA%20EN%205.jpg" alt="Acelera en 5 - Sistema de Calidad" />
+        </a>
+
+        <a href="https://blogger.googleusercontent.com/img/a/AVvXsEjhOHOt7NVhZt9WRs06b0SbMfVx9dPJXw5QMlixjUPRqZ7DXKcJqpJX1oABCRx9-MP_2HiEOIpCe6vdYk3e_BYIW2PCgo3zCtRELvlI_gzIL6zTdC8yzmeUwPFEi7zmZ55Tb5pVgeVOfeBv0SM2rdS9DVe1TMZjsgqRSzPZ-_aLfLBZt04qECgLOe_JzUcl" target="_blank" rel="noopener">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjhOHOt7NVhZt9WRs06b0SbMfVx9dPJXw5QMlixjUPRqZ7DXKcJqpJX1oABCRx9-MP_2HiEOIpCe6vdYk3e_BYIW2PCgo3zCtRELvlI_gzIL6zTdC8yzmeUwPFEi7zmZ55Tb5pVgeVOfeBv0SM2rdS9DVe1TMZjsgqRSzPZ-_aLfLBZt04qECgLOe_JzUcl=w631-h355" alt="Bienvenidos al Mes SIGA" />
+        </a>
+      </div>
+
+      <div class="siga-text">
+        <p>Buen día,</p>
+        <p>
+          En el marco de la <strong>auditoría externa de recertificación</strong> que será realizada por <strong>ICONTEC</strong> los días <strong>15, 16 y 17 de septiembre</strong>, compartimos con toda la comunidad del Centro información relevante relacionada con los <strong>Sistemas de Gestión de Seguridad y Salud en el Trabajo (ISO 45001)</strong> y <strong>Gestión Ambiental (ISO 14001)</strong>.
+        </p>
+        <p>
+          Este material tiene carácter informativo y tiene como propósito reforzar el conocimiento de las políticas y lineamientos generales de los subsistemas, de manera que todos estemos preparados ante una posible entrevista durante el recorrido del auditor por las instalaciones.
+        </p>
+        <p>
+          Solicitamos a los líderes de proceso garantizar la socialización de la información con sus equipos, de forma que todo el personal cuente con la claridad necesaria.
+        </p>
+      </div>
+
+      <div class="siga-contacts">
+        <h3>Canales de atención para dudas o inquietudes</h3>
+        <ul>
+          <li>
+            <strong>Dinamizadora Ambiental – Daniela Quintero:</strong>
+            <a href="mailto:daquintero@sena.edu.co">daquintero@sena.edu.co</a>
+          </li>
+          <li>
+            <strong>Profesional SST – Alejandra Cuestas:</strong>
+            <a href="mailto:mcuestas@sena.edu.co">mcuestas@sena.edu.co</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="siga-text">
+        <p>Agradecemos su compromiso y activa participación en este proceso.</p>
+        <p style="margin-bottom: 0;"><strong>Cordialmente.</strong></p>
+      </div>
+
+      <div class="siga-iframe-container">
+        <iframe src="https://drive.google.com/file/d/1_7-Etwat-16MW2mKJcqy8R1sjArJ3lAJ/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="siga-footer">
+      SENA — Centro de Diseño y Metrología | Regional Distrito Capital
+    </div>
+  </section>
+
+</div>

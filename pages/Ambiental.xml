@@ -1,0 +1,500 @@
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  .siga-post-wrapper {
+    font-family: 'Work Sans', sans-serif !important;
+    color: #00304d;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+    padding: 10px;
+    line-height: 1.6;
+  }
+
+  .siga-post-wrapper * {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
+  .siga-post-wrapper .post-body {
+    width: 100% !important;
+    margin: 0 auto !important;
+    font-family: 'Work Sans', sans-serif !important;
+  }
+
+  .siga-post-wrapper h1,
+  .siga-post-wrapper h2,
+  .siga-post-wrapper h3 {
+    font-family: 'Work Sans', sans-serif !important;
+    line-height: 1.35 !important;
+    margin-top: 1.1em !important;
+    margin-bottom: 0.6em !important;
+  }
+
+  /* Imagen destacada inicial */
+  .imagen-destacada-inicial {
+    text-align: center;
+    margin: 18px auto 26px auto;
+  }
+
+  /* Tarjeta de Presentación del Proyecto / Concurso con Imagen al Lado */
+  .proyecto-concurso-box {
+    background: linear-gradient(135deg, #f4fbf0 0%, #ffffff 100%);
+    border: 2px solid #39a900;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto 30px auto;
+    max-width: 850px;
+    box-shadow: 0 10px 30px rgba(57, 169, 0, 0.12);
+  }
+
+  .proyecto-concurso-box h2 {
+    color: #39a900;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    text-transform: uppercase;
+  }
+
+  .proyecto-contenido-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .proyecto-info-col {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #00304d;
+    text-align: left;
+  }
+
+  .proyecto-imagen-col {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .proyecto-imagen-col img {
+    width: 100% !important;
+    max-width: 380px !important;
+    height: auto !important;
+    border-radius: 16px !important;
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 15px 35px rgba(0, 48, 77, 0.18), 0 5px 15px rgba(57, 169, 0, 0.2) !important;
+    margin: 0 !important;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .proyecto-imagen-col img:hover {
+    box-shadow: 12px 25px 45px rgba(0, 48, 77, 0.3), 0 8px 20px rgba(57, 169, 0, 0.35) !important;
+  }
+
+  .participantes-lista {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .participantes-lista ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+    columns: 2;
+    -webkit-columns: 2;
+    -moz-columns: 2;
+    column-gap: 20px;
+  }
+
+  .participantes-lista li {
+    margin-bottom: 4px;
+    break-inside: avoid;
+  }
+
+  /* Contenedor Principal de la Galería 3D */
+  .siga-stack-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 25px auto;
+    text-align: center;
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 48, 77, 0.1);
+    border: 1px solid #e2e8f0;
+  }
+
+  .stack-cards-wrapper {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .stack-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 48, 77, 0.15);
+    border: 2px solid #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .stack-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #ffffff;
+    pointer-events: none;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .stack-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .stack-btn {
+    background: #00304d;
+    color: #ffffff;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,48,77,0.25);
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stack-btn:hover {
+    background: #39a900;
+    transform: scale(1.1);
+  }
+
+  /* EFECTO 3D INTERACTIVO RESTAURADO PARA LAS DEMÁS IMÁGENES */
+  .siga-post-wrapper img:not(.stack-card img):not(.proyecto-imagen-col img) {
+    border-radius: 16px !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 15px 35px rgba(0, 48, 77, 0.18), 0 5px 15px rgba(57, 169, 0, 0.2) !important;
+    width: auto !important;
+    max-width: 96% !important;
+    height: auto !important;
+    margin: 15px auto !important;
+    display: inline-block;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .siga-post-wrapper img:not(.stack-card img):not(.proyecto-imagen-col img):hover {
+    box-shadow: 12px 25px 45px rgba(0, 48, 77, 0.3), 0 8px 20px rgba(57, 169, 0, 0.35) !important;
+  }
+
+  .siga-post-wrapper iframe {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 25px rgba(0, 48, 77, 0.15) !important;
+    max-width: 100% !important;
+    margin: 15px auto !important;
+    display: block;
+  }
+
+  /* Botones de acción institucionales */
+  .siga-post-wrapper a[href*="acortar.link"],
+  .siga-post-wrapper a[href*="forms.office.com"] {
+    display: inline-block;
+    background: linear-gradient(135deg, #39a900 0%, #2b8000 100%);
+    color: #ffffff !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 6px 15px rgba(57, 169, 0, 0.3);
+    margin: 4px 6px;
+  }
+
+  .siga-post-wrapper ul.contacto-lista {
+    background: #f4fbf0 !important;
+    border-left: 5px solid #39a900;
+    border-radius: 12px;
+    padding: 15px 25px !important;
+  }
+</style>
+
+<!-- INICIO DEL CONTENIDO COMPLETO -->
+<div class="siga-post-wrapper">
+
+<div class="separator" style="clear: both; text-align: center;"><span><h3 class="post-title entry-title" itemprop="name" style="background-color: white; color: #00304d; font-size: 22px; font-weight: normal; margin: 0.75em 0px 0px; position: relative; text-align: center;"><a href="https://disenometrologia.blogspot.com/2025/11/campana-minimizacion-plasticos-de-un.html" style="color: #39a900; text-decoration-line: none;">CAMPAÑA MINIMIZACIÓN PLÁSTICOS DE UN SOLO USO - NOVIEMBRE</a></h3><h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative;"><span><span style="color: #38761d;"><span style="font-size: large; text-align: start;"><div class="post-header" style="color: #00304d; font-size: 14.4px; font-weight: 400; line-height: 1.6;"><div class="post-header-line-1"></div></div><div class="post-body entry-content" id="post-body-1314947389135573264" itemprop="description articleBody" style="color: #00304d; font-size: 17.6px; font-weight: 400; line-height: 1.4; position: relative;"><p></p></div></span></span></span></h1></span></div>
+
+<!-- IMAGEN PRINCIPAL DE PRIMERA -->
+<div class="imagen-destacada-inicial">
+  <a href="https://drive.google.com/file/d/1HQB4YJLXPUqorkksYcek-vwnhXG7SRoa/view?usp=sharing" target="_blank" style="margin-left: 1em; margin-right: 1em;">
+    <img
+      alt="¡Pequeñas acciones generan grandes ahorros! - Campaña Ambiental"
+      src="https://drive.google.com/thumbnail?id=1HQB4YJLXPUqorkksYcek-vwnhXG7SRoa&sz=w2000"
+      width="650"
+    />
+  </a>
+</div>
+
+<!-- SECCIÓN: PRESENTACIÓN DEL PROYECTO CON SU IMAGEN PRINCIPAL AL LADO -->
+<div class="proyecto-concurso-box">
+  <h2>🌟 Presentación al Concurso - Campaña Ambiental</h2>
+  <div class="proyecto-contenido-flex">
+    <!-- Columna Izquierda: Información del Equipo -->
+    <div class="proyecto-info-col">
+      <div><strong>Centro de formación:</strong> Centro de Diseño y Metrología, Paloquemao. Bogotá D.C.</div>
+      <div><strong>Ficha:</strong> 3602125 (Desarrollo Creativo de Productos para la Industria)</div>
+      
+      <div class="participantes-lista">
+        <strong>👥 Participantes:</strong>
+        <ul>
+          <li>Brayan Pardo</li>
+          <li>Laura Muñoz</li>
+          <li>Jimena Basto</li>
+          <li>Juliana Cervera</li>
+          <li>Santiago Lizarazo</li>
+          <li>Santiago Colmenares</li>
+          <li>Sara Machado</li>
+          <li>Thomas Forero</li>
+          <li>Sheila Lizarazo</li>
+          <li>Alejandro Avellaneda</li>
+          <li>Sebastián Sánchez</li>
+          <li>Meryelen Mora</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 4px;"><strong>✨ Líderes creativas:</strong> Meryelen Mora y Sara Machado</div>
+      <div><strong>📞 Teléfono:</strong> <a href="tel:3227839537" style="color: #39a900; font-weight: bold; text-decoration: none;">3227839537</a></div>
+    </div>
+
+    <!-- Columna Derecha: Primera Imagen Extraída -->
+    <div class="proyecto-imagen-col">
+      <img src="https://drive.google.com/thumbnail?id=1RsIeUfBFC5HMeF2U2C-YVoZZf2TQKxTW&sz=w2000" alt="Proyecto Campaña SENA - Ficha 3602125" />
+    </div>
+  </div>
+</div>
+
+<!-- GALERÍA DE LAS OTRAS 7 IMÁGENES EN PILA 3D HD -->
+<div class="siga-stack-container">
+  
+  <div class="stack-cards-wrapper" id="sigaStack">
+    <div class="stack-card" style="z-index: 1;">
+      <img src="https://drive.google.com/thumbnail?id=1TjxViWaQrIuPLKO4DWbcacMn4jnn2u18&sz=w2000" alt="Imagen Campaña SENA 8" />
+    </div>
+    <div class="stack-card" style="z-index: 2;">
+      <img src="https://drive.google.com/thumbnail?id=1eEBSSOWlkyhHPybzgwIccNf9evVnzWLr&sz=w2000" alt="Imagen Campaña SENA 7" />
+    </div>
+    <div class="stack-card" style="z-index: 3;">
+      <img src="https://drive.google.com/thumbnail?id=1xG70s2XT-WZFyfyb60YY1QLAwrKcC8-W&sz=w2000" alt="Imagen Campaña SENA 6" />
+    </div>
+    <div class="stack-card" style="z-index: 4;">
+      <img src="https://drive.google.com/thumbnail?id=1yzGZcxPglXfaZEtBupl_7B9JySj4mljc&sz=w2000" alt="Imagen Campaña SENA 5" />
+    </div>
+    <div class="stack-card" style="z-index: 5;">
+      <img src="https://drive.google.com/thumbnail?id=1JLqDxmpzYnQV9Dzz6iXC6Fm1fAF9xPyl&sz=w2000" alt="Imagen Campaña SENA 4" />
+    </div>
+    <div class="stack-card" style="z-index: 6;">
+      <img src="https://drive.google.com/thumbnail?id=1TOFOOIjfjMD2m1ezCG5ibFSqJjhrxIa1&sz=w2000" alt="Imagen Campaña SENA 3" />
+    </div>
+    <div class="stack-card" style="z-index: 7;">
+      <img src="https://drive.google.com/thumbnail?id=1w6xiYITp0CwfnpthbCjkeMNXXEQ-x8VA&sz=w2000" alt="Imagen Campaña SENA 2" />
+    </div>
+  </div>
+
+  <div class="stack-controls">
+    <button class="stack-btn" id="prevCard" title="Anterior">❮</button>
+    <button class="stack-btn" id="nextCard" title="Siguiente">❯</button>
+  </div>
+</div>
+
+<blockquote style="border: none; margin: 0 auto; padding: 0px;"><div class="separator" style="clear: both; text-align: center;"><span><h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative;"><span><span style="color: #38761d;"><span style="font-size: large; text-align: start;"><div class="post-body entry-content" itemprop="description articleBody" style="color: #00304d; font-size: 17.6px; font-weight: 400; line-height: 1.4; position: relative;"><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpu7ldG4Ta37qIoLCHqwVgdmmoDfl_DYKuUQif-7_8eFnHmGVoLsZFbHjiDqmrYG_66TNGGckVzlw4vkM4pQ2k9I8hjfHxHrMK-FCEz0FC1S_a0xzcD9BL-VXykXrQgzf660xS8B8LLNsBN5-A5wMRA4EVy2J-p9LHqJBLxXL_TTENZl4_hKIL8Jlf0WEU/s1536/image%20(9).png" imageanchor="1" style="color: #39a900; margin-left: 1em; margin-right: 1em; text-decoration-line: none;"><img border="0" data-original-height="1024" data-original-width="1536" height="393" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpu7ldG4Ta37qIoLCHqwVgdmmoDfl_DYKuUQif-7_8eFnHmGVoLsZFbHjiDqmrYG_66TNGGckVzlw4vkM4pQ2k9I8hjfHxHrMK-FCEz0FC1S_a0xzcD9BL-VXykXrQgzf660xS8B8LLNsBN5-A5wMRA4EVy2J-p9LHqJBLxXL_TTENZl4_hKIL8Jlf0WEU/w591-h393/image%20(9).png" width="591" /></a></div></div></span></span></span></h1></span></div></blockquote>
+
+<div class="separator" style="clear: both; text-align: center;"><span><h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative;"><span><span style="color: #38761d;"><span style="font-size: large; text-align: start;"><div class="post-body entry-content" itemprop="description articleBody" style="color: #00304d; font-size: 17.6px; font-weight: 400; line-height: 1.4; position: relative;"><div class="separator" style="clear: both; text-align: left;"><span style="text-align: justify;">Para el Sistema de Gestión Ambiental del SENA es importante realizar campañas de sensibilización sobre el uso racional y minimización de plásticos de un solo uso, es por ello que nos permitimos compartir información relacionada para que podamos aplicar los diferentes tips o recomendaciones en nuestro entorno laboral y comprometernos con la preservación y cuidado del ambiente.</span></div></div></span></span></span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="color: #38761d; font-size: x-large;">CAMPAÑA MINIMIZACIÓN PLÁSTICOS DE UN SOLO USO</span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span><span style="color: #38761d; font-size: x-large;"><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEi82MEhBen5xpyzjuP0mJ8SZ-WfNXCU2JCJpmyhzCqulV-MpW4vlkbCPaYJS6TMWsggt4s1er1o1g1wPLIdAo3x4-2rsofRIGcb3w5FZH_blMTBAGbj7SDXiRXhOz5Nv6lylxE7RSwjmi1ns52dwbYdRUTVUBRREYsZzDJjHASOA6mjzCa1mtXg9Z_xK44i" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="1536" data-original-width="1024" height="614" src="https://blogger.googleusercontent.com/img/a/AVvXsEi82MEhBen5xpyzjuP0mJ8SZ-WfNXCU2JCJpmyhzCqulV-MpW4vlkbCPaYJS6TMWsggt4s1er1o1g1wPLIdAo3x4-2rsofRIGcb3w5FZH_blMTBAGbj7SDXiRXhOz5Nv6lylxE7RSwjmi1ns52dwbYdRUTVUBRREYsZzDJjHASOA6mjzCa1mtXg9Z_xK44i=w409-h614" width="409" /></a></div></span></span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span><span style="color: #38761d; font-size: x-large;">SEPARACIÓN DE RESIDUOS</span></span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span><span style="color: #38761d; font-size: x-large;"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEhJ6yTTQ3SP4Q03ih5MDm7HMo7yUx1Kjg17lSSdxv0v3VVH2OxwGMyZXc57_M2H3cNPiy8uEPdmxsG2sSCJStdcdeyUIXJmSke4EsjMFMUF0hdjR5gl-rM1oPN6qICnLcCR2BEBEIx8ZAkAWzVs4JQj4GzpbCddvHOoyDrbqeFUNv0bBIzBD5-cO9rsxMqi" style="background-color: transparent; margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="700" data-original-width="960" height="466" src="https://blogger.googleusercontent.com/img/a/AVvXsEhJ6yTTQ3SP4Q03ih5MDm7HMo7yUx1Kjg17lSSdxv0v3VVH2OxwGMyZXc57_M2H3cNPiy8uEPdmxsG2sSCJStdcdeyUIXJmSke4EsjMFMUF0hdjR5gl-rM1oPN6qICnLcCR2BEBEIx8ZAkAWzVs4JQj4GzpbCddvHOoyDrbqeFUNv0bBIzBD5-cO9rsxMqi=w640-h466" width="640" /></a></span></span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span><span style="color: #38761d; font-size: x-large;">LÍNEAS DE ACCIÓN - REGLA 9R</span></span></h1>
+
+<h1 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span><span style="color: #38761d; font-size: x-large;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim6qc80_nD5ykzwbvfPUYf6EmkmbYJNjkDp1dW4i5lBr-lYKnjI32QBdoNDUiJxSACA_iGvd5df-xArYXp0MFXh72_nS8Og0d-y5sknqJc1YIHYsNnsX9dRtpRqkIgHmhXFLaMX5bV35ZWd22mt2hPpxu_14KY1MEhuri2_oUR_JHFhJ6kQiSBJjJ6j39V/s2245/_CAMPA%C3%91A%20MINIMIZACI%C3%93N%20PL%C3%81STICOS%20DE%20UN%20SOLO%20USO%20-%20SEPTIEMBRE.jpg" style="background-color: transparent; margin-left: 1em; margin-right: 1em; text-align: center;"><img border="0" data-original-height="2245" data-original-width="1587" height="771" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim6qc80_nD5ykzwbvfPUYf6EmkmbYJNjkDp1dW4i5lBr-lYKnjI32QBdoNDUiJxSACA_iGvd5df-xArYXp0MFXh72_nS8Og0d-y5sknqJc1YIHYsNnsX9dRtpRqkIgHmhXFLaMX5bV35ZWd22mt2hPpxu_14KY1MEhuri2_oUR_JHFhJ6kQiSBJjJ6j39V/w545-h771/_CAMPA%C3%91A%20MINIMIZACI%C3%93N%20PL%C3%81STICOS%20DE%20UN%20SOLO%20USO%20-%20SEPTIEMBRE.jpg" width="545" /></a><br />MES SIGA - ACELERA SENA - SISTEMA DE GESTIÓN DE LA ENERGÍA</span></span></h1>
+
+<div><br /></div>
+
+<div><span><span style="color: #38761d; font-size: x-large;"><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEhFpqK4KwzTyxdkHIhHy_XSg-L3bfopE3fyQlbRzEOShBNutCFQkdcur9Fx-pdmv61mtKvqZtdt8F5TNAHRN566NdQ0Q4Crl7E0w_PwAbGwEpV6LeF1eYyO3mbnAjlp9z8WHFV4aPAVq02YpmYhrw5wX4gcEw1IPf2Q7PUZ0dQmy1WaHgYKHRWzT7y4Do1o" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="370" data-original-width="657" height="330" src="https://blogger.googleusercontent.com/img/a/AVvXsEhFpqK4KwzTyxdkHIhHy_XSg-L3bfopE3fyQlbRzEOShBNutCFQkdcur9Fx-pdmv61mtKvqZtdt8F5TNAHRN566NdQ0Q4Crl7E0w_PwAbGwEpV6LeF1eYyO3mbnAjlp9z8WHFV4aPAVq02YpmYhrw5wX4gcEw1IPf2Q7PUZ0dQmy1WaHgYKHRWzT7y4Do1o=w586-h330" width="586" /></a></div><br /></span></span></div>
+
+<h2 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="font-size: 22px; font-weight: normal;"><span style="color: #38761d;">SEPARACIÓN ADECUADA DE RESIDUOS🌎♻️</span></span></h2>
+
+<h3 class="post-title entry-title" itemprop="name" style="background-color: white; font-size: 22px; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="font-size: 12pt; text-align: left;"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEiZQM82PJDT9oEBvgCpHE9SaOaEXm-QG8ZFFvDFEwZrWSAvJfwbjDEba8UXGQe9ymnTsudurahLCs48LLHoUAW_iGPuMNviiCEr9XWazl7wAuHlf637rIr2QbNfW_nmSdKi6QOh2g394uoj1CvubrtWwuplPruMs5t0rjfvPrUSis59rmMdGDYGGpEhgatt" style="font-size: medium; font-weight: 400; margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="700" data-original-width="960" height="480" src="https://blogger.googleusercontent.com/img/a/AVvXsEiZQM82PJDT9oEBvgCpHE9SaOaEXm-QG8ZFFvDFEwZrWSAvJfwbjDEba8UXGQe9ymnTsudurahLCs48LLHoUAW_iGPuMNviiCEr9XWazl7wAuHlf637rIr2QbNfW_nmSdKi6QOh2g394uoj1CvubrtWwuplPruMs5t0rjfvPrUSis59rmMdGDYGGpEhgatt=w659-h480" width="659" /></a><p class="MsoNormal" style="color: #00304d;"><br /></p><p class="MsoNormal" style="color: #00304d;">Cordial saludo estimados,</p>
+
+<p class="MsoNormal" style="color: #00304d;">Para el Sistema de Gestión Ambiental y de Energía del SENA es importante que la comunidad del centro de formación conozca y sepa cómo aporta a ambos sistemas en sus actividades diarias, por tal razón, los invito a consultar la Política Ambiental y de Energía.</p>
+
+<span style="color: #00304d; text-align: center;"><a href="https://acortar.link/Pk7YWs" target="_blank">Accede aquí</a> o haz </span><span style="text-align: center;"><span style="color: #6aa84f;">click </span></span><span style="color: #00304d; text-align: center;">en la imagen:</span></span></h3>
+
+<h3 class="post-title entry-title" itemprop="name" style="background-color: white; font-size: 22px; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="font-size: 12pt; text-align: left;"><div class="separator" style="clear: both; text-align: center;"><a href="https://sena4.sharepoint.com/sites/nube20/01_SENAGaleria_Videos/Forms/V%C3%ADdeo/videoplayerpage.aspx?ID=14511&amp;FolderCTID=0x0120D520A80800AE2A006D6A05C64E8784C9B288818544&amp;List=80c49d67-f8e2-4b03-b2c7-bbad6d68c655&amp;RootFolder=%2fsites%2fnube20%2f01_SENAGaleria_Videos%2fPol%C3%ADtica+Ambiental+y+de+Energ%C3%ADa%2fAdditional+Content&amp;RecSrc=%2fsites%2fnube20%2f01_SENAGaleria_Videos%2fPol%C3%ADtica+Ambiental+y+de+Energ%C3%ADa" style="color: #00304d; margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="690" data-original-width="950" height="439" src="https://blogger.googleusercontent.com/img/a/AVvXsEh3gp02OWTgDI5I4T9ZSa08f6p-Ye2u_D7U_0QNi6jdrVo9sJKJygiYw2dsWDzSZh60jLnx7uy8xYojAIReyTar2keqUZzIM5qPFZM2y-mD-8f2hXZ3bqIY0WmuGZHrmNKyL9rl-XnrfqPMZE7PFyE67L3re7Mvzd-BBOhZB2drEd16REym8CZwfhdFDUGU=w606-h439" width="606" /></a></div></span></h3>
+
+<h3 class="post-title entry-title" itemprop="name" style="background-color: white; color: #00304d; font-size: 22px; margin: 0.75em 0px 0px; position: relative; text-align: left;"><span style="color: #274e13; font-size: 12pt;">Buen día,</span></h3>
+
+<div style="background-color: white; font-size: 12pt; margin-bottom: 1em; margin-top: 1em; text-align: left;"><span style="color: #274e13;">En el marco de la <b>auditoría externa de recertificación</b> que será realizada por <b>ICONTEC</b> los días <b>15, 16 y 17 de septiembre</b>, compartimos con toda la comunidad del Centro información relevante relacionada con los <b>Sistemas de Gestión de Seguridad y Salud en el Trabajo (ISO 45001)</b> y <b>Gestión Ambiental (ISO 14001)</b>.</span></div>
+
+<div style="background-color: white; font-size: 12pt; margin-bottom: 1em; margin-top: 1em; text-align: left;"><span style="color: #274e13;">Este material tiene carácter informativo y tiene como propósito reforzar el conocimiento de las políticas y lineamientos generales de los subsistemas, de manera que todos estemos preparados ante una posible entrevista durante el recorrido del auditor por las instalaciones.</span></div>
+
+<div style="background-color: white; font-size: 12pt; margin-bottom: 1em; margin-top: 1em; text-align: left;"><span style="color: #274e13;">Solicitamos a los líderes de proceso garantizar la socialización de la información con sus equipos, de forma que todo el personal cuente con la claridad necesaria.</span></div>
+
+<div style="background-color: white; font-size: 12pt; margin-bottom: 1em; margin-top: 1em; text-align: left;"><span style="color: #274e13;">Para resolver dudas o inquietudes relacionadas con los procesos, pueden comunicarse con:</span></div>
+
+<ul class="contacto-lista" style="background-color: white; font-size: small; text-align: left;"><li style="font-size: 12pt; margin-left: 15px;"><div role="presentation" style="margin-bottom: 0.5em; margin-top: 0.5em;"><span style="color: #274e13;"><b>Dinamizadora Ambiental</b> – Daniela Quintero: <i><a href="mailto:daquintero@sena.edu.co" target="_blank">daquintero@sena.edu.co</a></i></span></div></li><li style="font-size: 12pt; margin-left: 15px;"><div role="presentation" style="margin-bottom: 0.5em; margin-top: 0.5em;"><span style="color: #274e13;"><b>Profesional SST</b> – Alejandra Cuestas: <i><a href="mailto:mcuestas@sena.edu.co" target="_blank">mcuestas@sena.edu.co</a></i></span></div></li></ul>
+
+<div style="background-color: white; font-size: 12pt; margin-bottom: 1em; margin-top: 1em; text-align: left;"><span style="color: #274e13;">Agradecemos su compromiso y activa participación en este proceso.</span></div>
+
+<h3 class="post-title entry-title" itemprop="name" style="background-color: white; color: #00304d; font-size: 22px; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="font-size: 12pt; text-align: left; display: block;"><span style="color: #274e13;">Cordialmente.</span></span><br /><iframe allow="autoplay" height="480" src="https://drive.google.com/file/d/1_7-Etwat-16MW2mKJcqy8R1sjArJ3lAJ/preview" width="640"></iframe><br /><a href="https://disenometrologia.blogspot.com/2025/09/ahorro-de-papel-en-oficinas-y-formacion.html" style="color: #39a900; text-decoration-line: none;"><span>USO EFICIENTE DE LA ENERGÍA</span></a><a href="https://disenometrologia.blogspot.com/2025/09/uso-eficiente-de-la-energia.html" style="color: #39a900; font-weight: normal; text-decoration-line: none;">⚡💡</a></h3>
+
+<div><a href="https://blogger.googleusercontent.com/img/a/AVvXsEhtHynUa2Q86Jklt6b-DG9xY7Lt5siZCqxfg5LW4KvBpJrg3aDAqihROMBpb8M5WO40J8Q8hgSJUy0UGVYo8GnWK5y_-Z6RK3y8lyLZWNAMqVbGAV9kqKXlcZR0odoFzwczdz4hNr3eITk7n5t35-9JTaeC8ihm6fHpcPN6RoOzpH-SWOW5ZFi1I2EBJd8k" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="700" data-original-width="960" height="483" src="https://blogger.googleusercontent.com/img/a/AVvXsEhtHynUa2Q86Jklt6b-DG9xY7Lt5siZCqxfg5LW4KvBpJrg3aDAqihROMBpb8M5WO40J8Q8hgSJUy0UGVYo8GnWK5y_-Z6RK3y8lyLZWNAMqVbGAV9kqKXlcZR0odoFzwczdz4hNr3eITk7n5t35-9JTaeC8ihm6fHpcPN6RoOzpH-SWOW5ZFi1I2EBJd8k=w664-h483" width="664" /></a></div>
+
+<div><br /></div>
+
+<h3 class="post-title entry-title" itemprop="name" style="background-color: white; color: #00304d; font-size: 22px; margin: 0.75em 0px 0px; position: relative; text-align: center;"><a href="https://disenometrologia.blogspot.com/2025/09/ahorro-de-papel-en-oficinas-y-formacion.html" style="color: #39a900; text-decoration-line: none;"><span>AHORRO DE PAPEL EN OFICINAS Y FORMACIÓN</span></a>💚💙📜</h3>
+
+<h1 style="clear: both; text-align: center;"><span class="JdFsz" title="BUENAS PRÁCTICAS EN EL USO EFICIENTE DE LA ENERGÍA"><span style="color: #38761d;"><span style="color: black; font-size: large;"><b style="font-size: 1.375rem; text-align: center;"><span style="color: #6aa84f;"><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEinA2sVvK1a6qfEge_gBU3lQAYyrdm2mqEEmm9sqCu4d6gJzNPoOnWRk6RmSSY1Pz6QZk6ffZAQE-q9wIEVNknpGt0abjLIFZxwPSid3oADU5hnice34CkeOjanESWoaPRGG4EtnJZfy6lFTtMyM5ucYOs94uWxi4hRzvGNDkFrChDmFqT68kbXWu8_lmdu" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="700" data-original-width="960" height="454" src="https://blogger.googleusercontent.com/img/a/AVvXsEinA2sVvK1a6qfEge_gBU3lQAYyrdm2mqEEmm9sqCu4d6gJzNPoOnWRk6RmSSY1Pz6QZk6ffZAQE-q9wIEVNknpGt0abjLIFZxwPSid3oADU5hnice34CkeOjanESWoaPRGG4EtnJZfy6lFTtMyM5ucYOs94uWxi4hRzvGNDkFrChDmFqT68kbXWu8_lmdu=w624-h454" width="624" /></a></div><br />CAMPAÑA PLÁSTICOS DE UN SOLO USO♻️🌏💚</span></b></span></span></span></h1>
+
+<h2 style="background-color: white; margin: 0.75em 0px 0px; position: relative; text-align: center;"><span style="text-align: center;"><h1 style="clear: both; text-align: center;"><span class="JdFsz" title="BUENAS PRÁCTICAS EN EL USO EFICIENTE DE LA ENERGÍA"><span style="color: #38761d;"><span style="color: black; font-size: large;"><b style="font-size: 1.375rem; text-align: center;"><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvRaCaQRLYO8yZ5-ibk9ka-hOqNG0D11R_MZaw5sSaFIfNzq-rVTy_7e-tx4bXq_smNhuK1bwAH1L_LJ_Iv_VwCS1NlO5rioJQGaAwrRUXqWsI_kJ-Uxhx7oAdqz0EuH-tY4GYXyY97iNc3ec474QQPTJAHcXhGLOdLfqM5M4HWYfyvTYK_YXxpHPybCFh/s960/Pl%C3%A1sticos%20de%20un%20solo%20uso.jpg" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="700" data-original-width="960" height="476" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvRaCaQRLYO8yZ5-ibk9ka-hOqNG0D11R_MZaw5sSaFIfNzq-rVTy_7e-tx4bXq_smNhuK1bwAH1L_LJ_Iv_VwCS1NlO5rioJQGaAwrRUXqWsI_kJ-Uxhx7oAdqz0EuH-tY4GYXyY97iNc3ec474QQPTJAHcXhGLOdLfqM5M4HWYfyvTYK_YXxpHPybCFh/w654-h476/Pl%C3%A1sticos%20de%20un%20solo%20uso.jpg" width="654" /></a></div></b></span></span></span></h1>
+
+<h1 style="clear: both; text-align: center;"><span class="JdFsz" title="BUENAS PRÁCTICAS EN EL USO EFICIENTE DE LA ENERGÍA"><span style="color: #38761d;"><span style="color: black; font-size: large;"><b style="font-size: 1.375rem; text-align: center;"><span style="color: #6aa84f;">Circular General No. 01-3-2025-000165</span></b></span></span></span></h1>
+
+<h1 style="clear: both; text-align: center;"><span class="JdFsz" title="BUENAS PRÁCTICAS EN EL USO EFICIENTE DE LA ENERGÍA"><span style="color: #38761d;"><span style="color: black;"><b style="text-align: center;"><div class="separator" style="clear: both; font-size: 1.375rem; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIOWQ4cQvbvmYAaV_3CREHwmFUmTeh7LRIlcufjcT1yhbfJl0M0NoRZgmDwNba-6sL3eHZ1KJISu-1YgSDpS_04NBUpMCuRc4tbtf_wK7sNa-SWHxJRK0K6w4-8L8zis61GwFDHmpnBy_8VWH_r5lc3i-_hRI5UwH6hspiO3WmeEpVPDpwaTPcA7E0myTq/s1273/PAPEL%20HIGI%C3%89NICO%20CIRCULAR.png" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="712" data-original-width="1273" height="360" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIOWQ4cQvbvmYAaV_3CREHwmFUmTeh7LRIlcufjcT1yhbfJl0M0NoRZgmDwNba-6sL3eHZ1KJISu-1YgSDpS_04NADWC4tbtf_wK7sNa-SWHxJRK0K6w4-8L8zis61GwFDHmpnBy_8VWH_r5lc3i-_hRI5UwH6hspiO3WmeEpVPDpwaTPcA7E0myTq/w642-h360/PAPEL%20HIGI%C3%89NICO%20CIRCULAR.png" width="642" /></a><br /><b><span style="color: #6aa84f; font-size: x-large;"><span style="color: black; font-weight: 400;">Diligencia👉👉 </span><a href="https://forms.office.com/r/qX90jTvvVY" target="_blank"><span>aquí</span></a><span style="color: black; font-weight: 400;"> la evaluación de eficacia</span></span></b></div></b></span></span></span></h1>
+
+<h1 style="clear: both; text-align: center;"><span class="JdFsz" title="BUENAS PRÁCTICAS EN EL USO EFICIENTE DE LA ENERGÍA"><span style="color: #38761d;"><span style="color: black; font-size: large;"><b style="font-size: 1.375rem; text-align: center;"><span style="color: #6aa84f;">Resolución 0803 del 24 de junio de 2024 - MINIMIZACIÓN PLÁSTICO DE UN SOLO USO❌</span></b></span></span></span></h1></span></h2></span></div>
+
+</div>
+
+<!-- SCRIPT DE TRANSICIÓN DE LA GALERÍA Y EFECTO 3D INTERACTIVO -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Lógica de la Pila 3D (Stack)
+    const stack = document.getElementById('sigaStack');
+    if (stack) {
+      let cards = Array.from(stack.querySelectorAll('.stack-card'));
+      const btnNext = document.getElementById('nextCard');
+      const btnPrev = document.getElementById('prevCard');
+
+      function updateStackStyles() {
+        cards.forEach((card, index) => {
+          card.style.zIndex = cards.length - index;
+          if (index === 0) {
+            card.style.transform = 'translateY(0px) scale(1)';
+            card.style.opacity = '1';
+            card.style.pointerEvents = 'auto';
+          } else if (index === 1) {
+            card.style.transform = 'translateY(-10px) scale(0.97)';
+            card.style.opacity = '0.7';
+            card.style.pointerEvents = 'none';
+          } else if (index === 2) {
+            card.style.transform = 'translateY(-20px) scale(0.94)';
+            card.style.opacity = '0.4';
+            card.style.pointerEvents = 'none';
+          } else {
+            card.style.transform = 'translateY(-30px) scale(0.91)';
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+          }
+        });
+      }
+
+      function rotateNext() {
+        const firstCard = cards.shift();
+        cards.push(firstCard);
+        
+        firstCard.style.transform = 'translateX(-100%) scale(0.9)';
+        firstCard.style.opacity = '0';
+        
+        setTimeout(() => {
+          stack.appendChild(firstCard);
+          updateStackStyles();
+        }, 350);
+      }
+
+      function rotatePrev() {
+        const lastCard = cards.pop();
+        cards.unshift(lastCard);
+        
+        lastCard.style.transform = 'translateX(100%) scale(0.9)';
+        lastCard.style.opacity = '0';
+        stack.insertBefore(lastCard, cards[1]);
+        
+        setTimeout(() => {
+          updateStackStyles();
+        }, 50);
+      }
+
+      if (btnNext) btnNext.addEventListener('click', rotateNext);
+      if (btnPrev) btnPrev.addEventListener('click', rotatePrev);
+
+      let startX = 0;
+      stack.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
+      stack.addEventListener('touchend', (e) => {
+        let endX = e.changedTouches[0].clientX;
+        if (startX - endX > 40) rotateNext();
+        if (endX - startX > 40) rotatePrev();
+      });
+
+      stack.addEventListener('click', rotateNext);
+      updateStackStyles();
+    }
+
+    // 2. Lógica de Efecto 3D Interactivo en Imágenes
+    const images3D = document.querySelectorAll('.siga-post-wrapper img:not(.stack-card img)');
+    images3D.forEach((img) => {
+      img.addEventListener('mousemove', (e) => {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        img.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      img.addEventListener('mouseleave', () => {
+        img.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+  });
+</script>

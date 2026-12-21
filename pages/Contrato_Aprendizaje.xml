@@ -1,0 +1,266 @@
+<style>
+  .articulo-titulo {
+    color: #39a900;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 25px 0 15px;
+  }
+
+  .sgva-cta-container {
+    text-align: center;
+    margin: 0 auto 30px;
+  }
+
+  .btn-sgva-acceso {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #39a900 0%, #2e7d32 100%);
+    color: #ffffff !important;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(57, 169, 0, 0.35);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .btn-sgva-acceso:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(57, 169, 0, 0.5);
+    background: linear-gradient(135deg, #2e7d32 0%, #256328 100%);
+  }
+
+  .btn-sgva-acceso svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .seccion-subtitulo {
+    color: #2c3e50;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 40px 0 20px;
+  }
+
+  .img-card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    padding: 0 10px;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+  }
+
+  .img-card-container a {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+  }
+
+  .img-card-container a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+  }
+
+  .img-card-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border: 0;
+  }
+
+  #carruselSGVA {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #f4f8f3);
+    border: 2px solid rgba(57, 169, 0, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto 40px;
+    padding: 8px;
+  }
+
+  #carruselSGVA .carousel-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #ffffff;
+  }
+
+  #carruselSGVA .carousel-item {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #ffffff;
+  }
+
+  #carruselSGVA .carousel-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+    border: 0;
+    pointer-events: none; /* Evita cualquier interacción predeterminada */
+  }
+
+  #carruselSGVA .carousel-control-prev,
+  #carruselSGVA .carousel-control-next {
+    width: 44px;
+    height: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #39a900;
+    border-radius: 50%;
+    margin: 0 12px;
+    opacity: 0.9;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1001;
+  }
+
+  #carruselSGVA .carousel-control-prev:hover,
+  #carruselSGVA .carousel-control-next:hover {
+    opacity: 1;
+    background-color: #39a900;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  #carruselSGVA .carousel-control-prev:hover .sgva-arrow-icon,
+  #carruselSGVA .carousel-control-next:hover .sgva-arrow-icon {
+    stroke: #ffffff;
+  }
+
+  .sgva-arrow-icon {
+    stroke: #39a900;
+    transition: stroke 0.25s ease-in-out;
+  }
+</style>
+
+<h2 class="articulo-titulo">ABC del Contrato Laboral de Aprendizaje</h2>
+
+<div class="img-card-container">
+  <a href="https://blogger.googleusercontent.com/img/a/AVvXsEh-Eg3_jUzdKnZijjFWBc1cGYXOMo8r78YjDLwEt5cc3HDhKRtfZlc_kpDIcf5OqGAG7PQjkAvvM4BJ4iTabseDIJDilulSM0WAZOoxsv3L9azDBuP2M5yB5BG4LgxOqrnjZYdDwvTLOF3eoKtBt2NWmIjGxC6Uv7WfzZuip01ECCH2iT5mpcy6W1Fpyoo2" target="_blank" rel="noopener">
+    <img alt="ABC del Contrato Laboral de Aprendizaje - Parte 1" src="https://blogger.googleusercontent.com/img/a/AVvXsEh-Eg3_jUzdKnZijjFWBc1cGYXOMo8r78YjDLwEt5cc3HDhKRtfZlc_kpDIcf5OqGAG7PQjkAvvM4BJ4iTabseDIJDilulSM0WAZOoxsv3L9azDBuP2M5yB5BG4LgxOqrnjZYdDwvTLOF3eoKtBt2NWmIjGxC6Uv7WfzZuip01ECCH2iT5mpcy6W1Fpyoo2=w800" />
+  </a>
+</div>
+
+<div class="img-card-container">
+  <a href="https://blogger.googleusercontent.com/img/a/AVvXsEiEduSockRWsz6NcVS8k6ef-1YpFIBOIy0U4dbMKRi7yTadsZ74xdELhtxb--Ei_5RJLYJj5vv2woOcVQzHp1_iwqBP4B9J1H7ZciTJjpdH3xKPAecNyh1NHtV10L4h_AMdcgaK-rbpLyZfpuOl0HqcYSodc-76p12vAi473WfifRnXDp3wXgixCvHXwMVx" target="_blank" rel="noopener">
+    <img alt="ABC del Contrato Laboral de Aprendizaje - Parte 2" src="https://blogger.googleusercontent.com/img/a/AVvXsEiEduSockRWsz6NcVS8k6ef-1YpFIBOIy0U4dbMKRi7yTadsZ74xdELhtxb--Ei_5RJLYJj5vv2woOcVQzHp1_iwqBP4B9J1H7ZciTJjpdH3xKPAecNyh1NHtV10L4h_AMdcgaK-rbpLyZfpuOl0HqcYSodc-76p12vAi473WfifRnXDp3wXgixCvHXwMVx=w800" />
+  </a>
+</div>
+
+<div class="img-card-container">
+  <a href="https://blogger.googleusercontent.com/img/a/AVvXsEgZ-g0B1Zr7SVfD2wvw47wcqTy_V9E-_91VPM5OrBlXQ7Wick0Gn_4iNBsc05uNTeIAbC0kzW7bNYa2cpBy9-YZaPyGZO-lauaBb1Oz4TswGyLAm9FNbS7JvKPjemo4OPrNMRAmFEA8kd0AsJgR6qqFhBc4gk01aMG0OC-VhE0nU5kFp0zxXiXSFBhekuNa" target="_blank" rel="noopener">
+    <img alt="ABC del Contrato Laboral de Aprendizaje - Parte 3" src="https://blogger.googleusercontent.com/img/a/AVvXsEgZ-g0B1Zr7SVfD2wvw47wcqTy_V9E-_91VPM5OrBlXQ7Wick0Gn_4iNBsc05uNTeIAbC0kzW7bNYa2cpBy9-YZaPyGZO-lauaBb1Oz4TswGyLAm9FNbS7JvKPjemo4OPrNMRAmFEA8kd0AsJgR6qqFhBc4gk01aMG0OC-VhE0nU5kFp0zxXiXSFBhekuNa=w800" />
+  </a>
+</div>
+
+<div class="img-card-container">
+  <a href="https://blogger.googleusercontent.com/img/a/AVvXsEj01ffC-nh9CzZ0OUb-JOOi6egSe75mmYsikHXD1kjLkW-bNmlcEUoyI2aeNPvJrjb3C3CN8Yf90YcQ8pS8rU8lECUVfzNJJtkVY4JKTQOXcWFgL5RZgIL9Bg1hc0rpxS6BRwexkz5lHoYt9G34fttnjxeYn-E5QmJRSmUIoTre6i2TMpBaQu6A-aezcJpY" target="_blank" rel="noopener">
+    <img alt="ABC del Contrato Laboral de Aprendizaje - Parte 4" src="https://blogger.googleusercontent.com/img/a/AVvXsEj01ffC-nh9CzZ0OUb-JOOi6egSe75mmYsikHXD1kjLkW-bNmlcEUoyI2aeNPvJrjb3C3CN8Yf90YcQ8pS8rU8lECUVfzNJJtkVY4JKTQOXcWFgL5RZgIL9Bg1hc0rpxS6BRwexkz5lHoYt9G34fttnjxeYn-E5QmJRSmUIoTre6i2TMpBaQu6A-aezcJpY=w800" />
+  </a>
+</div>
+
+<div class="img-card-container">
+  <a href="https://blogger.googleusercontent.com/img/a/AVvXsEhxyWxBCVUA7HEJGVHmy64KmoFi83jj_3p4ihpWGIctin_2cQ_yaOVfdFv0MpFphwjT1ZILkRUbUj9VjF6pWCudxFcjBv3gJejI6wUp3Bp3QmRbJV4hPuK9g52_I9_9gmmC2iaWocB4I30qhcS-_otDLi5NvabV0cBBhwpoET4Mbif_k4pkr6UEWYa0fvWX" target="_blank" rel="noopener">
+    <img alt="ABC del Contrato Laboral de Aprendizaje - Parte 5" src="https://blogger.googleusercontent.com/img/a/AVvXsEhxyWxBCVUA7HEJGVHmy64KmoFi83jj_3p4ihpWGIctin_2cQ_yaOVfdFv0MpFphwjT1ZILkRUbUj9VjF6pWCudxFcjBv3gJejI6wUp3Bp3QmRbJV4hPuK9g52_I9_9gmmC2iaWocB4I30qhcS-_otDLi5NvabV0cBBhwpoET4Mbif_k4pkr6UEWYa0fvWX=w800" />
+  </a>
+</div>
+
+<h3 class="seccion-subtitulo">Estados y Procesos: Aplicativo SGVA</h3>
+
+<div id="carruselSGVA" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- IMAGEN 1 -->
+    <div class="carousel-item active">
+      <img src="https://i.postimg.cc/3NtC7XMc/1.jpg" alt="SGVA Proceso 1" />
+    </div>
+
+    <!-- IMAGEN 2 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/kGTF9QrH/2.jpg" alt="SGVA Proceso 2" />
+    </div>
+
+    <!-- IMAGEN 3 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/Wz56jGRK/3.jpg" alt="SGVA Proceso 3" />
+    </div>
+
+    <!-- IMAGEN 4 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/FzTgmyt8/4.jpg" alt="SGVA Proceso 4" />
+    </div>
+
+    <!-- IMAGEN 5 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/NFd7Y6qq/5.jpg" alt="SGVA Proceso 5" />
+    </div>
+
+    <!-- IMAGEN 6 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/0jVdxYRq/6.jpg" alt="SGVA Proceso 6" />
+    </div>
+
+    <!-- IMAGEN 7 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/prsYxfbH/7.jpg" alt="SGVA Proceso 7" />
+    </div>
+
+    <!-- IMAGEN 8 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/RhgQ975m/8.jpg" alt="SGVA Proceso 8" />
+    </div>
+
+    <!-- IMAGEN 9 -->
+    <div class="carousel-item">
+      <img src="https://i.postimg.cc/tJBty3Qp/9.jpg" alt="SGVA Proceso 9" />
+    </div>
+
+  </div>
+
+  <!-- Botones de navegación del carrusel SGVA -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carruselSGVA" data-bs-slide="prev">
+    <svg class="sgva-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carruselSGVA" data-bs-slide="next">
+    <svg class="sgva-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+<div class="sgva-cta-container">
+  <a href="https://caprendizaje.sena.edu.co/sgva/SGVA_Diseno/pag/login.aspx" target="_blank" rel="noopener" class="btn-sgva-acceso">
+    <svg viewBox="0 0 24 24">
+      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+    </svg>
+    Ingresa a tu Contrato de Aprendizaje (SGVA)
+  </a>
+</div>
