@@ -1,0 +1,267 @@
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de colores y estilos generales */
+        :root {
+            --primary-color: #39A900; /* Verde institucional SENA */
+            --primary-dark: #2d8500;
+            --secondary-color: #00324D; /* Azul oscuro institucional */
+            --bg-light: #f4f7f6;
+            --text-color: #333333;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabecera / Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color), #004d73);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Tarjetas */
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 5px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .card.full-width {
+            grid-column: span 2;
+        }
+
+        .card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        /* Número indicador en la esquina */
+        .card-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Contenedor del PDF embebido */
+        .pdf-container {
+            width: 100%;
+            height: 420px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 1rem;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .pdf-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Caja destacada */
+        .highlight-box {
+            background-color: #f1f9ec;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1.5rem !important;
+        }
+
+        /* Cuadrícula de convenios (Badges) */
+        .grid-convenios {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background-color: #eaf4e2;
+            color: var(--primary-dark);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #d3ebd2;
+            transition: all 0.2s ease;
+        }
+
+        .badge:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Diseño Responsivo para móviles */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .card.full-width {
+                grid-column: span 1;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Cualificación Profesional SENA</h1>
+        <p>Continuidad y proyección para tu futuro académico y laboral</p>
+    </header>
+
+    <main class="container">
+        <!-- Sección 1: Cadena de Formación Interna -->
+        <section class="card">
+            <div class="card-number">3</div>
+            <h2>Cadena de Formación Interna</h2>
+            <p>Es la continuidad del proceso formativo en un programa de formación del <strong>SENA</strong> que esté dentro de la misma línea de ocupación, oficio o tecnología del programa en el que se haya certificado la persona.</p>
+            
+            <!-- Visor del PDF 1 (Cadena Interna) -->
+            <div class="pdf-container">
+                <iframe src="https://drive.google.com/file/d/1vgHXQzkiJpGseAWiXouI0Zm2RKaiUKMF/preview" title="Cadena de Formación Interna"></iframe>
+            </div>
+        </section>
+
+        <!-- Sección 2: Cadena de Formación Externa -->
+        <section class="card">
+            <div class="card-number">4</div>
+            <h2>Cadena de Formación Externa</h2>
+            <p>Es una opción que brinda el SENA a sus Egresados, para promover la continuidad académica en programas de la Entidad o en los de <strong>Instituciones de Educación Superior (IES)</strong>.</p>
+            <p>Nuestros Egresados SENA pueden continuar sus estudios para profesionalizarse en Instituciones de Educación Superior con las que el SENA ha suscrito convenios de Cadena de Formación.</p>
+            
+            <!-- Visor del PDF 2 (Cadena Externa) -->
+            <div class="pdf-container">
+                <iframe src="https://drive.google.com/file/d/14lo1dAO-yRZdmfhPkYaASw2YsT8gqwJY/preview" title="Cadena de Formación Externa"></iframe>
+            </div>
+
+            <div class="highlight-box">
+                <p>✨ De esta manera tendrán más oportunidades para la inserción al mundo laboral y herramientas para el emprendimiento.</p>
+            </div>
+        </section>
+
+        <!-- Sección 3: Convenios -->
+        <section class="card full-width">
+            <h2>Convenios Disponibles</h2>
+            <p class="subtitle">Estos son los convenios con los que puedes continuar tu proceso:</p>
+            
+            <!-- Visor del PDF 3 (Convenios) -->
+            <div class="pdf-container" style="height: 480px;">
+                <iframe src="https://drive.google.com/file/d/15TJu9oo_QrROBuaTXiYCE13ioFXQ88O6/preview" title="Convenios con IES"></iframe>
+            </div>
+
+            <div class="grid-convenios">
+                <span class="badge">Católica del Norte</span>
+                <span class="badge">Fundación Universitaria Los Libertadores</span>
+                <span class="badge">Minuto de Dios (UNIMINUTO)</span>
+                <span class="badge">Universidad Manuela Beltrán</span>
+                <span class="badge">Politécnico Grancolombiano</span>
+                <span class="badge">Uniagraria</span>
+                <span class="badge">Fundación Universitaria del Área Andina</span>
+                <span class="badge">Universidad Santo Tomás</span>
+                <span class="badge">UNAB</span>
+                <span class="badge">María Cano</span>
+                <span class="badge">Universidad de América</span>
+                <span class="badge">Universidad Piloto de Colombia</span>
+                <span class="badge">Unimeta</span>
+                <span class="badge">Universidad EAN</span>
+                <span class="badge">Universidad El Bosque</span>
+                <span class="badge">Pontificia Universidad Javeriana</span>
+                <span class="badge">Universidad Externado de Colombia</span>
+                <span class="badge">Universidad Central</span>
+                <span class="badge">Uninpahu</span>
+                <span class="badge">Iberoamericana</span>
+                <span class="badge">Unitec</span>
+                <span class="badge">Fundación Universitaria Compensar</span>
+                <span class="badge">Universidad ECCI</span>
+                <span class="badge">Universidad de Santander</span>
+                <span class="badge">Unicafam</span>
+                <span class="badge">Uniempresarial</span>
+                <span class="badge">Grupo Planeta</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SENA - Todos los derechos reservados</p>
+    </footer>

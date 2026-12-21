@@ -1,0 +1,578 @@
+<style>
+        /* Variables de colores y estilos generales */
+        :root {
+            --primary-color: #39A900; /* Verde institucional SENA */
+            --primary-dark: #2d8500;
+            --primary-soft: #eef8e8;
+            --secondary-color: #00324D; /* Azul oscuro institucional */
+            --secondary-light: #004d73;
+            --bg-light: #f4f7f6;
+            --text-color: #2c3539;
+            --text-muted: #5a656d;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 50, 77, 0.07);
+            --shadow-hover: 0 14px 30px rgba(0, 50, 77, 0.12);
+            --radius: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.65;
+        }
+
+        /* Cabecera / Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-light) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 3.5rem 1.5rem 4rem;
+            box-shadow: 0 4px 15px rgba(0, 50, 77, 0.15);
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(57, 169, 0, 0.18);
+            border: 1px solid var(--primary-color);
+            color: #9ef075;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 760px;
+            margin: 0 auto;
+            color: #e2edf3;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1100px;
+            margin: -2rem auto 2.5rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tarjetas */
+        .card {
+            background: var(--white);
+            padding: 2.2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 5px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card.full-width {
+            grid-column: span 2;
+        }
+
+        .card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        /* Número indicador en la esquina */
+        .card-number {
+            position: absolute;
+            top: -18px;
+            right: 22px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(57, 169, 0, 0.35);
+            border: 3px solid var(--white);
+        }
+
+        /* Contenedor de imágenes una debajo de otra con efecto 3D */
+        .media-container {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #d8e2e8;
+            background-color: #ffffff;
+            margin-top: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .flyers-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .sena-3d-stage {
+            perspective: 1100px;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .sena-3d-card {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #ffffff, #f0f4ef);
+            border: 1px solid rgba(57, 169, 0, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            transform-style: preserve-3d;
+            transform: rotateY(-3deg) rotateX(2deg);
+            box-shadow: 
+                12px 16px 28px rgba(0, 50, 77, 0.13),
+                -4px -4px 10px rgba(255, 255, 255, 0.9);
+            transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.45s ease;
+        }
+
+        .sena-3d-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.55) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            transition: left 0.75s ease;
+            pointer-events: none;
+        }
+
+        .sena-3d-card:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-5px) scale(1.015);
+            box-shadow: 
+                0 20px 36px rgba(57, 169, 0, 0.22),
+                0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .sena-3d-card:hover::after {
+            left: 160%;
+        }
+
+        .sena-3d-card img {
+            width: 100%;
+            height: auto;
+            background-color: #ffffff;
+            display: block;
+            border-radius: 8px;
+            cursor: zoom-in;
+            transform: translateZ(15px);
+        }
+
+        .flyer-label {
+            margin-top: 0.75rem;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .media-actions {
+            width: 100%;
+            max-width: 780px;
+            margin: 1.5rem auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid #edf2f5;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .btn-zoom {
+            background-color: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #cbe7be;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-zoom:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Modal Lightbox para ampliar la imagen y leerla en pantalla completa */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 26, 40, 0.92);
+            z-index: 9999;
+            padding: 2rem;
+            overflow-y: auto;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            margin: auto;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 28px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Caja destacada */
+        .highlight-box {
+            background-color: var(--primary-soft);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: auto;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.96rem;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #6c7780;
+            margin-bottom: 1.2rem !important;
+            font-size: 0.95rem !important;
+        }
+
+        /* Cuadrícula de servicios / modalidades (Badges limpios) */
+        .grid-talleres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            background-color: var(--primary-soft);
+            color: var(--primary-dark);
+            padding: 0.65rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            border: 1px solid #cbe7be;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(57, 169, 0, 0.25);
+        }
+
+        /* Tarjeta de Acción / Portal Web */
+        .cta-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .cta-info {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .btn-portal {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.95rem 1.8rem;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(57, 169, 0, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .btn-portal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(57, 169, 0, 0.45);
+            background: linear-gradient(135deg, var(--primary-dark), #236900);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            background-color: var(--secondary-color);
+            color: #d0dfe8;
+            margin-top: 3.5rem;
+            font-size: 0.92rem;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        footer strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* Diseño Responsivo para móviles */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin-top: -1.5rem;
+            }
+            .card.full-width {
+                grid-column: span 1;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .cta-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+    <!-- Cabecera / Hero -->
+    <header class="hero">
+        <span class="hero-badge">CEC Bogotá D.C. • Regional Distrito Capital</span>
+        <h1>Entrenamiento: <span>Marketing Digital y Ventas</span></h1>
+        <p>En nombre del Centro de Emprendimiento Comunitario (CEC) de la Regional Distrito Capital agradecemos su interés en nuestros servicios y nos complace invitarlos(as) a nuestro entrenamiento sobre "Marketing Digital y Ventas" para emprendedores.</p>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="container">
+
+        <!-- Tarjeta 1: Ambas Piezas Gráficas una debajo de la otra en 3D -->
+        <article class="card full-width">
+            <div class="card-number">1</div>
+            <h2>Invitaciones Oficiales • CDE &amp; CEC Bogotá D.C.</h2>
+            <div class="media-container">
+                <div class="flyers-column">
+                    <!-- Imagen 1: Producto Mínimo Viable (PMV) -->
+                    <div class="sena-3d-stage">
+                        <div class="sena-3d-card">
+                            <img 
+                                id="infografia-img-1"
+                                src="https://drive.google.com/thumbnail?id=1Wnfjb-ooql5U8V4gRXr3gmC9oo3nJilm&sz=w2000" 
+                                onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1Wnfjb-ooql5U8V4gRXr3gmC9oo3nJilm';"
+                                alt="Pieza gráfica del entrenamiento Producto Mínimo Viable (PMV) - CEC Bogotá D.C."
+                                onclick="abrirLightbox(this)"
+                            >
+                            <div class="flyer-label">Jornada 09:00 a. m. • Producto Mínimo Viable (PMV)</div>
+                        </div>
+                    </div>
+
+                    <!-- Imagen 2: Marketing Digital y Ventas -->
+                    <div class="sena-3d-stage">
+                        <div class="sena-3d-card">
+                            <img 
+                                id="infografia-img-2"
+                                src="https://drive.google.com/thumbnail?id=1l4gQkZXjxvsys7ZJBimOGMxcI4fGNuVu&sz=w2000" 
+                                onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1l4gQkZXjxvsys7ZJBimOGMxcI4fGNuVu';"
+                                alt="Entrenamiento Especial Virtual: Marketing Digital y Ventas para Emprendedores"
+                                onclick="abrirLightbox(this)"
+                            >
+                            <div class="flyer-label">Jornada 02:00 p. m. • Marketing Digital y Ventas</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+            </div>
+        </article>
+
+        <!-- Tarjeta 2: Tema del Entrenamiento -->
+        <article class="card">
+            <div class="card-number">2</div>
+            <h2>Tema del Entrenamiento</h2>
+            <p>
+                <strong>Marketing Digital y Ventas - CDE BOGOTÁ D.C.</strong> Descubre estrategias clave de posicionamiento digital, atracción de clientes y conversión en ventas para potenciar el alcance de tu emprendimiento.
+            </p>
+            <div class="highlight-box">
+                Entrenamiento especial virtual dirigido a emprendedores de la Regional Distrito Capital.
+            </div>
+        </article>
+
+        <!-- Tarjeta 3: Expertos Invitados -->
+        <article class="card">
+            <div class="card-number">3</div>
+            <h2>Expertos Invitados</h2>
+            <p>
+                La jornada estará liderada por los <strong>Orientadores de Emprendimiento y Empresarismo del CEC Bogotá D.C.</strong>, brindando herramientas prácticas y acompañamiento especializado para tu negocio.
+            </p>
+            <div class="highlight-box">
+                Equipo experto del Centro de Emprendimiento Comunitario (CEC) Bogotá D.C.
+            </div>
+        </article>
+
+        <!-- Tarjeta 4: Datos de la Sesión -->
+        <article class="card full-width">
+            <div class="card-number">4</div>
+            <h2>Detalles de Programación</h2>
+            <p class="subtitle">
+                Ten en cuenta los siguientes datos de fecha, hora y modalidad para conectarte puntualmente a la sesión:
+            </p>
+            <div class="grid-talleres">
+                <span class="badge">Fecha: Miércoles 09 de diciembre 2026</span>
+                <span class="badge">Hora: 02:00 pm Bogotá</span>
+                <span class="badge">Modalidad: Virtual</span>
+                <span class="badge">Organiza: CEC &amp; CDE Regional Distrito Capital</span>
+            </div>
+        </article>
+
+        <!-- Tarjeta 5: Link de Ingreso -->
+        <article class="card full-width">
+            <div class="card-number">5</div>
+            <h2>Link de Ingreso al Entrenamiento</h2>
+            <div class="cta-wrapper">
+                <div class="cta-info">
+                    <p style="margin-bottom: 0;">
+                        Conéctate directamente a la sesión virtual en la fecha y hora indicadas a través del siguiente enlace oficial: <strong>https://tinyurl.com/mwazv5pr</strong>
+                    </p>
+                </div>
+                <a href="https://tinyurl.com/mwazv5pr" target="_blank" rel="noopener noreferrer" class="btn-portal">
+                    Ingresar al Entrenamiento &rarr;
+                </a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Modal Lightbox para ampliar la imagen -->
+    <div id="lightbox" class="lightbox" onclick="cerrarLightbox()">
+        <button type="button" class="lightbox-close" onclick="cerrarLightbox()">Cerrar ✕</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Vista ampliada de la invitación">
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p><strong>SENA</strong> • Centro de Emprendimiento Comunitario (CEC) – Regional Distrito Capital</p>
+        <p style="font-size: 0.85rem; margin-top: 0.3rem; opacity: 0.85;">Entrenamiento sobre Marketing Digital y Ventas • CDE Bogotá D.C.</p>
+    </footer>
+
+    <script>
+        function abrirLightbox(imgElement) {
+            const imgOriginal = imgElement || document.getElementById('infografia-img-2');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgOriginal.currentSrc || imgOriginal.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') cerrarLightbox();
+        });
+    </script>

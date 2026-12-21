@@ -1,0 +1,199 @@
+<div class="bienestar-card">
+  <header class="bienestar-header">
+    <span class="bienestar-tag">Bienestar al Aprendiz</span>
+    <h2>Póliza de Accidentes Escolares</h2>
+    <p class="bienestar-vigencia">
+      Vigencia: <strong>22 De Septiembre </strong> al <strong>11 de Diciembre de 2026</strong> (24:00 hs)
+    </p>
+  </header>
+
+  <div class="bienestar-grid">
+    <!-- Información de Contacto -->
+    <div class="bienestar-info">
+      <div class="info-item">
+        <div class="info-icon">🏥</div>
+        <div class="info-text">
+          <small>Aseguradora Solidaria de Colombia </small>
+          <strong>Tu Bienestar Tambien es Formacion</strong>
+        </div>
+      </div>
+
+      <div class="info-item highlight">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <small>Línea de atención inmediata (Accidentes)</small>
+          <a href="tel: 3232641770" class="phone-link">3232641770</a>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">⏰</div>
+        <div class="info-text">
+          <small>Disponibilidad</small>
+          <strong>Atención 24/7 (24 horas, 7 días a la semana)</strong>
+        </div>
+      </div>
+    </div>
+    <!-- Imagen de la Póliza -->
+    <div class="bienestar-media">
+      <a href="https://i.postimg.cc/BnbygHz5/actualicar-poliza.jpg" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.postimg.cc/BnbygHz5/actualicar-poliza.jpg" alt="Póliza de accidentes Aurora" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+  .bienestar-card {
+    font-family: 'Work Sans', sans-serif;
+    max-width: 850px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+    color: #2d3748;
+  }
+
+  .bienestar-header {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: #ffffff;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .bienestar-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .bienestar-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .bienestar-vigencia {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  .bienestar-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .bienestar-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+
+  .bienestar-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .info-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .info-item.highlight {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+
+  .info-icon {
+    font-size: 1.6rem;
+    background: #ffffff;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+  }
+
+  .info-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-text small {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .info-text strong {
+    font-size: 1.05rem;
+    color: #1e293b;
+    font-weight: 600;
+  }
+
+  .phone-link {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #15803d;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .badge {
+    background: #22c55e;
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .bienestar-media {
+    text-align: center;
+  }
+
+  .bienestar-media img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .bienestar-media img:hover {
+    transform: scale(1.02);
+  }
+</style>

@@ -1,0 +1,696 @@
+<div id="cdm-vtree-wrapper" style="font-family: 'Segoe UI', Arial, Helvetica, sans-serif; max-width: 960px; margin: 20px auto; color: #0F172A; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 16px; padding: 18px; box-sizing: border-box;">
+
+  <style>
+    #cdm-vtree-wrapper * {
+      box-sizing: border-box;
+    }
+
+    .vtree-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-bottom: 3px solid #39A900;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 50, 77, 0.04);
+    }
+
+    .vtree-title {
+      margin: 0;
+      color: #00324D;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .vtree-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vtree-search {
+      padding: 6px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      width: 240px;
+      outline: none;
+      background: #F8FAFC;
+    }
+
+    .vtree-search:focus {
+      border-color: #39A900;
+      background: #FFFFFF;
+    }
+
+    .vtree-btn {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #00324D;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vtree-btn:hover {
+      background: #00324D;
+      color: #FFFFFF;
+    }
+
+    .vtree-canvas {
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 22px 18px 26px 18px;
+    }
+
+    /* --- RAÍZ ÚNICA: SUBDIRECCIÓN --- */
+    .vtree-root {
+      background: linear-gradient(135deg, #00324D 0%, #004B73 100%);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 50, 77, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .vtree-root-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #A7F3D0;
+      margin-bottom: 10px;
+    }
+
+    .vtree-exec-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      max-width: 100%;
+    }
+
+    .vtree-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #39A900;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .vtree-exec-info {
+      text-align: left;
+    }
+
+    .vtree-exec-info strong {
+      display: block;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .vtree-exec-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: #E2E8F0;
+      margin-bottom: 5px;
+    }
+
+    .vtree-exec-mail {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .vtree-exec-mail:hover {
+      background: #39A900;
+    }
+
+    .vtree-trunk {
+      width: 2px;
+      height: 24px;
+      background: #CBD5E1;
+      margin-left: 24px;
+    }
+
+    .vtree-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 24px;
+      position: relative;
+    }
+
+    .vtree-list::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 26px;
+      left: 24px;
+      width: 2px;
+      background: #CBD5E1;
+    }
+
+    .vtree-branch {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 14px;
+    }
+
+    .vtree-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .vtree-branch::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 0;
+      width: 26px;
+      height: 2px;
+      background: #CBD5E1;
+    }
+
+    .vtree-branch::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #39A900;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #CBD5E1;
+    }
+
+    .vtree-branch.alt-dot::after {
+      background: #00324D;
+    }
+
+    details.vtree-node {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    details.vtree-node:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    details.vtree-node[open] {
+      border-color: #00324D;
+    }
+
+    summary.vtree-summary {
+      list-style: none;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      color: #00324D;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+
+    summary.vtree-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .vtree-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vtree-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ECFDF5;
+      color: #39A900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .vtree-branch.alt-dot .vtree-icon-pill {
+      background: #EFF6FF;
+      color: #00324D;
+    }
+
+    .vtree-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .vtree-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      background: #F1F5F9;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .vtree-arrow {
+      font-size: 0.75rem;
+      color: #64748B;
+      transition: transform 0.2s ease;
+    }
+
+    details.vtree-node[open] > summary.vtree-summary {
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    details.vtree-node[open] > summary.vtree-summary .vtree-arrow {
+      transform: rotate(90deg);
+      color: #00324D;
+    }
+
+    .vtree-sublist {
+      list-style: none;
+      margin: 0;
+      padding: 14px 16px 16px 26px;
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    .vtree-sublist::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 34px;
+      left: 26px;
+      width: 2px;
+      background: #E2E8F0;
+    }
+
+    .vtree-leaf-item {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 9px;
+    }
+
+    .vtree-leaf-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .vtree-leaf-item::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: #E2E8F0;
+    }
+
+    .vtree-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .vtree-card:hover {
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+    }
+
+    .vtree-person-info strong {
+      display: block;
+      color: #0F172A;
+      font-size: 0.9rem;
+    }
+
+    .vtree-person-info span {
+      display: block;
+      color: #64748B;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .vtree-mail {
+      font-size: 0.8rem;
+      color: #00324D;
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .vtree-mail:hover {
+      background: #00324D;
+      border-color: #00324D;
+      color: #FFFFFF;
+    }
+
+    .vtree-hidden {
+      display: none !important;
+    }
+
+    .vtree-highlight {
+      background: #F0FDF4 !important;
+      border-color: #39A900 !important;
+    }
+  </style>
+
+  <!-- ENCABEZADO Y CONTROLES -->
+  <div class="vtree-header">
+    <h2 class="vtree-title">Directorio de Líderes - Centro de Diseño y Metrología</h2>
+    <div class="vtree-controls">
+      <input type="text" id="vtreeSearch" class="vtree-search" placeholder="🔍 Buscar líder, cargo o área...">
+      <button type="button" class="vtree-btn" onclick="vtreeToggleAll(true)">➕ Abrir todo</button>
+      <button type="button" class="vtree-btn" onclick="vtreeToggleAll(false)">➖ Cerrar todo</button>
+    </div>
+  </div>
+
+  <!-- LIENZO CON PUNTOS -->
+  <div class="vtree-canvas">
+
+    <!-- NIVEL 1: RAÍZ (SOLO SUBDIRECTOR) -->
+    <div class="vtree-root">
+      <div class="vtree-root-badge">Subdirección de Centro</div>
+      <div class="vtree-exec-card">
+        <div class="vtree-avatar">GR</div>
+        <div class="vtree-exec-info">
+          <strong>Germán Raimundo Robayo Cruz</strong>
+          <span>Subdirector de Centro (E)</span>
+          <a class="vtree-exec-mail" href="mailto:grrobayoc@sena.edu.co">📧 grrobayoc@sena.edu.co</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRONCO CONECTOR -->
+    <div class="vtree-trunk"></div>
+
+    <!-- NIVEL 2 Y 3: TODAS LAS RAMAS CERRADAS POR DEFECTO -->
+    <ul class="vtree-list" id="vtreeList">
+
+      <!-- 1. TALENTO HUMANO (RAMA SEPARADA) -->
+      <li class="vtree-branch alt-dot">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">👥</span>
+              <span>TALENTO HUMANO</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">1 líder</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Yenny Ximena Gonzalez Cristancho</strong><span>Líder Talento Humano</span></div><a class="vtree-mail" href="mailto:ygonzalezc@sena.edu.co">📧 ygonzalezc@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 2. FORMACIÓN -->
+      <li class="vtree-branch">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🎓</span>
+              <span>FORMACIÓN, COORDINACIÓN ACADÉMICA E INGRESO</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">5 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Sonia Rocío Rey Horta</strong><span>Coordinación Formación Profesional</span></div><a class="vtree-mail" href="mailto:sreyh@sena.edu.co">📧 sreyh@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Edgar Ramos Perilla</strong><span>Coordinador Académico</span></div><a class="vtree-mail" href="mailto:edramosp@sena.edu.co">📧 edramosp@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Edgar Gelves</strong><span>Coordinador Académico</span></div><a class="vtree-mail" href="mailto:egelvesa@sena.edu.co">📧 egelvesa@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Marco Antonio Torres Martínez</strong><span>Coordinador de Administración Educativa</span></div><a class="vtree-mail" href="mailto:matorres@sena.edu.co">📧 matorres@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Laura Vanessa Cassas Galindo</strong><span>Líder de Registro Calificado</span></div><a class="vtree-mail" href="mailto:lcasas@sena.edu.co">📧 lcasas@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 3. PLANEACIÓN Y EQUIPO JURÍDICO -->
+      <li class="vtree-branch alt-dot">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">⚖️</span>
+              <span>PLANEACIÓN Y EQUIPO JURÍDICO</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">4 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Fradnedy Andres Ramirez Garcia</strong><span>Líder de Planeación</span></div><a class="vtree-mail" href="mailto:fraramirezg@sena.edu.co">📧 fraramirezg@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Candelaria Vallejo Romero</strong><span>Líder Jurídica</span></div><a class="vtree-mail" href="mailto:cvallejor@sena.edu.co">📧 cvallejor@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Marilyn Cano Bonilla</strong><span>Apoyo Jurídico (bienes y servicios)</span></div><a class="vtree-mail" href="mailto:mcanob@sena.edu.co">📧 mcanob@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Maria Del Mar Ortiz Narvaez</strong><span>Apoyo Jurídico (servicios personales)</span></div><a class="vtree-mail" href="mailto:mortiz@sena.edu.co">📧 mortiz@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 4. RELACIONES CORPORATIVAS Y COMUNICACIONES -->
+      <li class="vtree-branch">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🤝</span>
+              <span>RELACIONES CORPORATIVAS Y COMUNICACIONES</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">1 líder</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Emily Andrea Murillo</strong><span>Líder de Relaciones Corporativas y Comunicaciones</span></div><a class="vtree-mail" href="mailto:eamurillovallejo@sena.edu.co">📧 eamurillovallejo@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 5. EQUIPO TIC'S -->
+      <li class="vtree-branch alt-dot">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">💻</span>
+              <span>EQUIPO TIC'S</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">2 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Juan Carlos Baquero Caita</strong><span>Líder TIC</span></div><a class="vtree-mail" href="mailto:jbaqueroc@sena.edu.co">📧 jbaqueroc@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Juan David López Peña</strong><span>Líder TIC</span></div><a class="vtree-mail" href="mailto:jlopezp@sena.edu.co">📧 jlopezp@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 6. BIENESTAR Y APOYO INTEGRAL -->
+      <li class="vtree-branch">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🌱</span>
+              <span>BIENESTAR Y APOYO INTEGRAL (Articulación, Emprendimiento, Bilingüismo)</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">6 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Diana Carolina Higuera Riaño</strong><span>Líder Bienestar al Aprendiz</span></div><a class="vtree-mail" href="mailto:dhigera@sena.edu.co">📧 dhigera@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Hedson Alejandro Rodriguez Garcia</strong><span>Líder Contrato de Aprendizaje</span></div><a class="vtree-mail" href="mailto:harodriguez@sena.edu.co">📧 harodriguez@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Jhon Alberto Altamar Rendón</strong><span>Líder Articulación Educación Media</span></div><a class="vtree-mail" href="mailto:jaaltamar@sena.edu.co">📧 jaaltamar@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Douglas Cárdenas Ardila</strong><span>Encargado de Emprendimiento</span></div><a class="vtree-mail" href="mailto:docardenasa@sena.edu.co">📧 docardenasa@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Tulia Alejandra Torres Escobar</strong><span>Encargada de Emprendimiento</span></div><a class="vtree-mail" href="mailto:tatorres@sena.edu.co">📧 tatorres@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Sol Carolina Saenz</strong><span>Profesional Bilingüismo</span></div><a class="vtree-mail" href="mailto:ssaenz@sena.edu.co">📧 ssaenz@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 7. INNOVACIÓN, LABORATORIOS, MESAS Y ECCL -->
+      <li class="vtree-branch alt-dot">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🔬</span>
+              <span>INNOVACIÓN, LABORATORIOS, MESAS Y ECCL</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">7 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Sandra Patricia Guerrero Piñeros</strong><span>Líder Innovación</span></div><a class="vtree-mail" href="mailto:spguerrero@sena.edu.co">📧 spguerrero@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Luis Daniel Puentes Suarez</strong><span>Líder Innovación</span></div><a class="vtree-mail" href="mailto:ldpuentes@sena.edu.co">📧 ldpuentes@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Luis Gabriel Prieto</strong><span>Líder Mesa Sectorial de Metrología</span></div><a class="vtree-mail" href="mailto:lprietor@sena.edu.co">📧 lprietor@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Fredy Rene Prieto Gutierrez</strong><span>Líder Mesa Sectorial de Diseño</span></div><a class="vtree-mail" href="mailto:frprietoe@sena.edu.co">📧 frprietoe@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Oscar Yobany Vega Hernandez</strong><span>Laboratorio Metrología</span></div><a class="vtree-mail" href="mailto:ovega@sena.edu.co">📧 ovega@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Yeni Yulied Olaya Sanchez</strong><span>Líder ECCL</span></div><a class="vtree-mail" href="mailto:yyolaya@sena.edu.co">📧 yyolaya@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Yulied Paola Orjuela Beltran</strong><span>Líder TecnoAcademia</span></div><a class="vtree-mail" href="mailto:yorjuela@sena.edu.co">📧 yorjuela@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 8. SIGA, SST Y AMBIENTAL -->
+      <li class="vtree-branch">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🛡️</span>
+              <span>SIGA, SST Y AMBIENTAL</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">3 líderes</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Miguel Alejandro Paez Ramirez</strong><span>Líder SIGA</span></div><a class="vtree-mail" href="mailto:mpaezr@sena.edu.co">📧 mpaezr@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Maria Alejandra Cuestas Betancur</strong><span>Líder SST</span></div><a class="vtree-mail" href="mailto:mcuestas@sena.edu.co">📧 mcuestas@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Daniela Alejandra Quintero Bautista</strong><span>Líder Ambiental</span></div><a class="vtree-mail" href="mailto:daquintero@sena.edu.co">📧 daquintero@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 9. BIBLIOTECA -->
+      <li class="vtree-branch alt-dot">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">📚</span>
+              <span>BIBLIOTECA</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">2 responsables</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Alexandra Cristina Ardila Rubio</strong><span>Biblioteca</span></div><a class="vtree-mail" href="mailto:aardilar@sena.edu.co">📧 aardilar@sena.edu.co</a></div></li>
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Gina Paola Moreno</strong><span>Biblioteca</span></div><a class="vtree-mail" href="mailto:gpmoreno@sena.edu.co">📧 gpmoreno@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- 10. GESTIÓN DOCUMENTAL -->
+      <li class="vtree-branch">
+        <details class="vtree-node">
+          <summary class="vtree-summary">
+            <div class="vtree-summary-left">
+              <span class="vtree-icon-pill">🗂️</span>
+              <span>GESTIÓN DOCUMENTAL</span>
+            </div>
+            <div class="vtree-summary-right">
+              <span class="vtree-count">1 líder</span>
+              <span class="vtree-arrow">▶</span>
+            </div>
+          </summary>
+          <ul class="vtree-sublist">
+            <li class="vtree-leaf-item"><div class="vtree-card"><div class="vtree-person-info"><strong>Sulma Constanza Alvarez Vega</strong><span>Líder Gestión Documental</span></div><a class="vtree-mail" href="mailto:scalvarezv@sena.edu.co">📧 scalvarezv@sena.edu.co</a></div></li>
+          </ul>
+        </details>
+      </li>
+
+    </ul>
+  </div>
+
+  <script>
+    (function() {
+      window.vtreeToggleAll = function(openState) {
+        document.querySelectorAll('#cdm-vtree-wrapper details.vtree-node').forEach(function(d) {
+          d.open = openState;
+        });
+      };
+
+      document.getElementById('vtreeSearch').addEventListener('input', function(e) {
+        const q = e.target.value.toLowerCase().trim();
+        document.querySelectorAll('#cdm-vtree-wrapper .vtree-branch').forEach(function(branch) {
+          const details = branch.querySelector('details.vtree-node');
+          const leaves = branch.querySelectorAll('.vtree-leaf-item');
+          const summaryText = details.querySelector('summary').textContent.toLowerCase();
+
+          if (!q) {
+            branch.classList.remove('vtree-hidden');
+            leaves.forEach(function(l) {
+              l.classList.remove('vtree-hidden');
+              l.querySelector('.vtree-card').classList.remove('vtree-highlight');
+            });
+            return;
+          }
+
+          let anyMatch = summaryText.includes(q);
+          leaves.forEach(function(l) {
+            const card = l.querySelector('.vtree-card');
+            const match = l.textContent.toLowerCase().includes(q) || summaryText.includes(q);
+            l.classList.toggle('vtree-hidden', !match);
+            card.classList.toggle('vtree-highlight', l.textContent.toLowerCase().includes(q));
+            if (match) anyMatch = true;
+          });
+
+          branch.classList.toggle('vtree-hidden', !anyMatch);
+          if (anyMatch) details.open = true;
+        });
+      });
+    })();
+  </script>
+</div>

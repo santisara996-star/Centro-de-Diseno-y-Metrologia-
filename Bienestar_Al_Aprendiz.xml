@@ -1,0 +1,583 @@
+<style>
+  .sena-post-container {
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2c3e50;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px;
+  }
+
+  .sena-post-card {
+    background: #ffffff;
+    border: 1px solid rgba(57, 169, 0, 0.25);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .sena-post-title {
+    color: #39a900;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .sena-post-subtitle {
+    color: #274e13;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f4ef;
+    padding-bottom: 8px;
+    text-align: center;
+  }
+
+  .sena-post-text {
+    font-size: 1.05rem;
+    color: #4a5568;
+    text-align: justify;
+    margin-bottom: 20px;
+  }
+
+  .sena-post-img-wrapper {
+    text-align: center;
+    margin: 25px 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 10px;
+  }
+
+  .sena-post-img-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .sena-post-img-wrapper img:hover {
+    transform: scale(1.02);
+  }
+
+  /* Efecto 3D para imagen destacada */
+  .sena-3d-stage {
+    perspective: 1000px;
+    max-width: 550px;
+    margin: 30px auto;
+  }
+
+  .sena-3d-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f0f4ef);
+    border: 1px solid rgba(57, 169, 0, 0.35);
+    border-radius: 16px;
+    padding: 14px;
+    transform-style: preserve-3d;
+    transform: rotateY(-6deg) rotateX(4deg);
+    box-shadow: 
+      14px 18px 32px rgba(0, 48, 77, 0.16),
+      -4px -4px 12px rgba(255, 255, 255, 0.9);
+    transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.45s ease;
+  }
+
+  .sena-3d-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+  }
+
+  .sena-3d-card:hover {
+    transform: rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.03);
+    box-shadow: 
+      0 24px 45px rgba(57, 169, 0, 0.22),
+      0 10px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .sena-3d-card:hover::after {
+    left: 160%;
+  }
+
+  .sena-3d-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    transform: translateZ(20px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Galería flexible para múltiples tarjetas/flyers */
+  .sena-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+  }
+
+  .sena-post-cta-box {
+    background: #f4f8f3;
+    border-left: 4px solid #39a900;
+    padding: 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 25px 0;
+    text-align: left;
+  }
+
+  .sena-post-link {
+    color: #39a900;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .sena-post-link:hover {
+    color: #274e13;
+    text-decoration: underline;
+  }
+
+  /* Contenedor responsivo para iframes / videos */
+  .sena-post-video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin: 25px 0;
+  }
+
+  .sena-post-video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .sena-post-divider {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 40px 0;
+  }
+</style>
+
+<div class="sena-post-container">
+
+  <!-- ================= SECCIÓN DINÁMICA DESDE SUPABASE ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      🎬 Videos Destacados CDM
+    </h2>
+    <div id="supabase-videos-feed">
+      <p class="sena-post-text" style="text-align: center;">Cargando videos...</p>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN DESTACADA 1: NUEVOS REPRESENTANTES ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      📢 Nuevos Representantes del Centro de Formación
+    </h2>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://lh3.googleusercontent.com/d/136nRAlhlcHxfJ_Mnb_dRTBEyVl6GKuUu" alt="Nuevos representantes 1" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://lh3.googleusercontent.com/d/1XAH-tU2OZiiDoM2IV2rKzlmytmE-0gtm" alt="Representante Suplente" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://lh3.googleusercontent.com/d/1omCalMXrYPBgRCteHt8WzmKx09KSwwzH" alt="Representante - virtual 1" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://lh3.googleusercontent.com/d/1g1_-NFWsdHgS_qfkm8zyNDNjI2jMjAPu" alt="Representante suplente - virtual 2" />
+      </div>
+      <div class="sena-post-img-wrapper" style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto;">
+        <img src="https://lh3.googleusercontent.com/d/1WNgXTyPWJxnpCYLteNcZzlK-3zTX6WS8" alt="Víctor Steipher, Representante de Aprendices Jornada Mixta" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= PUBLICACIÓN RECIENTE 1: DÍA DE LAS VELITAS ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      ✨🕯️ ¡Que la luz de las velitas ilumine sus hogares!
+    </h2>
+
+    <p class="sena-post-text" style="text-align: center; font-weight: 600;">
+      ✨🕯️ ¡Que la luz de las velitas ilumine sus hogares y no se apague ninguna sonrisa!
+    </p>
+
+    <p class="sena-post-text">
+      Desde el <b>componente de PyP</b> y el <b>componente de cultura de Bienestar al Aprendiz</b>, te invitamos a celebrar desde sus hogares con responsabilidad:
+    </p>
+
+    <div class="sena-post-cta-box">
+      <ul style="list-style: none; padding: 0; margin: 0; color: #00304D;">
+        <li style="margin-bottom: 10px;">🎆 <b>No manipules pólvora</b>, puede causar lesiones graves.</li>
+        <li style="margin-bottom: 10px;">🥂 <b>Evita el consumo excesivo de alcohol</b> y nunca conduzcas bajo sus efectos.</li>
+        <li style="margin-bottom: 0;">👨‍👩‍👧‍👦 <b>Protege a los niños</b> y disfruta en familia.</li>
+      </ul>
+    </div>
+
+    <div class="sena-3d-stage">
+      <div class="sena-3d-card">
+        <img src="https://lh3.googleusercontent.com/d/1G7oe9cs9KyxUKOby6SSQhAueRHpEK9i6" alt="Mensaje Día de las Velitas - Bienestar al Aprendiz SENA" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= PUBLICACIÓN RECIENTE 2: DÍA INTERNACIONAL DE LAS PERSONAS CON DISCAPACIDAD (DEBAJO DE VELITAS) ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      💙 Día Internacional de las Personas con Discapacidad
+    </h2>
+
+    <p class="sena-post-text">
+      💙 Apreciados aprendices, ¡buen día!
+    </p>
+
+    <p class="sena-post-text">
+      Hoy conmemoramos el <b>Día Internacional de las Personas con Discapacidad</b>, una fecha que nos invita a reconocer su dignidad, sus talentos, sus sueños y todo lo que aportan a nuestra sociedad.
+    </p>
+
+    <p class="sena-post-text">
+      Sus historias nos recuerdan que no existen límites para la dignidad, que todos somos diferentes, pero tenemos los mismos derechos a ser respetados, valorados, escuchados y a vivir con igualdad de oportunidades.
+    </p>
+
+    <div class="sena-post-cta-box">
+      🫶 Que aprendamos a mirar más allá de las diferencias, a derribar barreras y a construir juntos un mundo donde la inclusión se viva con respeto, empatía y amor.<br><br>
+      <b>La verdadera inclusión comienza cuando reconocemos que todos tenemos un lugar, una voz y un valor que nadie puede desconocer.</b> 💙♥️💚🩵🧡🩷
+    </div>
+
+    <div class="sena-3d-stage">
+      <div class="sena-3d-card">
+        <img src="https://lh3.googleusercontent.com/d/1sXxrs-qisbWDWsKkCOQOytUnTZklcrVo" alt="Conmemoración Día Internacional de las Personas con Discapacidad" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN DESTACADA 2: INFORMACIÓN INSTITUCIONAL CDM (BOTELLITAS DE AMOR) ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      📌 Información Institucional CDM
+    </h2>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://drive.google.com/thumbnail?id=1M0pyn2Kb1BDk0VoMDbUZtci1CRYUfv1G&sz=w1200" alt="Imagen institucional 1" loading="lazy" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://drive.google.com/thumbnail?id=1GgOU1w6kOvHEIje28lQn8nkyOawpOWox&sz=w1200" alt="Imagen institucional 2" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN DESTACADA 3: VOCEROS DE ENFOQUE PLURALISTA Y DIFERENCIAL ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title">
+      <a href="https://disenometrologia.blogspot.com/2025/12/voceros-de-enfoque-pluralista-y.html" class="sena-post-link">Voceros de Enfoque Pluralista y Diferencial</a>
+    </h2>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoiTFOppiChMJ2labRVNDOt3G9cD5Ydpb03SC1LBpw_6GtK34qxw25gQiMUDU_AY1tGNHFOuY7QOLFfzIlN1k_35KsDbsO6Epasyuf4ddhzMybmvaw3NS9oFttEXS6dI5FQoOH-EEnNVHWacvQcl_M0bKsFOh9aKpMG4Xsl5rop_Kcjg6GzFdFkwzsCBsp/s1920/1.%20Paula%20Herrera.png" alt="Paula Herrera" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv1dMlNncz8JQntTw6dj7VJK2s-66PkLpOoW5s1sv6f9nGKaJaPcq-KEp0AFaUJ0yV0LaQxQPKkRo7hHpN5a8EP9CuMoXzpDqltbHPkth0-Yx_ppi0GdIO0Fuv9JYXPt9ye2G_-pnEi1BnMDca9akaz2IpU_rvGzavljJ0qWzImN8HKTlAr8A3HO3r_Mgv/s1920/2.%20Miguel%20Barragan.png" alt="Miguel Barragan" />
+      </div>
+      <div class="sena-post-img-wrapper" style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto;">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtAOblWB2FmkQqK5aEz4INj1PYfuJf1uEfC9wBSmRayFKzVO-Lq5Ci6EK1BYDH2JwhtWIJmTMNLU3CUfwVCXoOQE3nR13Qo7b4jKQIOAde11AWosciT5zvB1QMIEdW-tHH_LsPxxH354XktXP3sgWBvaiERtpwuZ_yr4xRYsc1Y3mzNTgEfTiloYoaOTkQ/s1920/3.%20Eileen%20Garc%C3%ADa.png" alt="Eileen García" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: VIDEOS DE BIENESTAR Y PREVENCIÓN ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      💚 Sensibilización y Bienestar al Aprendiz
+    </h2>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1EsVrAarS_YiahxazMmik0PoI0nSB9lwW/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1c_FcWMrBGjjFjyL8Zv0iWqwdYnwnW-Iw/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: ENCUENTRO VIRTUAL PYP Y BIENESTAR ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #39a900;">
+      💻📲 Encuentro Virtual: Promoción de Hábitos Saludables
+    </h2>
+
+    <p class="sena-post-text">
+      Les invitamos a participar en nuestro encuentro virtual 💻📲, que se llevará a cabo el próximo jueves 5 de noviembre a las 3:00 p. m. 🗓️⏰
+    </p>
+
+    <p class="sena-post-text">
+      💚 Será un espacio educativo y participativo, pensado para fortalecer nuestros conocimientos y promover hábitos saludables y decisiones conscientes que nos permitan vivir de manera responsable, saludable y plena. 🌱✨
+    </p>
+
+    <div class="sena-post-cta-box">
+      <ul style="list-style: none; padding: 0; margin: 0; color: #00304D;">
+        <li style="margin-bottom: 8px;">🗓️ <b>Fecha:</b> Jueves 5 de noviembre</li>
+        <li style="margin-bottom: 8px;">⏰ <b>Hora:</b> 3:00 p. m.</li>
+        <li style="margin-bottom: 8px;">🔗 <b>Enlace de conexión:</b> 
+          <a class="sena-post-link" href="https://teams.microsoft.com/meet/2699600707641691?p=75fsn4oKUDv3w3ZhEB" target="_blank" rel="noopener">
+            Unirse a la reunión en Microsoft Teams
+          </a>
+        </li>
+        <li>👥 <b>Invita:</b> Componente de PyP y Bienestar al Aprendiz</li>
+      </ul>
+    </div>
+
+    <p class="sena-post-text" style="text-align: center; font-weight: 600;">
+      ¡Contamos con su participación y entusiasmo! 🙌💚
+    </p>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1xOQYtq9-V5i3m_sjgu9zNIAAhlxw74UO/preview" allow="autoplay" allowfullscreen="true" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: CURSO PRIMER RESPONDIENTE ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #274e13;">Curso Primer Respondiente</h2>
+    
+    <p class="sena-post-text">
+      <b>“Primer Respondiente: curso que salva vidas”</b>, realizado el día 24 de octubre de 2025 en la Secretaría de Salud, en articulación con la Subdirección de Gestión del Riesgo de Emergencias y Desastres (SGRED).
+    </p>
+    
+    <p class="sena-post-text">
+      El documento detalla la jornada teórica y práctica, la metodología utilizada, los objetivos alcanzados, el impacto en los participantes, y el reconocimiento entregado a cada aprendiz, instructor y administrativo por su participación y cumplimiento del 100% de los contenidos.
+    </p>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1CmSP4OL2fT86b8jSTUR2oSnnnl0UwOXS/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: PODCAST EPISODIO 5 ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title">
+      <a href="https://disenometrologia.blogspot.com/2025/10/podcast-episodio-5.html" class="sena-post-link">Podcast Episodio 5</a>
+    </h2>
+
+    <p class="sena-post-text">🌿 Apreciada comunidad de aprendices,</p>
+    <p class="sena-post-text">💚 Les compartimos nuestro nuevo podcast titulado <b>“Identidad y sentido de pertenencia”</b>, un espacio para reflexionar sobre el valor de reconocernos como parte activa del SENA Centro de Diseño y Metrología. 🎧✨</p>
+    
+    <div class="sena-post-cta-box">
+      🔸 <b>Recuerda:</b> Ingresa al blog CDM, deja tu comentario con tu nombre completo y número de ficha. Esta actividad suma horas de Bienestar. <br>
+      <b>Componente de PyP 💚</b>
+    </div>
+
+    <p style="text-align: center; margin: 20px 0;">
+      Escúchalo haciendo clic aquí 👉👉👉 
+      <a href="https://drive.google.com/file/d/1q0SJ5jIueQ05Z145-OHZ3PPjK0DeJc1D/view?usp=sharing" class="sena-post-link" target="_blank" rel="noopener">Podcast Episodio 5</a>
+    </p>
+
+    <div class="sena-post-img-wrapper" style="max-width: 450px; margin: 25px auto;">
+      <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjnvfej_lv7K4a15OyHNgCGdhnE5ocau9hLJRDtlkISq1WKyy9DaXaNp9Y7ZbI64kN3X3YjWebVxAra_YutksUR-5qQjeNKQkoKuQRGGKGxD5_h9gi2TcDPUhX-ibHGnwzP8DIIAIm44M8n3wnKfEIJUd3IqhvqsnNryp0k9W0OePCvmbtVOJo1RQLnIu5q" alt="Podcast Episodio 5" />
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: OCTUBRE ROSA & REPRESENTANTES ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #274e13;">🌸🌸 OCTUBRE ROSA 🌸🌸</h2>
+
+    <div class="sena-post-subtitle">Conoce a los Representantes del Centro de Formación! 👍</div>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbJrzUp4fW3MTNsUjJaf1Q7GzwWKymEx28oymfnTnXaJWX9iad5MY6D3rJrIFK5Hjng7L-FyUYcTT9bWdyk_wC5ePEWotwW5j661jERjM79Z6_LwouP9HywFr5TItPjH2QJwhTWx-umFaGc53jK3B23hj8i9FYlodt8hmtWbTs0sj0XAA9KuotyupZAKu8/s1920/REPRESENTANTE%20CENTRO%20CDM%20(1).jpg" alt="Representante Centro CDM" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhy5ya_Q-jJdczZF_mg-1MfJMzsmq8DQJUjfJEh_KMcEEqM44eu8tWarcIGOmFeBbUPdiqOoqny-Oo-3w2Qybg_F86StWDQdwb0NiDz4CTJHoha1UVo4OaR0dHD-jUWlKZ_5y3E8DZnqKXEVT3ER18__mKnhaIMZJiOezESo38UeTrB4w8BZ3fs2c7lpF9C/s1920/REPRESENTANTE%20SUPLENTE%20CDM.jpg" alt="Representante Suplente CDM" />
+      </div>
+    </div>
+
+    <h3 class="sena-post-subtitle" style="font-size: 1.1rem; border: none; margin-top: 30px;">Acta Cierre de Proceso de Elección Representante de Centro de Formación - Jornada Diurna</h3>
+    
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1WkaLzrTZF7Gib-cGvJ_Wi8jf9Bd8cehN/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+
+    <h3 class="sena-post-subtitle" style="font-size: 1.1rem; border: none;">Y así finalizamos! 😉👍</h3>
+    
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1AHCV_87z4fk3VI_rr7My_3H_m3gn05ed/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/1aqjiL2VoklYXQ6H1QhkXSNyhkYNQINyq/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+
+    <div class="sena-post-cta-box" style="text-align: center;">
+      <b>Estimado aprendiz, recuerda votar por tu favorito el 15 de Septiembre de 2025</b><br>
+      Aquí encontrarás un vídeo de los candidatos y sus propuestas 👇👇
+    </div>
+
+    <div class="sena-post-video-container">
+      <iframe src="https://drive.google.com/file/d/19LWucinDHXrAVUspy3XYAkOm7XhPMRFT/preview" allow="autoplay" allowfullscreen="true"></iframe>
+    </div>
+
+    <h3 class="sena-post-subtitle" style="font-size: 1.2rem;">CANDIDATOS A REPRESENTANTE DE APRENDICES JORNADA DIURNA 2025 📢📢</h3>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjqNgzp4ebvFj3AtfecJXHnVF5FgZRoVluz9PPaLlZzbIH1Ya3XHBxUfp9-xNblSnVi64rY_X8L_TI1gS2futNH4UOdf31lVmDD1Aj2gE_XlKi_vhc3biNrZE6kQ6Fzux9ycSfrmIQNwz5aH3lTTM2ujurJsG5qyr7L8o-jRAk2CMMuNrsCFz5XK2TJ54iP=w553-h781" alt="Candidato 1" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg6exkjMCNAFhbeT6h0CYbAiphVxCWi3W-U18vjzEQinYQxci8uNjJdoLghDGYZzooYCcXr4NIcN50POVqCfIZlkzQFu1SXu2IICu69vBoKJbWIhGq1FAQzliP5McFskxPda7lUXvYvejTg4qXRTK6fTtHMP__VxSFuSkxV0tyCBmCcYrv9ed24UZ3WE1C=w556-h784" alt="Candidato 2" />
+      </div>
+    </div>
+
+    <h3 class="sena-post-subtitle" style="font-size: 1.1rem; border: none;">TARJETONES CANDIDATOS A REPRESENTANTE - JORNADA DIURNA 2025</h3>
+    
+    <p class="sena-post-text">
+      Buenas tardes estimados/as aprendices, esperamos estén culminando esta semana de la mejor manera. A continuación les compartimos los tarjetones de los candidatos a <b>Representante de Centro de la Jornada Diurna</b>, con el fin de que los conozcan y se familiaricen con ellos, puesto que son los que usaremos en la votación digital el próximo lunes 15 de septiembre. Fraternal saludo.
+    </p>
+
+    <div class="sena-gallery-grid">
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgQwOV5LRoTNzgfMT86kUMuI9F3X9xi2hiKlKe5MNNcs3Z1Bz9b72XSJ0aiiePz6vPQN5OWY3FAAl0bZzTSFyv6fawd_BIGHxaJjddsvjd47M23ogAHSSlcMMd2VAXWH1qllfqjhUZlmu4j6c6vTizJRXSbPS7RPbvCGA7V5XJriawTSGcxV9pQUoJQCBlp" alt="Tarjetón 1" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBsLDCvYhlik5XiKXszVFdWH6zf68yY0La5x-IhgpKhEeLtywT4TNCkRLwzczm4fgCkgSBwk0tNvbp57nw64PDCHFzHR7QTf-usBVJVf58qtShPaHmlGRfLaXZLcD-BxEdnGN0s-OFpbQzSh-IQ5N3lDla1zuORmS3D1PW7SgF7ou1DS5tzsqBQ9EQDxM-" alt="Tarjetón 2" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhVHamiBubP-L-nxAKDpIAIb3lSxcQm1C4pc9IL_Fr33M6dhftnK-p_oZgp3uX1mzZMUdGLt_2ygsoVkU42_HbBhqc_MEWdOu_521eLo-QWqv45A3PghajUvBLZKTQ_Ppy5_8ZIPiP9uAJ5NXBRzBO-Neifmz6MmuUqsQljL_jU0eyQU5Upey7wtVpciJII" alt="Tarjetón 3" />
+      </div>
+      <div class="sena-post-img-wrapper">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgQT1WRiVbPvj5aIPyanDdjIcmUybYBBpMYB65iROCzu9TS1GDHi3zDLAvKgtH4fWxlmrEm0LS0CwLTDXXCptruQlEpjfoXkuUq5l6x7jJ0bDUSHeRj6DIpfXA9ImE3XeDmk5Sc4IbOH6uTU0rH-fHXwXuSCDU8iYQC98vbogtoEe00vT38Lhxi9Cr2dqxc" alt="Tarjetón 4" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="sena-post-divider">
+
+  <!-- ================= SECCIÓN: DONACIÓN DE SANGRE & EVENTOS ================= -->
+  <div class="sena-post-card">
+    <h2 class="sena-post-title" style="color: #274e13;">❤️ Querido aprendiz ❤️</h2>
+    
+    <p class="sena-post-text">
+      📍 Si tú o tu ficha se encuentran en <b><span style="color: #38761d;">Unihorizonte</span></b>,<br>
+      📅 <b>Mañana martes 02 de septiembre de 2025, desde las 8:30 am a 4:00 pm</b><br>
+      no te pierdas la <b><span style="color: #38761d;">Primer Jornada de Donación de Sangre</span></b>. 🙌✨
+    </p>
+
+    <div class="sena-post-cta-box">
+      💡 <b>Recuerda:</b> donar sangre es un acto de amor que no necesita palabras.<br>
+      ✅ Además, tu participación voluntaria en este gesto altruista te otorga 4 horas de bienestar.<br><br>
+      Cordialmente,<br>
+      <b>PyP, Ana Ospina 🌟</b>
+    </div>
+
+    <div class="sena-post-img-wrapper" style="max-width: 450px; margin: 25px auto;">
+      <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhlUOg3dmpBBBul2FRSx5x6F8tkM6A4yuBoylGA_lzsJ8D5QYFiF-UtJu1pfBnIgovnLMfZv7Y2NYnA0LjBFkYUltEDQ8SLT4pLlTEHgIPKF_PVXCzmCR8ugCjUH5erkZZLWft4mZXxOwUI2G0Nh81iscStcwZtPoTsBicmDui9c_eH-1Jmii86zrkMFoXR" alt="Jornada de Donación de Sangre" />
+    </div>
+
+    <h3 class="sena-post-subtitle">⚠️ RECORDATORIO ⚠️</h3>
+    
+    <p class="sena-post-text" style="text-align: center;">
+      <b>CONVOCATORIA DE VOLEIBOL PARA JUGAR INTERCENTROS 🏐🏆🎖</b><br>
+      Ramas: Masculina y Femenina<br>
+      Llevar ropa cómoda e hidratación
+    </p>
+
+    <div class="sena-post-img-wrapper" style="max-width: 500px; margin: 25px auto;">
+      <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgHpaEqe0o_3aK5rC3W4xt2_OCdIKC6_6feTDBQ9CbG0dBFP5Zs7CSMCFtCFtzRNNvMqHDphxoTInbzrn90jGUE-xhVPSZTjCfesu_1SdgMSJhiG_Lo-ZZ9s0Qg2YFOm9b2YpX3ExkYS89NDoTPFm5UOKVu5UDgn68M9MIdQDd3FcJJF5Wv8yr9SEZxIGLp" alt="Convocatoria Voleibol Intercentros" />
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://ptqngiejqijfjknpzvyu.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_gIWX1kgs5XhaM6XmAipdFg_E3Miugr1';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  async function cargarVideosDesdeSupabase() {
+    const contenedor = document.getElementById('supabase-videos-feed');
+
+    const { data, error } = await supabaseClient
+      .from('videos')
+      .select('titulo, descripcion, video_url')
+      .order('creado_en', { ascending: false });
+
+    if (error) {
+      console.error('Error al cargar videos:', error);
+      contenedor.innerHTML = '<p class="sena-post-text" style="text-align: center;">No se pudieron cargar los videos.</p>';
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      contenedor.innerHTML = '<p class="sena-post-text" style="text-align: center;">No hay videos disponibles.</p>';
+      return;
+    }
+
+    contenedor.innerHTML = data.map(video => {
+      const esDrive = video.video_url.includes('drive.google.com');
+      const reproductor = esDrive
+        ? `<iframe src="${video.video_url}" allow="autoplay" allowfullscreen="true"></iframe>`
+        : `<video controls style="width: 100%; height: 100%; object-fit: cover;"><source src="${video.video_url}" type="video/mp4"></video>`;
+
+      return `
+        <div style="margin-bottom: 30px;">
+          <h3 class="sena-post-subtitle">${video.titulo}</h3>
+          ${video.descripcion ? `<p class="sena-post-text">${video.descripcion}</p>` : ''}
+          <div class="sena-post-video-container">
+            ${reproductor}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  cargarVideosDesdeSupabase();
+</script>
