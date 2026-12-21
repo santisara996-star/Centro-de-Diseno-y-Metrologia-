@@ -1,0 +1,645 @@
+<div id="sena-integridad-app" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1080px; margin: 20px auto; color: #1e293b; background: #f8fafc; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 50, 77, 0.08); overflow: hidden; border: 1px solid #e2e8f0;">
+
+  <style>
+    #sena-integridad-app * { box-sizing: border-box; }
+    .sena-hero {
+      background: linear-gradient(135deg, #00324D 0%, #004b73 65%, #39A900 140%);
+      color: #ffffff;
+      padding: 40px 32px;
+      position: relative;
+    }
+    .sena-badge {
+      display: inline-block;
+      background: rgba(57, 169, 0, 0.25);
+      border: 1px solid #39A900;
+      color: #a7f382;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .sena-hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .sena-hero p {
+      margin: 0;
+      font-size: 1rem;
+      color: #cbd5e1;
+      max-width: 760px;
+      line-height: 1.6;
+    }
+    .sena-intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 28px 32px 12px 32px;
+    }
+    .sena-info-card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border-top: 4px solid #00324D;
+    }
+    .sena-info-card.green-top { border-top-color: #39A900; }
+    .sena-info-card h3 {
+      margin: 0 0 8px 0;
+      color: #00324D;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sena-info-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .sena-toolbar {
+      padding: 16px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sena-search {
+      flex: 1 1 260px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s;
+      background: #ffffff;
+    }
+    .sena-search:focus {
+      border-color: #39A900;
+      box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.15);
+    }
+    .sena-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sena-btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sena-btn:hover { background: #f1f5f9; }
+    .sena-btn.active {
+      background: #00324D;
+      color: #ffffff;
+      border-color: #00324D;
+    }
+    .sena-values-container {
+      padding: 10px 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .valor-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .valor-card:hover {
+      box-shadow: 0 8px 20px rgba(0, 50, 77, 0.07);
+    }
+    .valor-header {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+      background: #ffffff;
+      transition: background 0.2s;
+    }
+    .valor-header:hover { background: #f8fafc; }
+    .valor-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .valor-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #00324D;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .valor-card.distintivo .valor-num { background: #39A900; }
+    .valor-name {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #00324D;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag-distintivo {
+      font-size: 0.72rem;
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .valor-subtitle {
+      margin: 3px 0 0 0;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+    .valor-chevron {
+      font-size: 1.2rem;
+      color: #64748b;
+      transition: transform 0.3s ease;
+      font-weight: bold;
+    }
+    .valor-card.open .valor-chevron { transform: rotate(180deg); color: #39A900; }
+    .valor-body {
+      display: none;
+      padding: 0 24px 24px 24px;
+      border-top: 1px solid #f1f5f9;
+      background: #ffffff;
+    }
+    .valor-card.open .valor-body { display: block; }
+    .valor-quote {
+      margin: 18px 0;
+      padding: 16px 20px;
+      background: linear-gradient(90deg, #f0fdf4 0%, #f8fafc 100%);
+      border-left: 4px solid #39A900;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .conductas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .conducta-box {
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .conducta-box.si {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #39A900;
+    }
+    .conducta-box.no {
+      background: #fffafa;
+      border: 1px solid #fecaca;
+      border-top: 4px solid #dc2626;
+    }
+    .conducta-box h4 {
+      margin: 0 0 12px 0;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .conducta-box.si h4 { color: #15803d; }
+    .conducta-box.no h4 { color: #b91c1c; }
+    .conducta-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .conducta-box li {
+      font-size: 0.89rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .sena-footer {
+      background: #00324D;
+      color: #cbd5e1;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      font-size: 0.85rem;
+    }
+    .sena-footer h4 {
+      color: #ffffff;
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      border-bottom: 2px solid #39A900;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .sena-footer p, .sena-footer li { margin: 4px 0; line-height: 1.5; }
+    .sena-footer a { color: #86efac; text-decoration: none; font-weight: 600; }
+    @media (max-width: 600px) {
+      .sena-hero, .sena-intro-grid, .sena-toolbar, .sena-values-container, .sena-footer { padding-left: 18px; padding-right: 18px; }
+      .sena-hero h1 { font-size: 1.55rem; }
+    }
+  </style>
+
+  <!-- HERO HEADER -->
+  <div class="sena-hero">
+    <span class="sena-badge">Política de Integridad • SENA </span>
+    <h1>Código de Integridad SENA</h1>
+    <p>Principios y valores éticos que orientan el actuar transparente, digno y comprometido de los servidores públicos, contratistas, instructores y aprendices al servicio de Colombia.</p>
+  </div>
+
+  <!-- MARCO NORMATIVO -->
+  <div class="sena-intro-grid">
+    <div class="sena-info-card">
+      <h3>⚖️ Marco Constitucional y Legal</h3>
+      <p>En cumplimiento del <strong>artículo 54 de la Constitución Política</strong> y la <strong>Ley 119 de 1994</strong>, el Código de Integridad fue adoptado mediante el <strong>Acuerdo No. 005 de 2018</strong>, armonizando el Modelo Integrado de Planeación y Gestión (MIPG - DAFP).</p>
+    </div>
+    <div class="sena-info-card green-top">
+      <h3>🌱 Siete Pilares Institucionales</h3>
+      <p>Integra los <strong>5 valores del servicio público del DAFP</strong> (Respeto, Honestidad, Compromiso, Diligencia y Justicia) junto con <strong>2 valores distintivos del SENA</strong> (Solidaridad y Lealtad) para fortalecer la cultura organizacional.</p>
+    </div>
+  </div>
+
+  <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+  <div class="sena-toolbar">
+    <input type="text" id="senaSearchInput" class="sena-search" placeholder="🔍 Buscar valor o conducta (ej. transparencia, recursos, equipo, leyes)...">
+    <div class="sena-filters">
+      <button class="sena-btn active" onclick="filtrarValores('todos', this)">Todos (7)</button>
+      <button class="sena-btn" onclick="filtrarValores('dafp', this)">Valores DAFP (5)</button>
+      <button class="sena-btn" onclick="filtrarValores('distintivo', this)">Distintivos SENA (2)</button>
+      <button class="sena-btn" onclick="toggleTodos()">Expandir / Contraer</button>
+    </div>
+  </div>
+
+  <!-- LISTADO DE VALORES -->
+  <div class="sena-values-container" id="valoresList">
+
+    <!-- 1. RESPETO -->
+    <div class="valor-card open" data-tipo="dafp">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">01</div>
+          <div>
+            <h2 class="valor-name">Respeto</h2>
+            <p class="valor-subtitle">Dignidad humana, empatía, escucha activa e igualdad</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Reconozco, valoro y trato de manera digna a todas las personas, con sus virtudes y defectos, sin importar su labor, su procedencia, estudios o cualquier otra condición.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Atiendo con amabilidad, igualdad y equidad a todas las personas en cualquier situación a través de mis palabras, gestos y actitudes, sin importar su condición social, económica, religiosa, étnica o de cualquier orden.</li>
+              <li>Estoy abierto al diálogo y a la comprensión a pesar de perspectivas y opiniones distintas a las mías.</li>
+              <li>Expreso mi libre pensamiento y actitud crítica con espíritu constructivo, madurez y responsabilidad en mi trato con las personas.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>Nunca actúo de manera discriminatoria, grosera o hiriente, bajo ninguna circunstancia.</li>
+              <li>Jamás baso mis decisiones en presunciones, estereotipos o prejuicios.</li>
+              <li>No agredo, ignoro o maltrato de ninguna manera a los ciudadanos ni a otros servidores públicos.</li>
+              <li>No me cohíbo para asumir una posición diferente de otra persona porque interactuamos con madurez y disposición de aprender la una de la otra.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HONESTIDAD -->
+    <div class="valor-card" data-tipo="dafp">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">02</div>
+          <div>
+            <h2 class="valor-name">Honestidad</h2>
+            <p class="valor-subtitle">Verdad, transparencia, rectitud y defensa de lo público</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Actúo siempre con fundamento en la verdad, cumpliendo mis deberes con transparencia, rectitud y siempre favoreciendo el interés general.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Siempre digo la verdad, incluso cuando cometo errores, porque es humano cometerlos, pero no es correcto esconderlos.</li>
+              <li>Cuando tengo dudas respecto a la aplicación de mis deberes busco orientación en las instancias pertinentes al interior de mi Entidad.</li>
+              <li>Facilito el acceso a la información pública completa, veraz, oportuna y comprensible a través de los medios destinados para ello.</li>
+              <li>Denuncio las faltas, delitos o violación de derechos de los que tengo conocimiento en el ejercicio de mi cargo, siempre.</li>
+              <li>Apoyo y promuevo los espacios de participación para que los ciudadanos hagan parte de la toma de decisiones que los afecten.</li>
+              <li>Como servidor público que administro recursos del Estado, realizo mis acciones en derecho y con pulcritud.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>No les doy trato preferencial a personas cercanas para favorecerlos en un proceso, en igualdad de condiciones.</li>
+              <li>No acepto incentivos, favores, ni ningún otro tipo de beneficio que me ofrezcan personas o grupos interesados en una decisión.</li>
+              <li>No uso recursos públicos para fines personales relacionados con mi familia, mis estudios y mis pasatiempos (incluye jornada laboral y bienes asignados).</li>
+              <li>No soy descuidado con la información a mi cargo, ni con su gestión.</li>
+              <li>No actúo de forma deshonesta, ni propicio la corrupción.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. COMPROMISO -->
+    <div class="valor-card" data-tipo="dafp">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">03</div>
+          <div>
+            <h2 class="valor-name">Compromiso</h2>
+            <p class="valor-subtitle">Vocación de servicio, empatía ciudadana y trabajo en equipo</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Soy consciente de la importancia de mi rol como servidor público y estoy en disposición permanente para comprender y resolver las necesidades de las personas con las que me relaciono en mis labores cotidianas, buscando siempre mejorar su bienestar.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Asumo mi papel como servidor público, entendiendo el valor de los compromisos y responsabilidades adquiridos frente a la ciudadanía y al país.</li>
+              <li>Siempre estoy dispuesto a ponerme en los zapatos de las personas para entender su contexto, necesidades y requerimientos.</li>
+              <li>Escucho, atiendo y oriento a quien necesite cualquier información o guía en algún asunto público.</li>
+              <li>Estoy atento siempre que interactúo con otras personas, sin distracciones de ningún tipo.</li>
+              <li>Presto un servicio ágil, amable y de calidad.</li>
+              <li>Poseo disposición para trabajar en equipo y valoro el desarrollo profesional y personal de mis compañeros.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>Nunca trabajo con una actitud negativa. No se vale afectar mi trabajo por no ponerle ganas a las cosas.</li>
+              <li>No llego nunca a pensar que mi trabajo como servidor público es un "favor" que le hago a la ciudadanía; es un compromiso y un orgullo.</li>
+              <li>No asumo que mi trabajo como servidor es irrelevante para la sociedad.</li>
+              <li>Jamás ignoro a un ciudadano y sus inquietudes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DILIGENCIA -->
+    <div class="valor-card" data-tipo="dafp">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">04</div>
+          <div>
+            <h2 class="valor-name">Diligencia</h2>
+            <p class="valor-subtitle">Eficiencia, prontitud, calidad y cuidado de los recursos del Estado</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Cumplo con los deberes, funciones y responsabilidades asignadas a mi cargo de la mejor manera posible, con atención, prontitud, destreza y eficiencia, para optimizar el uso de los recursos del Estado.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Uso responsablemente los recursos públicos para cumplir con mis obligaciones. Lo público es de todos y no se desperdicia.</li>
+              <li>Cumplo con los tiempos estipulados para el logro de cada obligación laboral.</li>
+              <li>Aseguro la calidad en cada uno de los productos que entrego bajo los estándares del servicio público.</li>
+              <li>Siempre soy proactivo comunicando a tiempo propuestas para mejorar continuamente mi labor y la de mis compañeros.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>No malgasto ningún recurso público.</li>
+              <li>No postergo las decisiones ni actividades que den solución a problemáticas ciudadanas o al funcionamiento de mi cargo.</li>
+              <li>No demuestro desinterés en mis actuaciones ante los ciudadanos y los demás servidores públicos.</li>
+              <li>No evado mis funciones y responsabilidades por ningún motivo.</li>
+              <li>No actúo de forma deshonesta, ni propicio la corrupción.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. JUSTICIA -->
+    <div class="valor-card" data-tipo="dafp">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">05</div>
+          <div>
+            <h2 class="valor-name">Justicia</h2>
+            <p class="valor-subtitle">Imparcialidad, objetividad, equidad y garantía de derechos</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Actúo con imparcialidad garantizando los derechos de las personas, con equidad, igualdad y sin discriminación.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Tomo decisiones informadas y objetivas basadas en evidencias y datos confiables.</li>
+              <li>Reconozco y protejo los derechos de cada persona de acuerdo con sus necesidades y condiciones.</li>
+              <li>Tomo decisiones estableciendo mecanismos de diálogo y concertación con todas las partes involucradas.</li>
+              <li>Actúo con razón y ecuanimidad, acatando las normas en los entornos sociales y culturales.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>No promuevo ni ejecuto políticas, programas o medidas que afecten la igualdad y la libertad de personas.</li>
+              <li>No favorezco el punto de vista de un grupo de interés sin tener en cuenta a todos los actores involucrados.</li>
+              <li>Nunca permito que odios, simpatías, antipatías, caprichos, presiones o intereses personales o grupales interfieran en mi criterio.</li>
+              <li>Jamás se privilegia el criterio personal sobre lo que establecen las leyes, doctrina, jurisprudencia y costumbres.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. SOLIDARIDAD -->
+    <div class="valor-card distintivo" data-tipo="distintivo">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">06</div>
+          <div>
+            <h2 class="valor-name">Solidaridad <span class="tag-distintivo">Valor Distintivo SENA</span></h2>
+            <p class="valor-subtitle">Cooperación desinteresada, apoyo mutuo y sentido de comunidad</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Brindo mi ayuda a las personas cuando lo necesitan sin esperar algo a cambio, entendiendo que hago parte de una comunidad.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Estoy dispuesto a colaborar ante las dificultades personales y/o laborales de mis compañeros.</li>
+              <li>Presto mi servicio ante situaciones que afecten a la comunidad.</li>
+              <li>Soy generoso en mi actuar sin esperar contraprestación.</li>
+              <li>Uno mi esfuerzo con el de otras personas para lograr el fin esperado.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>Nunca tomo decisiones que privilegien mis intereses frente a los de otras personas.</li>
+              <li>No soy indiferente ni egoísta frente a las situaciones de otras personas.</li>
+              <li>No realizo ninguna acción con la intención de perjudicar a los demás.</li>
+              <li>No tomo ventaja ante las dificultades personales y/o laborales de mis compañeros.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. LEALTAD -->
+    <div class="valor-card distintivo" data-tipo="distintivo">
+      <div class="valor-header" onclick="toggleCard(this)">
+        <div class="valor-title-wrap">
+          <div class="valor-num">07</div>
+          <div>
+            <h2 class="valor-name">Lealtad <span class="tag-distintivo">Valor Distintivo SENA</span></h2>
+            <p class="valor-subtitle">Sentido de pertenencia, coherencia ética y respeto normativo</p>
+          </div>
+        </div>
+        <span class="valor-chevron">⌄</span>
+      </div>
+      <div class="valor-body">
+        <div class="valor-quote">
+          “Obro de acuerdo a los principios éticos, morales, culturales, ecológicos y a las normas colombianas e institucionales.”
+        </div>
+        <div class="conductas-grid">
+          <div class="conducta-box si">
+            <h4>✅ Lo que hago</h4>
+            <ul>
+              <li>Contribuyo al cumplimiento de la misión, objetivos y funciones que el Estado le asigna a la Entidad.</li>
+              <li>Soy coherente entre mis principios, los valores institucionales y mis acciones, actuando con rectitud y respeto a la ley.</li>
+              <li>Me expreso en forma positiva de mi Entidad, la cuido y valoro.</li>
+              <li>Participo en la construcción de procesos colectivos de cultura organizacional mediante argumentación crítica y propositiva.</li>
+              <li>A pesar de tener diferencias con mis jefes realizo mis funciones dentro del marco normativo que rige la Entidad.</li>
+            </ul>
+          </div>
+          <div class="conducta-box no">
+            <h4>⛔ Lo que no hago</h4>
+            <ul>
+              <li>No me refiero en forma despectiva ni realizo actividades que desacrediten a la Entidad.</li>
+              <li>No realizo actuaciones por fuera de las normas legales vigentes, valores o políticas institucionales, aun cuando las circunstancias sean adversas.</li>
+              <li>No extralimito mis obligaciones como servidor público, ni realizo acciones que perjudiquen la Entidad.</li>
+              <li>Mis actuaciones no son contradictoras con los principios y valores de la Entidad.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER INSTITUCIONAL -->
+  <div class="sena-footer">
+    <div>
+      <h4>📚 Bibliografía y Normativa</h4>
+      <ul style="padding-left: 16px; margin: 6px 0 0 0;">
+        <li>Código de Ética SENA – Acuerdo 02 del 23 de febrero de 2017.</li>
+        <li>Código de Integridad SENA – Acuerdo No. 005 de 2018.</li>
+        <li>Manual Integrado de Planeación y Gestión (MIPG) – DAFP (2023).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>📞 Canales de Atención SENA</h4>
+      <p><strong>Secretaría General</strong> • Grupo de Gestión Administrativa</p>
+      <p>🌐 Portal Web: <a href="https://www.sena.edu.co" target="_blank">www.sena.edu.co</a></p>
+      <p>📱 Redes Sociales: <strong>@SENAcomunica</strong></p>
+      <p>☎️ Línea Nacional y PQRS: <strong>018000 910270</strong></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleCard(headerEl) {
+      headerEl.parentElement.classList.toggle('open');
+    }
+
+    let todosAbiertos = false;
+    function toggleTodos() {
+      todosAbiertos = !todosAbiertos;
+      document.querySelectorAll('#valoresList .valor-card').forEach(card => {
+        if (todosAbiertos) card.classList.add('open');
+        else card.classList.remove('open');
+      });
+    }
+
+    function filtrarValores(tipo, btn) {
+      document.querySelectorAll('.sena-filters .sena-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#valoresList .valor-card').forEach(card => {
+        if (tipo === 'todos' || card.dataset.tipo === tipo) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    document.getElementById('senaSearchInput').addEventListener('input', function(e) {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#valoresList .valor-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(term)) {
+          card.style.display = 'block';
+          if (term.length > 2) card.classList.add('open');
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</div>

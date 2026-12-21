@@ -1,0 +1,96 @@
+<style>
+  /* =========================================================
+     ESTILOS MODERNOS - REGLAMENTO DEL APRENDIZ (SENA)
+     ========================================================= */
+  .reglamento-container {
+    font-family: 'Work Sans', sans-serif;
+    color: #1e293b;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 10px;
+  }
+
+  /* Encabezado Principal */
+  .reglamento-header {
+    background: linear-gradient(135deg, #002b49 0%, #001f35 100%);
+    border-radius: 16px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 43, 73, 0.2);
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .reglamento-title {
+    font-family: 'Calibri', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .reglamento-subtitle {
+    font-size: 15px;
+    color: #ffdf39;
+    font-weight: 600;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* Contenedor Responsivo para el PDF / Visor */
+  .pdf-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0, 43, 73, 0.08);
+    border: 1px solid rgba(57, 169, 0, 0.25);
+  }
+
+  .pdf-responsive {
+    position: relative;
+    width: 100%;
+    height: 750px; /* Altura generosa para una lectura cómoda */
+    background: #f8fafc;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .pdf-responsive iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  /* Adaptabilidad para móviles */
+  @media (max-width: 768px) {
+    .reglamento-container {
+      padding: 10px 5px;
+    }
+    .reglamento-title {
+      font-size: 20px;
+    }
+    .pdf-responsive {
+      height: 500px;
+    }
+  }
+</style>
+
+<div class="reglamento-container">
+
+  <!-- ENCABEZADO MODERNIZADO -->
+  <div class="reglamento-header">
+    <h1 class="reglamento-title">Acuerdo 009 - Reglamento del Aprendiz</h1>
+    <span class="reglamento-subtitle">Centro de Diseño y Metrología • SENA</span>
+  </div>
+
+  <!-- VISOR DE DOCUMENTO RESPONSIVO -->
+  <div class="pdf-box">
+    <div class="pdf-responsive">
+      <iframe allow="autoplay" src="https://drive.google.com/file/d/1rbKOYp3ZhDPUbYfXn_2pGM7wDol_R0Q4/preview"></iframe>
+    </div>
+  </div>
+
+</div>
