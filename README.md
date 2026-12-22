@@ -2,7 +2,7 @@
 
 **Blog de Diseño y Metrología** — Plataforma web diseñada para publicar y gestionar contenido informativo, académico y de actualidad del Centro de Diseño y Metrología.
 
-## Descripción del Proyecto
+## Descripción
 
 Esta aplicación web está estructurada bajo una arquitectura desacoplada que integra:
 
