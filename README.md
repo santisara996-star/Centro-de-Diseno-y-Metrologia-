@@ -1,4 +1,4 @@
-# Centro-de-Diseno-y-Metrologia-
+# Centro-de-Diseño-y-Metrologia-
 
 **Blog de Diseño y Metrología** — Plataforma web diseñada para publicar y gestionar contenido informativo, académico y de actualidad del Centro de Diseño y Metrología.
 
