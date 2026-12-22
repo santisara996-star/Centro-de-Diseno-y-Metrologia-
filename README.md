@@ -11,13 +11,11 @@ Esta aplicación web está estructurada bajo una arquitectura desacoplada que in
 * **Integración con APIs:** Comunicación dinámica entre el frontend y el backend mediante APIs REST (además de posibles integraciones con servicios externos) para la consulta, creación y actualización de contenido en tiempo real.
 
 ## Estructura de Carpetas
-
-
+```text
 Centro-de-Diseno-y-Metrologia-/
 ├── README.md
 ├── .env.example
 ├── .gitignore
-│
 ├── frontend/
 │   ├── index.html
 │   ├── package.json
@@ -41,7 +39,6 @@ Centro-de-Diseno-y-Metrologia-/
 │       └── styles/
 │           ├── global.css
 │           └── theme-cdm.css
-│
 ├── backend/
 │   ├── pom.xml
 │   ├── mvnw.cmd
@@ -56,18 +53,16 @@ Centro-de-Diseno-y-Metrologia-/
 │           │   └── config/
 │           └── resources/
 │               └── application.yml
-│
 ├── api/
 │   ├── openapi.yaml
 │   └── postman_collection.json
-│
 ├── blogger-legacy/
 │   ├── theme-cdm.xml
 │   ├── widgets/
 │   │   ├── carrusel-3d.html
 │   │   └── circulares-2026.html
 │   └── assets/
-│
 └── docs/
     ├── arquitectura.md
     └── despliegue.md
+```
