@@ -1,8 +1,8 @@
-# Centro-de-Diseno-y-Metrologia-
+# Centro-de-Diseño-y-Metrologia-
 
 **Blog de Diseño y Metrología** — Plataforma web diseñada para publicar y gestionar contenido informativo, académico y de actualidad del Centro de Diseño y Metrología (SENA).
 
-## Descripción del Proyecto
+## Descripción
 
 Esta aplicación web está estructurada bajo una arquitectura desacoplada que integra:
 
