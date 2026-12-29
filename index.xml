@@ -5640,8 +5640,8 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
       <svg viewbox="0 0 24 24" focusable="false"><path d="M4 21V5l8-3 8 3v16h-6v-5h-4v5H4zm4-12h2V7H8v2zm6 0h2V7h-2v2zm-6 4h2v-2H8v2zm6 0h2v-2h-2v2z"/></path></svg>
     </div>
 
-    <!-- ▼▼ PEGA AQUÍ LA URL DE LA FOTO DEL CENTRO (reemplaza PEGAR_URL_DE_LA_FOTO) ▼▼ -->
-    <div class="cdm-ubi__foto" role="img" aria-label="Fachada del centro de formación SENA Paloquemao" style="--foto: url('PEGAR_URL_DE_LA_FOTO');"></div>
+    <!-- ▼▼ PEGA AQUÍ LA URL DE LA FOTO DEL CENTRO (reemplaza ) ▼▼ -->
+    <div class="cdm-ubi__foto" role="img" aria-label="Fachada del centro de formación SENA Paloquemao" style="--foto: url('');"></div>
 
     <span class="cdm-ubi__pista" aria-hidden="true">Pasa el cursor para ver el mapa</span>
 
