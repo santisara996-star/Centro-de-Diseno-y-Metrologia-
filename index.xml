@@ -5577,7 +5577,7 @@ a.youtube:hover { background: #FF0000; box-shadow: 0 0 10px rgba(255,0,0,0.4); }
 }
 .cdm-ubi__fondo svg { width: 70px; height: 70px; fill: rgba(0,48,77,.35); }
 /* Foto del centro: se superpone al fondo cuando carga */
-.cdm-ubi__foto {
+.cdm-ubi__foto { 
   position: absolute; inset: 0;
   background-image: var(--foto); background-size: cover; background-position: center;
   transition: transform .6s ease;
